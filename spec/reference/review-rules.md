@@ -120,7 +120,7 @@ A control a host resolves from a host-native source outside the roster file is a
 value (R-PREPARE). On A: the claude entry's model and effort come from the agent preset frontmatter
 (`.claude/agents/cross-family-review-reviewer.md:5-6` and its siblings), which the round binds as the shipped preset
 file's digest (`authoring/shared-dev-log.md` DL-49). `claude.agent` names one preset of the closed list A ships
-(`lib/roster_v2.py` `CLAUDE_WEB_TWINS`: three base presets — base, `-high`, `-max` — and their `-web` twins; the older-model pair removed by the owner 2026-10-06, done @ triad `526aa0d`, Task 31) by its bare name; any other
+(`lib/roster_v2.py` `CLAUDE_WEB_TWINS`: four base presets — base, `-high`, `-max` on the `opus` alias and `-fable` on the `fable` alias — and their `-web` twins (the `-fable` pair added on the owner's word 2026-11-29, host A working tree, DL-182); the older-model pair removed by the owner 2026-10-06, done @ triad `526aa0d`, Task 31) by its bare name; any other
 value, a `:`-scoped one included, is refused at resolve on every claude entry, enabled or not (`:543`
 `_check_capabilities`, through `:500` `_claude_web_twin`); `claude.model` and `claude.effort` are refused; the preset
 frontmatter is the only pin. (PR #13 R-AGENT-ROLES, C73) On A each route keeps its own agent requirement: the codex
@@ -195,7 +195,9 @@ Alias over exact model ID (owner, 2026-10-08,
 rosters, presets and examples name a CLI's versionless alias wherever that CLI accepts one, and the exact model ID only
 where it does not. Which aliases a CLI accepts is a measured fact. Measured: claude accepts `opus` and `sonnet`, on its
 `--model` option and in an agent's `model` frontmatter (Claude Code model configuration documentation,
-code.claude.com/docs/en/model-config, fetched 2026-10-06, the source cited below). Not measured: codex and agy aliases —
+code.claude.com/docs/en/model-config, fetched 2026-10-06, the source cited below). Documented, not yet run on A:
+`fable` is listed as an alias for an agent's `model` frontmatter and supports every effort level, `xhigh` included
+(code.claude.com/docs/en/sub-agents and /model-config, fetched 2026-11-29; DL-182). Not measured: codex and agy aliases —
 no run or vendor source read for this specification shows that either CLI accepts a versionless alias, so the current
 codex and agy roster defaults (exact IDs and slugs, below and R-NOCOST) stay until an alias is measured (DL-114). This creates
 no new settings layer; the recommended defaults are the ones stated below. Existing override precedence and explicit `model: null` semantics
@@ -229,7 +231,7 @@ returns no model to A's code and A has no probe, so the refusal of a reported co
 A (a fact). B retains its no-inference CLI-selection check (`bin/review_adapters_v2.py:108-177` @ B `ab86e86`;
 receipt scope `cli-selection`, `provider_started: false`; U1a evidence in `decisions/2026-10-09-execution-planning.md`).
 The historical CLI 2.1.282 receipt establishes that selection format, not every installed version or runtime identity. On A every
-shipped preset names its model by the `opus` alias, which Claude Code resolves to the latest Opus (code.claude.com/docs/en/model-config,
+shipped preset names its model by an alias: `opus` for the base, `-high` and `-max` presets, and `fable` for the `-fable` pair (DL-182). Claude Code resolves `opus` to the latest Opus (code.claude.com/docs/en/model-config,
 fetched 2026-10-06: an alias points to the recommended version and updates over time; only a full model name pins a version), so
 an older Claude model is NOT selectable on A and the default is the latest Opus, not a fixed `claude-opus-5-5` (owner
 2026-10-06, [D-PRESET-ALIASES-20261006](../decisions/owner-register.md#D-PRESET-ALIASES-20261006); C12 and C34 state
@@ -552,12 +554,12 @@ route as follows; a false condition leaves every route in its R-CONTAIN no-web p
     the pinned `-c web_search="disabled"`; the read-only sandbox, `approval_policy=never` and `--ignore-rules` stay
     (`3rd-Agent/wrappers/codex_wrapper.py:103-116`, `:466`).
   - claude: the native leg is spawned as its preset's web twin by the closed table — `cross-family-review-reviewer` →
-    `-web`, `-high` → `-high-web`, `-max` → `-max-web` (`lib/roster_v2.py`
+    `-web`, `-high` → `-high-web`, `-max` → `-max-web`, `-fable` → `-fable-web` (`lib/roster_v2.py`
     `CLAUDE_WEB_TWINS`, `:500` `_claude_web_twin`, called from `render_dispatch` at `:980` @ triad `3894879`); a web
     preset maps to itself under a true condition and to its base under a false one; a name outside the table is refused
-    at resolve (R-ROSTER). Every listed preset has a twin, and the export ships all six files
+    at resolve (R-ROSTER). Every listed preset has a twin, and the export ships all eight files
     (`3rd-Agent/export_plugin.py` `VERBATIM_AGENT_FILES`). Twin content is fixed by a build-time check
-    (`tests/unit/skills/t23-review-web-c32.sh` axis 9), not a runtime read. The shipped twins (`.claude/agents/cross-family-review-reviewer-web.md`, `-high-web.md`, `-max-web.md`) are, for a rebuild:
+    (`tests/unit/skills/t23-review-web-c32.sh` axis 9), not a runtime read. The shipped twins (`.claude/agents/cross-family-review-reviewer-web.md`, `-high-web.md`, `-max-web.md`, `-fable-web.md`) are, for a rebuild:
     the base preset's model and effort; tools `Read`, `Grep`, `Glob`, `WebSearch`, `WebFetch` and nothing that runs or
     writes; and a body whose web rule is the content of the shared `review-web-permission` clause
     (`prompts/common-clauses.md`).
