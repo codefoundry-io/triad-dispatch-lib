@@ -233,6 +233,14 @@
       "carrier": "stderr of a print-mode run whose per-user quota is exhausted — the sentence line, then an `AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): …\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"retryable\":true,…}` JSON line; vendor exit 3; the reset countdown at the end of the sentence changes and is outside the match",
       "token": "cli-subscription-cap",
       "observed": "2026-10-16T21:13Z (agy 1.4.0, host A's account, a cross-family review leg on the Google route; run-log 20261016T211324Z-87139-71634e78; classified `unknown` by the shipped lists, learned into host A's machine extension by the repair loop with apply_patch.py --verify-run-log). `RESOURCE_EXHAUSTED` alone is NOT a match for this token: the bare word is a gemini server-capacity pattern"
+    },
+    {
+      "cli": "agy",
+      "line": "error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 2h53m55s.",
+      "match": "third-party quota reached. please switch to gemini models or upgrade your subscription to increase your limits",
+      "carrier": "stderr of a failed run",
+      "token": "cli-subscription-cap",
+      "observed": "2026-11-29"
     }
   ]
 }
