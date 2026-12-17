@@ -1199,9 +1199,21 @@ lies under the attempt's own `logs/<cli>/runs` and its `wrapper_cmd` equals the 
 every review marker removed (on A the log-dir env value) runs as an ordinary call — no construction can refuse before
 inference a command that carries no review marker — and is caught at collection, never agreement. The native claude
 spawn on A has no receipt (DL-18): the subagent it was spawned as is not checked (a fact).
-Compare observable native submissions against the host-specific dispatch contract, preserving the assigned identity, controls and exact decoded strings.
-Distinguish missing or unauthorized fields from permitted tool metadata and from fields the host withholds, which remain unverified.
-A confirmed invocation mismatch prevents use of that round for the gate even if collection agreed, while preserving normal reply recording and sealing.
+Compare observable native submissions against the host-specific dispatch contract ([C85](../cases/cases.json)),
+preserving assigned identity, controls and exact decoded strings. Distinguish missing or unauthorized fields from
+permitted tool metadata and withheld fields, which remain unverified.
+
+- On A, call `Agent` with the exact `native.subagent_type` from `dispatch.json` (the web twin when web is authorized)
+  and `prompt` equal to the exact decoded content of `prompt.txt`, including its final LF if present.
+  The only additional fields are a required string `description` used solely as a neutral label and an optional boolean
+  `run_in_background`. Keep reviewer instructions and additional input out of `description`. Omit `model`, `effort`
+  and every other override or field.
+- On B, use the exact tool and closed argument set of the sealed invocation in `allocation.json`, including each
+  assigned value and the exact decoded `message`.
+
+Stop an invocation before launch if a mismatch is detected. For a proven failure to launch, apply [R-RETRY](#R-RETRY)
+on the unchanged basis. If the mismatched invocation launched a reviewer, the leader must withhold the round from
+gate use even if collection agreed. Preserve normal reply recording and sealing and use a fresh full round.
 Duplicate JSON members are rejected at the original-text boundary before extraction or normalization can discard evidence
 (On A: the wrapper schema path, `3rd-Agent/wrappers/_common.py:197-234` `_reject_duplicate_pairs`; the v2 admission
 of every route's result, `lib/verdict_v2.py:277-311` `_reject_duplicate` / `_parse_strict` @ triad `e9960053`; the

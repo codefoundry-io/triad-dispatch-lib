@@ -299,6 +299,8 @@ def test_agy_153_read_file_is_a_shared_containment_rule():
 
 
 def test_native_dispatch_case_tracks_both_hosts_without_claiming_conformance():
+    rule = _rule("R-BIND")
+    assert "[C85]" in rule and "[R-RETRY](#R-RETRY)" in rule
     case = cases()["C85"]
     assert case["surface"] == "review-lifecycle"
     assert "R-BIND" in case["rule"]

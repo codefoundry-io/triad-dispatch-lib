@@ -2,9 +2,10 @@
 
 ## Native invocation evidence — 2026-12-17 (not tagged)
 
-- R-BIND clarifies host-specific comparison of observable native submissions and
-  distinguishes withheld fields from a confirmed mismatch. A confirmed mismatch
-  blocks gate use while normal reply recording and sealing proceed.
+- R-BIND defines each host's native invocation contract and adds a leader gate
+  rule. A confirmed mismatch in a call that launched a reviewer blocks gate
+  use even if collection agreed. Preserve normal reply recording and sealing.
+  Proven failures to launch follow R-RETRY on the unchanged basis.
 - C85 and DL-182 record the cross-host conformance checks. A and B are both NOT RUN.
 
 ## agy 1.5.3 custom-agent tool set — 2026-11-08 (not tagged)
