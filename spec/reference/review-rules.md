@@ -1199,6 +1199,9 @@ lies under the attempt's own `logs/<cli>/runs` and its `wrapper_cmd` equals the 
 every review marker removed (on A the log-dir env value) runs as an ordinary call — no construction can refuse before
 inference a command that carries no review marker — and is caught at collection, never agreement. The native claude
 spawn on A has no receipt (DL-18): the subagent it was spawned as is not checked (a fact).
+Compare observable native submissions against the host-specific dispatch contract, preserving the assigned identity, controls and exact decoded strings.
+Distinguish missing or unauthorized fields from permitted tool metadata and from fields the host withholds, which remain unverified.
+A confirmed invocation mismatch prevents use of that round for the gate even if collection agreed, while preserving normal reply recording and sealing.
 Duplicate JSON members are rejected at the original-text boundary before extraction or normalization can discard evidence
 (On A: the wrapper schema path, `3rd-Agent/wrappers/_common.py:197-234` `_reject_duplicate_pairs`; the v2 admission
 of every route's result, `lib/verdict_v2.py:277-311` `_reject_duplicate` / `_parse_strict` @ triad `e9960053`; the

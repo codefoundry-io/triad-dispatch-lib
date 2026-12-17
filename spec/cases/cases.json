@@ -766,6 +766,18 @@
         "A": "NOT RUN — host A implementation pending (authoring/shared-dev-log.md DL-178).",
         "B": "NOT RUN — check of B's AGY profile route suggested (DL-178)."
       }
+    },
+    {
+      "id": "C85",
+      "surface": "review-lifecycle",
+      "rule": "R-BIND",
+      "summary": "Observable native submissions preserve the allocated dispatch",
+      "input": "Formal v2 native reviews with valid bound replies. A: compare the allocated Agent preset and prompt with a call carrying a string description, with or without boolean run_in_background. Controls: missing description, wrong preset or prompt, and an unassigned model, effort or other override. B: compare the closed collaboration.spawn_agent call including task_name, fork_turns, model, reasoning_effort and message. Controls: wrong tool, missing or extra exposed argument, and wrong assigned value. Both hosts: exercise a known partial projection (including a masked field and a visible extra argument), unknown observation coverage, and terminal-only evidence. Include a confirmed post-launch mismatch and a proven failure to launch. For both hosts, compare decoded strings with Korean, quotes, leading and trailing spaces, LF and a final newline, including equivalent JSON escape spellings and controls changing one character or dropping the final LF.",
+      "expected": "Matching calls conform, including A's permitted metadata and equivalent JSON encodings of the same decoded strings. Compare every field of a complete call and every visible field, including extras, of a known partial projection. In a complete call a missing required field is a mismatch, as is any visible unauthorized field. Withheld fields and unknown observation coverage remain unverified without adding a gate blocker. On either host, a terminal receipt alone leaves the submitted arguments unverified. Existing required receipts remain mandatory and no receipt or field is added. A confirmed invocation mismatch survives later opacity and blocks gate use even if collection agreed. After launch, record the mismatch by review ID, attempt and binding in leader notes and the project checkpoint outside captured and sealed files. Record the reply and seal normally, keep the seal intact, and use a fresh full round. Apply existing retry rules to a proven failure to launch.",
+      "tests": {
+        "A": "NOT RUN — native Claude conformance requested (DL-182).",
+        "B": "NOT RUN — native Codex conformance requested (DL-182)."
+      }
     }
   ]
 }

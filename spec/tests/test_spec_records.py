@@ -296,3 +296,15 @@ def test_agy_153_read_file_is_a_shared_containment_rule():
     row = _row("DL-178")
     assert row[1] == "C84" and "OPEN (A" in row[6] and "CHECK-B" in row[6]
     assert re.search(r"(?:^|; )OWNER", _row("DL-179")[6])
+
+
+def test_native_dispatch_case_tracks_both_hosts_without_claiming_conformance():
+    case = cases()["C85"]
+    assert case["surface"] == "review-lifecycle"
+    assert "R-BIND" in case["rule"]
+    assert set(case["tests"]) == {"A", "B"}
+    assert all(result.startswith("NOT RUN") for result in case["tests"].values())
+
+    row = _row("DL-182")
+    assert row[1] == "C85"
+    assert "CHECK-A" in row[6] and "CHECK-B" in row[6]

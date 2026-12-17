@@ -1,5 +1,12 @@
 # Changelog
 
+## Native invocation evidence — 2026-12-17 (not tagged)
+
+- R-BIND clarifies host-specific comparison of observable native submissions and
+  distinguishes withheld fields from a confirmed mismatch. A confirmed mismatch
+  blocks gate use while normal reply recording and sealing proceed.
+- C85 and DL-182 record the cross-host conformance checks. A and B are both NOT RUN.
+
 ## agy 1.5.3 custom-agent tool set — 2026-11-08 (not tagged)
 
 - R-CONTAIN (agy leg): record the measured agy 1.5.3 fact — a custom agent is offered only `read_file` (`Path`),
