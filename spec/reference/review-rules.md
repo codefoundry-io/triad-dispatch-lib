@@ -1199,11 +1199,88 @@ lies under the attempt's own `logs/<cli>/runs` and its `wrapper_cmd` equals the 
 every review marker removed (on A the log-dir env value) runs as an ordinary call — no construction can refuse before
 inference a command that carries no review marker — and is caught at collection, never agreement. The native claude
 spawn on A has no receipt (DL-18): the subagent it was spawned as is not checked (a fact).
+Compare observable native submissions against the host-specific dispatch contract ([C85](../cases/cases.json)),
+preserving assigned identity, controls and exact decoded strings. Distinguish missing or unauthorized fields from
+permitted tool metadata and withheld fields, which remain unverified.
+
+- On A, call `Agent` with the exact `native.subagent_type` from `dispatch.json` (the web twin when web is authorized)
+  and `prompt` equal to the exact decoded content of `prompt.txt`, including its final LF if present.
+  The only additional fields are a required string `description` used solely as a neutral label and an optional boolean
+  `run_in_background`. Keep reviewer instructions and additional input out of `description`. Omit `model`, `effort`
+  and every other override or field.
+- On B, use the exact tool and closed argument set of the sealed invocation in `allocation.json`, including each
+  assigned value and the exact decoded `message`.
+
+Stop an invocation before launch if a mismatch is detected. For a proven failure to launch, apply [R-RETRY](#R-RETRY)
+on the unchanged basis. If the mismatched invocation launched a reviewer, the leader must withhold the round from
+gate use even if collection agreed. Preserve normal reply recording and sealing and use a fresh full round.
 Duplicate JSON members are rejected at the original-text boundary before extraction or normalization can discard evidence
 (On A: the wrapper schema path, `3rd-Agent/wrappers/_common.py:197-234` `_reject_duplicate_pairs`; the v2 admission
 of every route's result, `lib/verdict_v2.py:277-311` `_reject_duplicate` / `_parse_strict` @ triad `e9960053`; the
 raw-reply admission `lib/validate_verdict.py` is removed @ triad `12b1dd6f`, DL-128. On B: its review
 wrapper/result paths including explicit v2, `bin/validate_v2.py:34`; see C14/C30).
+
+### Native Codex file input (B only, [C86](../cases/cases.json))
+
+Use file delivery for new formal v2 native Codex allocations on B. Earlier B
+inline bases use their retained toolkit under the existing pin check. A and
+CLI routes keep their respective delivery contracts. Preserve native task
+identity, fresh context, model, effort, web policy and timeouts.
+
+Render once per attempt and retain the exact UTF-8 prompt, including whitespace
+and any final LF, as `results/<leg>/attempt-N/prompt.md`. Exclusively create a
+read-only regular copy at `inputs/<leg>/attempt-N/prompt.md` under the managed
+round root. Seal its canonical absolute path and expected SHA-256 in host
+custody. Keep that copy separate from the mandatory allocation files so the
+recorder can still preserve a reply if the copy is lost. Restrict added access
+to the assigned file and preserve R-PREPARE packet access and C70 related-source
+discovery.
+
+Immediately before handing the native invocation to the leader for spawn,
+host code verifies path identity, regular-file read-only status and SHA-256.
+Refuse unavailable, linked, stale or mismatched input. The leader submits the
+sealed invocation verbatim under C85. Its short `message` gives the safely
+quoted assigned path and instructs one standalone raw read at the default tool
+budget before review. On discovering acquisition failure, clipping or missing
+text, the child stops and reports it. Use the single raw read with no child
+digest call, budget override, split read or reread. C86 adds no byte ceiling,
+session ingestion or hook. On B, observed access to another attempt's file
+copy or substitution of a file artifact for an allocated inline prompt blocks
+gate use under C85 and R-PREPARE.
+
+When the leader observes a failure or receives a loss report, record it through
+the existing `v2-record-native --read-evidence PATH` input. In the observations
+list of an `observed` envelope, use an object with exactly these fields:
+`kind` = `native-input-failure`, integer `attempt`, `agent_id`, `path` and
+`reason`. Match the exact attempt, the accepted terminal receipt's agent ID and
+the sealed assigned path, including when the reason concerns forbidden access.
+Use `acquisition-failed`, `clipped`, `mismatch`, `forbidden-access` or
+`loss-reported`. Require the six existing fields in the outer `review_binding` (`attempt`,
+`content_digest`, `family`, `leg_name`, `review_id` and `route`). Reject stale
+or malformed typed evidence before terminal writes. Reserve the exact failure
+kind for native attempts. On B native attempts, a report with `agent_id`, `attempt`,
+`path` and `reason` that names the assigned file or a delivery failure reason
+must use that kind. Preserve unrelated free-form observations, including a
+source read carrying those keys for another file and an unrelated reason. Preserve
+optional evidence and the distinction between omitted or unexposed data and an
+observed empty list. The digest checks on-disk identity. Valid typed evidence
+records a bound observation or report. Exact model receipt, hidden submission
+fields and loss after the recorded tool result can remain unverified.
+
+Recheck the assigned copy at terminal recording and at collection. A failed
+host check or valid typed failure at recording seals the attempt as `INVALID`,
+even alongside `SAFE`. Preserve the actual reply, including a negative answer,
+and the trusted terminal receipt. Persist the failure in sealed custody so
+restoring the copy cannot rehabilitate the attempt. If the copy fails its
+check after sealing, collection treats the affected attempt as invalid and
+withholds agreement without rewriting custody. Use a fresh full round after
+a launched delivery failure. Apply [R-RETRY](#R-RETRY) to an eligible diagnosed
+pure `FAILED_TO_RUN` on the unchanged basis, with a fresh attempt path.
+Before retry handoff and again at collection, recheck every prior assigned
+copy for this leg. Loss on an older attempt blocks further same-basis dispatch
+and agreement even if the latest copy is intact. Wrong
+input, known loss and failed acquisition are delivery failures. Use the
+existing verdict and terminal receipt schemas and managed export and cleanup.
 
 ## Preparation, verification, cleanup (lifecycle obligations)
 

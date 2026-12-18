@@ -1,5 +1,26 @@
 # Changelog
 
+## Native Codex file delivery specification — 2026-12-18 (not tagged)
+
+- R-BIND specifies the owner-selected Option B for new formal v2 native Codex
+  allocations on Host B. It binds the short invocation to an attempt-specific
+  file, requires host path and SHA-256 checks and one default-budget raw read,
+  and uses existing optional read evidence for known delivery failures.
+- C86 and DL-183 track acceptance. Known delivery failure blocks agreement
+  even with SAFE. Unexposed observations stay unknown and diagnosed pure
+  execution failures retain retry eligibility only with all earlier copies intact.
+  Keep unrelated source-read observations even if they share report keys.
+  Host B has partial test and probe evidence. Host A runtime compatibility
+  and release adoption remain unverified.
+
+## Native invocation evidence — 2026-12-17 (not tagged)
+
+- R-BIND defines each host's native invocation contract and adds a leader gate
+  rule. A confirmed mismatch in a call that launched a reviewer blocks gate
+  use even if collection agreed. Preserve normal reply recording and sealing.
+  Proven failures to launch follow R-RETRY on the unchanged basis.
+- C85 and DL-182 record the cross-host conformance checks. A and B are both NOT RUN.
+
 ## agy 1.5.3 custom-agent tool set — 2026-11-08 (not tagged)
 
 - R-CONTAIN (agy leg): record the measured agy 1.5.3 fact — a custom agent is offered only `read_file` (`Path`),
