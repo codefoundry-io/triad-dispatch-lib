@@ -56,6 +56,7 @@ def _status_ids(pattern):
 def test_dev_log_footer_matches_the_status_cells():
     assert _footer_ids("Rows with B work open:") == _status_ids(r"OPEN \(B")
     assert _footer_ids("Rows with A work open:") == _status_ids(r"OPEN \(A")
+    assert _footer_ids("Checks suggested for A:") == _status_ids(r"CHECK-A")
     assert _footer_ids("Checks suggested for B:") == _status_ids(r"CHECK-B")
     assert _footer_ids("Rows awaiting the owner:") == _status_ids(r"(?:^|; )OWNER")
 
@@ -322,4 +323,4 @@ def test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption(
 
     row = _row("DL-183")
     assert row[1] == "C86"
-    assert "CHECK-B" in row[6]
+    assert "CHECK-A" in row[6] and "CHECK-B" in row[6]

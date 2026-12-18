@@ -437,6 +437,8 @@ Rows with A work open: DL-160, DL-176, DL-178.
 
 Rows with B work open: DL-72, DL-77, DL-79, DL-84, DL-85, DL-86, DL-92, DL-176.
 
+Checks suggested for A: DL-182, DL-183.
+
 Checks suggested for B: DL-13, DL-14, DL-16, DL-22, DL-42, DL-43, DL-67, DL-89, DL-90, DL-117, DL-118, DL-120, DL-136, DL-143, DL-144, DL-149, DL-150, DL-152, DL-165, DL-167, DL-169, DL-170, DL-171, DL-173, DL-178, DL-182, DL-183.
 
 B's installation-coexistence checks in DL-105/108/109 are WITHDRAWN under

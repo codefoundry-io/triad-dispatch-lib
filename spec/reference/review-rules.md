@@ -1233,9 +1233,11 @@ contracts. Preserve native spawning, fresh context, model, effort, web policy
 and timeouts.
 
 Render the full prompt once per attempt and seal its exact UTF-8 bytes, including
-whitespace and any final LF, by SHA-256 in allocation custody. Bind the digest and
-canonical path to the allocation's v2 review binding. Exclusively create a
-read-only regular copy per review, leg and attempt in the managed round's
+whitespace and any final LF, by SHA-256 in allocation custody. Keep the prompt
+digest and canonical path as allocation custody metadata. All six existing v2
+binding values (`attempt`, `content_digest`, `family`, `leg_name`, `review_id`
+and `route`) remain unchanged. Exclusively create a read-only regular copy per
+review, leg and attempt in the managed round's
 dedicated input area outside results, logs, shared review material and the reviewed
 tree. Reject links and reuse. Extend reviewer access only to the assigned file.
 Preserve R-PREPARE packet access and C70 related-source discovery.
@@ -1245,9 +1247,10 @@ SHA-256 and qualified read budget. The bootstrap requires a separate digest chec
 followed by one standalone raw read before any review-material access. Stop on
 failure or truncation without retrying or combining partial reads. Pass the
 sealed invocation verbatim. Hidden submission fields remain unverified under
-C85. An observed substitution or unauthorized read of custody, logs, results
-or another prompt blocks gate use, including on inline attempts. Existing inline
-observability limits still apply. File mode requires the delivery checks below
+C85. On B, observed access to another attempt's file input copy or use of a
+file-mode artifact in place of the allocated inline prompt blocks gate use under
+C85 and R-PREPARE. Inline attempts rely on the existing checks and observation
+coverage under those rules. Only B file mode requires the delivery checks below,
 even when submission fields are hidden.
 
 Verify the copy against the seal before launch, after termination when recording
