@@ -1220,6 +1220,59 @@ of every route's result, `lib/verdict_v2.py:277-311` `_reject_duplicate` / `_par
 raw-reply admission `lib/validate_verdict.py` is removed @ triad `12b1dd6f`, DL-128. On B: its review
 wrapper/result paths including explicit v2, `bin/validate_v2.py:34`; see C14/C30).
 
+### Native Codex file input (B only, [C86](../cases/cases.json))
+
+B may qualify file delivery for new formal v2 native Codex reviews. Record the
+qualified host version, model, permitted input location and a conservative
+single-read limit measured in UTF-8 bytes under the actual host tool budget,
+including multibyte text. Select a qualified configuration before freezing the
+basis and bind the delivery mode to it. A mode change requires a new basis.
+Check the actual rendered byte length before launch and stop on overflow or an
+unknown limit. A, CLI routes and existing inline allocations keep their delivery
+contracts. Preserve native spawning, fresh context, model, effort, web policy
+and timeouts.
+
+Render the full prompt once per attempt and seal its exact UTF-8 bytes, including
+whitespace and any final LF, by SHA-256 in allocation custody. Bind the digest and
+canonical path to the allocation's v2 review binding. Exclusively create a
+read-only regular copy per review, leg and attempt in the managed round's
+dedicated input area outside results, logs, shared review material and the reviewed
+tree. Reject links and reuse. Extend reviewer access only to the assigned file.
+Preserve R-PREPARE packet access and C70 related-source discovery.
+
+Allocate a short deterministic bootstrap in `message` with the exact path,
+SHA-256 and qualified read budget. The bootstrap requires a separate digest check
+followed by one standalone raw read before any review-material access. Stop on
+failure or truncation without retrying or combining partial reads. Pass the
+sealed invocation verbatim. Hidden submission fields remain unverified under
+C85. An observed substitution or unauthorized read of custody, logs, results
+or another prompt blocks gate use, including on inline attempts. Existing inline
+observability limits still apply. File mode requires the delivery checks below
+even when submission fields are hidden.
+
+Verify the copy against the seal before launch, after termination when recording
+the attempt, and at collection. Require host-observed evidence tied to the
+accepted child, attempt and tool calls. Verify the digest check and the single
+successful read at the exact allocated path, in order and before any
+reviewed-input access. Compare the decoded stdout payload actually made visible
+to the child after tool output caps against the complete sealed UTF-8 bytes,
+without trimming or newline conversion. Reject truncated, split, repeated or
+mixed payloads, unverifiable order or path, and forbidden access. This evidence
+establishes tool delivery only. A hash, self-report or valid verdict alone cannot
+establish delivery. Verbatim persistence after context compaction is unverified.
+
+Seal the minimal evidence with the attempt for collection and export. Retain the
+binding, child and call identities, target, order and access checks, pre/post
+digests, read status and exact compared payload alongside the canonical prompt.
+Exclude raw session and provider logs. To reach agreement, collection verifies
+the evidence and the live copy. Stop known failures before launch and apply
+[R-RETRY](#R-RETRY) only for eligible proven nonlaunch on an unchanged basis.
+Preserve terminal evidence on failure. Missing, stale, changed or unverified
+delivery after launch blocks agreement and requires a fresh full round. Preserve
+existing verdict schemas and required host receipts. After verified export,
+normal managed cleanup may remove the temporary input. Later gate checks use
+the sealed exported evidence and prompt.
+
 ## Preparation, verification, cleanup (lifecycle obligations)
 
 <a id="R-PREPARE"></a>

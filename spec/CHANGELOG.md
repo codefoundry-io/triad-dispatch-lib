@@ -1,5 +1,13 @@
 # Changelog
 
+## Native Codex file delivery specification — 2026-12-18 (not tagged)
+
+- R-BIND defines optional Host B file delivery for qualified formal v2 native
+  Codex reviews, including sealed input custody, one verified child-visible
+  read, and evidence that survives managed cleanup.
+- C86 and DL-183 record the acceptance checks. Host B qualification and adoption
+  and Host A compatibility are NOT RUN.
+
 ## Native invocation evidence — 2026-12-17 (not tagged)
 
 - R-BIND defines each host's native invocation contract and adds a leader gate

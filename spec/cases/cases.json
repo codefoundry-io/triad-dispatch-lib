@@ -778,6 +778,18 @@
         "A": "NOT RUN — native Claude conformance requested (DL-182).",
         "B": "NOT RUN — native Codex conformance requested (DL-182)."
       }
+    },
+    {
+      "id": "C86",
+      "surface": "review-lifecycle",
+      "rule": "R-BIND",
+      "summary": "Host B native file delivery proves the child received the sealed prompt",
+      "input": "Run an actual formal v2 native Codex file review with a known defect exposed by an unchanged dependency and a late required instruction. Include multibyte UTF-8 and a final LF. Controls cover stale attempts, missing files, links, an unknown limit or overflow, child-visible truncation despite a correct file, split or repeated reads, digest mixed into stdout, missing or wrong-child evidence, late reads, identical bytes at a forbidden path, sibling-result access, and mutation after the read. Replay exported checks after managed cleanup. Exercise existing inline, Host A and CLI routes for compatibility.",
+      "expected": "Only qualified B file allocations can launch. The accepted child's digest check precedes a single successful read at the bound path before reviewed-input access. The complete child-visible payload after output caps matches the sealed bytes, and the reply identifies the defect and follows the late instruction. Reject invalid delivery or access and retain terminal evidence. Eligible proven nonlaunch follows R-RETRY on the unchanged basis. After launch, failed verification blocks agreement and requires a fresh full round. Exported checks remain verifiable after cleanup. Inline, A and CLI delivery contracts are preserved, and the assigned file grants no sibling-result access.",
+      "tests": {
+        "A": "NOT RUN — compatibility check only (DL-183).",
+        "B": "NOT RUN — file-route qualification and host adoption checks pending (DL-183)."
+      }
     }
   ]
 }
