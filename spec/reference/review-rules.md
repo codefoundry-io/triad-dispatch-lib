@@ -1257,7 +1257,11 @@ the sealed assigned path, including when the reason concerns forbidden access.
 Use `acquisition-failed`, `clipped`, `mismatch`, `forbidden-access` or
 `loss-reported`. Require the six existing fields in the outer `review_binding` (`attempt`,
 `content_digest`, `family`, `leg_name`, `review_id` and `route`). Reject stale
-or malformed typed evidence through the existing validation boundary. Preserve
+or malformed typed evidence before terminal writes. Reserve the exact failure
+kind for native attempts. On B native attempts, a report with `agent_id`, `attempt`,
+`path` and `reason` that names the assigned file or a delivery failure reason
+must use that kind. Preserve unrelated free-form observations, including a
+source read carrying those keys for another file and an unrelated reason. Preserve
 optional evidence and the distinction between omitted or unexposed data and an
 observed empty list. The digest checks on-disk identity. Valid typed evidence
 records a bound observation or report. Exact model receipt, hidden submission
@@ -1271,7 +1275,10 @@ restoring the copy cannot rehabilitate the attempt. If the copy fails its
 check after sealing, collection treats the affected attempt as invalid and
 withholds agreement without rewriting custody. Use a fresh full round after
 a launched delivery failure. Apply [R-RETRY](#R-RETRY) to an eligible diagnosed
-pure `FAILED_TO_RUN` on the unchanged basis, with a fresh attempt path. Wrong
+pure `FAILED_TO_RUN` on the unchanged basis, with a fresh attempt path.
+Before retry handoff and again at collection, recheck every prior assigned
+copy for this leg. Loss on an older attempt blocks further same-basis dispatch
+and agreement even if the latest copy is intact. Wrong
 input, known loss and failed acquisition are delivery failures. Use the
 existing verdict and terminal receipt schemas and managed export and cleanup.
 

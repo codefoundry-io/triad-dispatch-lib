@@ -8,8 +8,10 @@
   and uses existing optional read evidence for known delivery failures.
 - C86 and DL-183 track acceptance. Known delivery failure blocks agreement
   even with SAFE. Unexposed observations stay unknown and diagnosed pure
-  execution failures retain existing retry eligibility. Host B qualification
-  and adoption and Host A compatibility are NOT RUN.
+  execution failures retain retry eligibility only with all earlier copies intact.
+  Keep unrelated source-read observations even if they share report keys.
+  Host B has partial test and probe evidence. Host A runtime compatibility
+  and release adoption remain unverified.
 
 ## Native invocation evidence — 2026-12-17 (not tagged)
 
