@@ -321,11 +321,11 @@ def test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption(
     assert case["surface"] == "review-lifecycle"
     assert case["rule"] == "R-BIND"
     assert set(case["tests"]) == {"A", "B"}
-    assert case["tests"]["A"].startswith("NOT RUN")
+    assert case["tests"]["A"].startswith("n/a") and "Not run:" in case["tests"]["A"]
     assert case["tests"]["B"].startswith("PARTIAL")
     assert "test_v2_round_custody.py" in case["tests"]["B"]
     assert "test_v2_round_cli.py" in case["tests"]["B"]
 
     row = _row("DL-183")
     assert row[1] == "C86"
-    assert "CHECK-A" in row[6] and "CHECK-B" in row[6]
+    assert "CONFORMS-A" in row[6] and "CHECK-A" not in row[6] and "CHECK-B" in row[6]

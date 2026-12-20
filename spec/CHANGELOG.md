@@ -1,5 +1,14 @@
 # Changelog
 
+## Host A results for C85 and C86 — 2026-12-20 (not tagged)
+
+- Host A applies R-BIND's native call contract (C85) as leader procedure and a printed dispatch line
+  (triad `54371eed`). C85 `tests.A` is PARTIAL and DL-182 is `FIXED-A`; the launched-mismatch controls and
+  the terminal CLI are not run.
+- Host A's C86 compatibility check: it has no native file delivery and keeps inline delivery; one live round
+  ran on the adopted toolkit. DL-183 is `CONFORMS-A`. Hidden submission fields and end-to-end replay of
+  earlier inline attempts on Host B remain unverified.
+
 ## C86 release evidence — 2026-12-20 (not tagged)
 
 - Host B shipped the retry and source observation fixes in
