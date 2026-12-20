@@ -306,11 +306,13 @@ def test_native_dispatch_case_tracks_both_hosts_without_claiming_conformance():
     assert case["surface"] == "review-lifecycle"
     assert "R-BIND" in case["rule"]
     assert set(case["tests"]) == {"A", "B"}
-    assert all(result.startswith("NOT RUN") for result in case["tests"].values())
+    assert case["tests"]["A"].startswith("PARTIAL") and "Not run:" in case["tests"]["A"]
+    assert case["tests"]["B"].startswith("NOT RUN")
 
     row = _row("DL-182")
     assert row[1] == "C85"
-    assert "CHECK-A" in row[6] and "CHECK-B" in row[6]
+    assert "FIXED-A" in row[6] and "CHECK-A" not in row[6] and "CHECK-B" in row[6]
+    assert "DL-182" not in _footer_ids("Checks suggested for A:")
 
 
 def test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption():
