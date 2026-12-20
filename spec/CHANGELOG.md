@@ -1,5 +1,12 @@
 # Changelog
 
+## C86 release evidence — 2026-12-20 (not tagged)
+
+- Host B shipped the retry and source observation fixes in
+  [v0.2.567](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.567).
+  C86 and DL-183 retain partial coverage. Host A runtime compatibility, hidden
+  submission fields and end-to-end replay of earlier inline attempts remain unverified.
+
 ## Native Codex file delivery specification — 2026-12-18 (not tagged)
 
 - R-BIND specifies the owner-selected Option B for new formal v2 native Codex
@@ -10,8 +17,8 @@
   even with SAFE. Unexposed observations stay unknown and diagnosed pure
   execution failures retain retry eligibility only with all earlier copies intact.
   Keep unrelated source-read observations even if they share report keys.
-  Host B has partial test and probe evidence. Host A runtime compatibility
-  and release adoption remain unverified.
+  At the time of this entry, Host B had partial test and probe evidence.
+  Host A runtime compatibility and Host B release adoption were unverified.
 
 ## Native invocation evidence — 2026-12-17 (not tagged)
 
