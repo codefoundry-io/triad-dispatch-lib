@@ -28,6 +28,13 @@
   Proven failures to launch follow R-RETRY on the unchanged basis.
 - C85 and DL-182 record the cross-host conformance checks. A and B are both NOT RUN.
 
+## Host A claude preset pair on the fable alias — 2026-11-29 (not tagged)
+
+- R-ROSTER, R-MODEL and R-REVIEW-WEB name host A's closed claude preset list as four base presets and their
+  `-web` twins: base, `-high` and `-max` on the `opus` alias and `-fable` on the `fable` alias (owner 2026-11-29).
+  The shipped default roster still names the base preset. Dev-log DL-184 (`FIXED-A`, triad `0df52fe4`); the row
+  reached `main` on 2026-12-20.
+
 ## agy 1.5.3 custom-agent tool set — 2026-11-08 (not tagged)
 
 - R-CONTAIN (agy leg): record the measured agy 1.5.3 fact — a custom agent is offered only `read_file` (`Path`),
