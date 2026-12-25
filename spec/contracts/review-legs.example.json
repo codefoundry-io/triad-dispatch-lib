@@ -20,7 +20,7 @@
       "enabled": true,
       "acceptance": "required",
       "codex": {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": "high"
       },
       "timeout_s": 900,

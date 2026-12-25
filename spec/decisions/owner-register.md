@@ -2,6 +2,37 @@
 
 Dates in decision headings and IDs are the owner's local date (KST, UTC+9); timestamps given with `Z` are UTC.
 
+<a id="D-REVIEW-LEGS-20261225"></a>
+## D-REVIEW-LEGS-20261225: the review legs run the newest models; the codex default becomes gpt-6.3-astra / high
+
+Owner, 2026-12-25, typed (verbatim; source: host A's leader session record (unpublished)):
+
+> 3자 리뷰 최신모델로 설정해 버전명이 달라졌을거야
+
+Reading recorded with the decision (the leader's, not the owner's words): the three-party review legs are set to the
+newest models, and the version names have changed.
+
+Recorded effect for the codex leg: the recommended codex review default becomes `gpt-6.3-astra` with reasoning `high`
+on both hosts, replacing `gpt-6-astra` / `high` ([D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)). It stays an exact
+model ID (R-ROSTER); the explicit-null override and the requested-versus-runtime identity rules are unchanged. The
+Claude leg and the Google leg are not changed by this record.
+
+Evidence:
+
+- OpenAI documentation, fetched 2026-12-25: https://developers.openai.com/api/docs/models says "use GPT-6.3 Astra, our
+  flagship model for complex reasoning and coding" and lists GPT-6 Astra further down in the full catalog;
+  https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex starts the Codex CLI with `-m gpt-6.3-astra`.
+- Host A, measured 2026-12-25 on its machine: codex-cli 0.180.0; one live call through host A's codex wrapper with
+  `--model gpt-6.3-astra --reasoning high --sandbox read-only` returned exit 0 (wrapper audit row 2026-12-25T04:30:53Z,
+  classification `ok`, requested model `gpt-6.3-astra`).
+- Reasoning stays `high`. The owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at `high`) was
+  made on `gpt-6-astra`; it has not been measured again on `gpt-6.3-astra`. This is a recorded fact, not a rule.
+
+Host state on 2026-12-25: host A has the new default in its working tree (shipped default roster, four-leg example,
+`tests/unit/skills/t12-roster-v2.sh` axes 36, 37 and 37e; PASS=213 FAIL=0); the commit is pending the owner's sign-off.
+Host B's adoption is pending; nothing about its code was measured for this change. Effects: `R-ROSTER` codex paragraph,
+C35, `contracts/review-legs.example.json`, `units.json` (`A_shipped`); `authoring/shared-dev-log.md` DL-186.
+
 <a id="D-SHARED-RUNTIME-COMPAT-20261023"></a>
 ## D-SHARED-RUNTIME-COMPAT-20261023: specify common runtime backward compatibility
 
@@ -239,7 +270,7 @@ new rule; every row points at the normative location.
 | D-9 RULED (2026-09-19) | Review legs have no web tools: DENY `google_web_search` / `web_fetch` by explicit rows in the shared gemini read-only policy; investigations (R-INVEST) keep web with the `web-evidence` clause. The rule is per OPERATION, not per CLI: codex `web_search` disabled, agy review agents without web tools (B's read-only builder drops `read_url` for review dispatch only), gemini deny rows, every review prompt renderer stops permitting web (codex F2). Applied first; the runtime effect is verified where gemini is in service (owner: apply now, leave the untested part as a separate config-like record) **Superseded for REVIEW web on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (standing authorization; the no-web posture applies only to a false condition). | `contracts/gemini-readonly.toml` (rows at 200), `contracts/gemini-readonly.verify.toml` (V1-V5, NOT RUN), C15, `R-GOOGLE` convention sentence, `R-CONTAIN` gemini bullet; host A applied (t50); B: codex removes the two tools from its 999 allow list |
 | Codex rev-1 addendum review (2026-09-19) | Findings F1–F8 accepted and applied by the claude leader — status accuracy (C28 NOT applied on either host), D-9 as an operation-level rule, executable V3/V5 with an isolated control and an evidence rule, C28 wording, Google shape pin in the v2 migration list, byte-identical vendoring of the policy (one definition), C4 original-vs-owned-copy split; leader-level wire choices aligned (`path`, three canonical verdicts, optional `correction`, uncertainty-only negative = DO NOT MERGE + `open_questions`, `SAFE`/`Major` import aliases only) | `R-CONTAIN`, `contracts/gemini-readonly{,.verify}.toml`, C4/C15/C28/C29, `contracts/leg-verdict-mapping.md`, `prompts/leg-google.md`, `units.json`, `spikes/2026-09-19-google-web-evidence.md` |
 | Directive (2026-09-19, one place) | A large host restructuring is coming: rulings and conventions are written ONCE, in this shared repository; host documents carry pointers, never a second narration ("do not make the work happen three times") | `reference/spec-authoring.md § 3/§ 4`, `R-GOOGLE` convention; host plans quote verbatim only |
-| Directive (2026-09-25, codex baseline and comparison; shared development log) | Codex review BASELINE = `gpt-5.6-terra` / `xhigh` as shipped roster DATA on both hosts (a shipped `null` had left host A's baseline to the operator's personal CLI configuration). Host A additionally runs a COMPARISON entry `codex-astra` = `gpt-6-astra` / `high` in its next round; both entries count, and the terra/astra difference is a ledger observation, never a vote or a policy. The Claude review leg is `claude-opus-5-5` / `xhigh` (the 2026-09-25 default-model handoff). PRD and spec move together; what the other host must fix is written into a shared development log, not a session note **Codex baseline superseded on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (`gpt-6-astra` / `high`); one codex leg with no comparison entry is the leader's reading of "Leg terra 없애고 astra high  로 교체 …" (`authoring/shared-dev-log.md` DL-39). | `R-ROSTER` codex paragraph, C35, `contracts/review-legs.example.json`; `authoring/shared-dev-log.md` (`R-DEV-LOG`) |
+| Directive (2026-09-25, codex baseline and comparison; shared development log) | Codex review BASELINE = `gpt-5.6-terra` / `xhigh` as shipped roster DATA on both hosts (a shipped `null` had left host A's baseline to the operator's personal CLI configuration). Host A additionally runs a COMPARISON entry `codex-astra` = `gpt-6-astra` / `high` in its next round; both entries count, and the terra/astra difference is a ledger observation, never a vote or a policy. The Claude review leg is `claude-opus-5-5` / `xhigh` (the 2026-09-25 default-model handoff). PRD and spec move together; what the other host must fix is written into a shared development log, not a session note **Codex baseline superseded on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (`gpt-6-astra` / `high`; the model name changed again on 2026-12-25, [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225)); one codex leg with no comparison entry is the leader's reading of "Leg terra 없애고 astra high  로 교체 …" (`authoring/shared-dev-log.md` DL-39). | `R-ROSTER` codex paragraph, C35, `contracts/review-legs.example.json`; `authoring/shared-dev-log.md` (`R-DEV-LOG`) |
 | Codex verification amendment (2026-09-19; technical disposition) | Earlier F3/F4 verification changes required further corrections A1–A4; the owner authorized Codex to publish the bounded shared-spec amendment. Runtime checks remain NOT RUN and shipped policy bytes were unchanged; Claude (host A) runs the amended contract byte-for-byte: `3rd-Agent/wrappers/policies/gemini-readonly.toml` equals `contracts/gemini-readonly.toml` @ triad `ee011968` (DL-68) | `decisions/rev-1-codex-verification-amendment.md`; procedure only in `contracts/gemini-readonly.verify.toml`, C15, `R-GOOGLE` |
 
 Withdrawn at the owner's word: a usage-measurement item (2026-09-19) is not recorded anywhere.
@@ -409,6 +440,8 @@ at publication. Both hosts' legacy entry points (on A the small review path and 
 four-leg gate and the fixed legacy formal route) do not bind the standing authorization — recorded non-conformance facts
 (R-REVIEW-WEB On A and On B), not exceptions; whether to keep or retire them was an open owner item
 (`authoring/shared-dev-log.md` DL-59), answered below for host A.
+
+**Superseded on 2026-12-25 for the codex model name by [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225)** (`gpt-6.3-astra` / `high`); reading (b) and the web decisions stand.
 
 Owner answers, 2026-10-03, typed (verbatim; source: host A's leader session record (unpublished)):
 
