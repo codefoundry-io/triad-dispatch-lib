@@ -1,5 +1,14 @@
 # Changelog
 
+## Review legs: codex default gpt-6.3-astra / high — 2026-12-25 (not tagged)
+
+- Owner decision `D-REVIEW-LEGS-20261225` (`decisions/owner-register.md`). R-ROSTER: the recommended codex review
+  default is `gpt-6.3-astra` / `high` on both hosts, replacing `gpt-6-astra` / `high`;
+  `contracts/review-legs.example.json` and C35 follow. Reasoning stays `high`; the 2026-10-21 `xhigh` observation was
+  made on `gpt-6-astra` and is not measured again. The Claude and Google legs are unchanged.
+- Host A has the new default in its working tree (commit pending the owner's sign-off); host B's adoption is pending.
+  Dev-log DL-186.
+
 ## Host A results for C85 and C86 — 2026-12-20 (not tagged)
 
 - Host A applies R-BIND's native call contract (C85) as leader procedure and a printed dispatch line
