@@ -1020,3 +1020,35 @@ Source findings and the request to A are in
 [the shared diagnosis](2026-10-09-review-read-boundary.md).
 Effect: R-PROMPT, common code-purpose clause, C70/C71. No native-leg change, revision
 adoption, installation or release is authorized by this record.
+
+<a id="D-REVIEW-TIERS-20261225"></a>
+## D-REVIEW-TIERS-20261225: two review tiers by what a round reviews
+
+Owner, 2026-12-25, typed (verbatim, one message of two lines; source: host A's leader session record
+(unpublished)), later the same day than [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225):
+
+> 주요변경사항 플랜에만 카본 하이 아스트라 xhigh 오푸스 xhigh
+> 일반 코드 머지게이트는 난이도 보통의 플랜에는 네온 하이 아스트라 하이 오퓨스 하이를 리뷰어로
+
+("오푸스" / "오퓨스" [sic], as typed: Opus.) Just before it the leader had asked which model the Claude review
+leg runs on (the Fable preset, or Opus as it is); the owner picked the option "Opus 그대로 (xhigh)".
+
+Reading recorded with the decision (the leader's, not the owner's words): (a) a round runs at one of two tiers.
+Only a plan with major changes runs the Google leg on the Carbon model at `high`, codex at reasoning `xhigh` and
+the Claude leg on Opus at `xhigh`. An ordinary code merge gate, or a plan of ordinary difficulty, runs the Google
+leg on the Neon model at `high`, codex at reasoning `high` and the Claude leg on Opus at `high`. (b) "아스트라"
+is the codex model of D-REVIEW-LEGS-20261225 (`gpt-6.3-astra`); the tier changes its reasoning only. (c) The
+Claude leg stays on the Opus presets; the Fable preset is not the review default. (d) The leader names the kind of
+a round before it is prepared; the tier is roster data of the round and is never derived by code.
+
+Facts beside the decision: the owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at
+`high`) was made on `gpt-6-astra` and has not been measured again on `gpt-6.3-astra`; this decision sets `xhigh`
+for a plan with major changes all the same. `agy models` on agy 1.6.4 (host A's machine, 2026-12-25) lists the
+Neon and the Carbon model with a `high` tier each. No round has run at the major-change tier since this decision;
+host A's first round at the ordinary tier was dispatched on 2026-12-25.
+
+Not decided by this message: which tier a host's shipped default carries when no override is given. The shipped
+examples carry the Claude leg at `xhigh` with codex at `high`, which is neither tier as a whole.
+
+Effects: R-ROSTER (the codex paragraph); `authoring/shared-dev-log.md` DL-187. No case, contract or shipped
+default changes with this record; no release or adoption is implied.
