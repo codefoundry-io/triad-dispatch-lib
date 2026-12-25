@@ -1,5 +1,13 @@
 # Changelog
 
+## Review tiers by what a round reviews — 2026-12-25 (not tagged)
+
+- Owner decision `D-REVIEW-TIERS-20261225` (`decisions/owner-register.md`). R-ROSTER: a round runs at one of two
+  tiers - a plan with major changes only: Carbon `high`, codex `xhigh`, the Claude leg `xhigh`; an ordinary code
+  merge gate or a plan of ordinary difficulty: Neon `high`, codex `high`, the Claude leg `high`. The leader names
+  the kind; the tier is roster data of the round. No case, contract or shipped default changes. Open for the
+  owner: which tier a shipped default carries. Dev-log DL-187.
+
 ## Review legs: codex default gpt-6.3-astra / high — 2026-12-25 (not tagged)
 
 - Owner decision `D-REVIEW-LEGS-20261225` (`decisions/owner-register.md`). R-ROSTER: the recommended codex review
