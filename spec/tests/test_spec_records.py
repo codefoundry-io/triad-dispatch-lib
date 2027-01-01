@@ -407,3 +407,11 @@ def test_c35_example_uses_the_recorded_model_recommendation():
     codex = next(leg["codex"] for leg in example["legs"] if leg["name"] == "codex")
     assert (codex["model"], codex["reasoning"]) == ("gpt-6.3-astra", "high")
     assert codex["model"] in " ".join(_row("DL-189")[4:6])
+
+
+def test_c87_keeps_host_a_outdated_installation_refusal_open():
+    row = _row("DL-188")
+    assert row[1] == "C87"
+    assert "OPEN (A" in row[6]
+    assert "DL-188" in _footer_ids("Rows with A work open:")
+    assert "pre-dispatch refusal" in cases()["C87"]["tests"]["A"]
