@@ -1,5 +1,11 @@
 # Changelog
 
+## Host A results for C87 — 2027-01-01 (not tagged)
+
+- Host A applies R-PROMPT's common instruction input and the per-call memory controls as written; C87 `tests.A` is
+  PARTIAL with the recorded limits of its routes. DL-186 gains two facts: when a running Claude Code session uses an
+  edited agent file, and what a text-mode read does to CRLF. No rule, schema or package change.
+
 ## Review context distinction — 2027-01-01 (not tagged)
 
 - R-PROMPT distinguishes exec file autoload, native inherited instructions, memory and conversation history.
