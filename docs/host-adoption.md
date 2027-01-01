@@ -13,8 +13,26 @@ The four configurable routes and native callback interfaces remain supported.
 Implement a shared semantic change once here with its specification, code and
 cases; implement host mechanisms in their owning repository.
 
+## Host evidence — 2027-01-01
+
+| Host | Verified distribution and scope |
+| --- | --- |
+| Claude (A) | Latest public release [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987) adopted dev7. [distribution main `1e95ed3`](https://github.com/codefoundry-io/triad-dispatch/commit/1e95ed3ed73b42e2c45375c8a13025d2733b303d) identifies 0.2.2009 and pins dev7. DL-177 records the 0.2.1987 shared-runtime inventory; C81-C83 stay NOT RUN on A. [PR #42](https://github.com/codefoundry-io/triad-dispatch-lib/pull/42) and [PR #43](https://github.com/codefoundry-io/triad-dispatch-lib/pull/43) supply bounded C87 observations. |
+| Codex (B) | [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568) is published from `ba3a79df0f2cd7e147349a33cbc3cc08927f3780` with dev7. [post-merge CI 53142782711](https://github.com/codefoundry-io/triad-codex-dispatch/actions/runs/53142782711) passed, and all 402 distributed files and 27 adopted hashes were verified. The earlier 0.2.565 installation and fresh-session checks below apply to that release. |
+| AGY | [AGY source `aa4b8db`](https://github.com/codefoundry-io/agy-triad-dispatch/commit/aa4b8db07881cf299ec174e2f23c310196975600) pins dev4. Current dev7 adoption and shared-runtime lifecycle coverage are unverified. |
+
+[A's distribution roster](https://github.com/codefoundry-io/triad-dispatch/blob/1e95ed3ed73b42e2c45375c8a13025d2733b303d/skills/triad-cross-family-review/spec/review-legs.default.json)
+at 0.2.2009 selects Codex `gpt-6-astra` / `high` and Google
+`gemini-4-carbon-high` / `high`. [B's release roster](https://github.com/codefoundry-io/triad-codex-dispatch/blob/ba3a79df0f2cd7e147349a33cbc3cc08927f3780/contracts/review-legs.default.json)
+at 0.2.568 selects `gpt-5.6-terra` / `xhigh` for Codex. DL-189 records the separate
+`gpt-6.3-astra` / `high` recommendation and A's attributed working-tree observation.
+DL-187 records the owner-directed per-round tier selection. Shipped default
+selections and the selected round's review tier are separate evidence.
+
 <a id="latest-host-follow-up-2026-10-23"></a>
-## Latest host follow-up (2026-10-24)
+## Host follow-up (2026-10-24)
+
+<a id="latest-host-follow-up-2026-10-24"></a>
 
 Library [dev7](https://github.com/codefoundry-io/triad-dispatch-lib/releases/tag/v0.1.0.dev7)
 is published from `62c3a741b729c6359cc5079a0306fad1fdd1fac8`. Claude's public
@@ -61,8 +79,8 @@ AGY's default branch `feat/agy-triad-dispatch` still records dev4 in
 `bin/library_adoption.py` (`VERSION`). The latest
 [Claude proposal](https://github.com/codefoundry-io/triad-dispatch/pull/1) and
 [AGY proposal](https://github.com/codefoundry-io/agy-triad-dispatch/pull/2)
-comments request dev7 typed locations and shared-runtime integration/lifecycle
-verification; they do not report completion. Those host-owned follow-ups remain.
+comments requested dev7 typed locations and shared-runtime integration/lifecycle
+verification. The references above record the later Claude dev7 adoption.
 
 Host-owned installation does not require duplicate common runtimes. Shared
 launcher reuse and backward compatibility follow
@@ -77,7 +95,7 @@ and artifacts, exercise their supported consumer corpus, preserve native adapter
 and receipt identity, and perform transactional publication/removal themselves.
 Passing these pure APIs does not establish host C81-C83 conformance. The current
 library implementation is published, and the bounded Codex adoption evidence is
-recorded above; Claude and AGY retain their pinned adoption work.
+recorded above. Claude's dev7 evidence and AGY's current pin appear in the 2027-01-01 table.
 
 <a id="current-recorded-adoption-2026-10-22"></a>
 ## Historical adoption snapshot (2026-10-22)

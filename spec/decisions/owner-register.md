@@ -9,8 +9,7 @@ The owner requests issue 39 fact checking, canonical specification updates and C
 distinguishing exec automatic loading from native instruction inheritance. Use the latest stable CLI;
 update unsupported installations instead of adding old-version fallbacks. R-PROMPT/C87 and the
 [evidence and handoff](2027-01-01-review-context.md) define explicit common instructions, supported per-call
-memory controls and honest residual context reporting. This scope does not authorize global configuration,
-another host's code, merge or a new release.
+memory controls and honest residual context reporting. The initial scope was source work. The subsequent joint review and Codex publication are recorded in that handoff.
 
 <a id="D-AGY-MIN-VERSION-20261108"></a>
 ## D-AGY-MIN-VERSION-20261108: no backward compatibility with older agy builds; tell the user to update
@@ -24,8 +23,8 @@ Owner, 2026-11-08 (verbatim): "하위호환성 유지할거야 업데이트를 �
 
 Leader's reading: do not keep compatibility code for older agy builds. Host A's read-only agy path requires agy
 >= 1.5.3 (the only measured version) and refuses an older build before any spawn with one line telling the user to
-run `agy update` (`config-conflict`, the existing floor form); its agent `tools:` lists name only what 1.5.3 offers
-(`read_file`, `finish`; the research agent adds `read_url_content` and `search_web`), and its census, hook and gate
+run `agy update` (`config-conflict`, the existing floor form); its review agent `tools:` list names `read_file` and `finish`. The research definition also lists `search_web` and
+the registry-known `read_url_content`, which was unavailable in the 1.5.3 probes. The census, hook and gate
 accept `read_file` only. The owner updates agy by hand (owner 2026-11-08: "내가 주기적으로 할께").
 
 Applies: R-CONTAIN (agy leg), C84, DL-178, DL-181. Host B chooses its own route; this ruling binds host A and allows,
@@ -94,9 +93,9 @@ Evidence:
 - Reasoning stays `high`. The owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at `high`) was
   made on `gpt-6-astra`; it has not been measured again on `gpt-6.3-astra`. This is a recorded fact, not a rule.
 
-Host state on 2026-12-25: host A has the new default in its working tree (shipped default roster, four-leg example,
-`tests/unit/skills/t12-roster-v2.sh` axes 36, 37 and 37e; PASS=213 FAIL=0); the commit is pending the owner's sign-off.
-Host B's adoption is pending; nothing about its code was measured for this change. Effects: `R-ROSTER` codex paragraph,
+On 2026-12-25 Host A reported the model in its working tree (default roster, four-leg example and
+`tests/unit/skills/t12-roster-v2.sh` axes 36, 37 and 37e; PASS=213 FAIL=0). [A's distribution roster](https://github.com/codefoundry-io/triad-dispatch/blob/1e95ed3ed73b42e2c45375c8a13025d2733b303d/skills/triad-cross-family-review/spec/review-legs.default.json) at 0.2.2009
+selects `gpt-6-astra` / `high`. [B's release roster](https://github.com/codefoundry-io/triad-codex-dispatch/blob/ba3a79df0f2cd7e147349a33cbc3cc08927f3780/contracts/review-legs.default.json) selects `gpt-5.6-terra` / `xhigh`. Effects: `R-ROSTER` codex paragraph,
 C35, `contracts/review-legs.example.json`, `units.json` (`A_shipped`); `authoring/shared-dev-log.md` DL-189.
 
 <a id="D-SHARED-RUNTIME-COMPAT-20261023"></a>

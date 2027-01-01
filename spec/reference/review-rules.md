@@ -289,7 +289,7 @@ An ordinary code merge gate, or a plan of ordinary difficulty: codex reasoning `
 model at `high`, the Claude leg at `high`. The leader names the kind before the round is prepared; the tier is
 roster data of that round (an override, frozen like any selection) and is never derived by code. Which tier a
 host's shipped default carries when no override is given is not decided (`authoring/shared-dev-log.md` DL-187).
-A host's SHIPPED default roster
+The host's shipped selection is separately recorded in C35. A host's shipped default roster
 carries an explicit model selection for every leg — the measured alias where its CLI accepts one, else the exact
 model ID: a shipped `null` resolves to the operator's personal CLI configuration and makes the
 review baseline differ per machine (found on host A, `authoring/shared-dev-log.md`
@@ -362,10 +362,10 @@ WebFetch` only (`bin/claude_wrapper.py:417-418`) and restricts no tool list, its
 plan` (`:419-420`); a native codex investigation runs in the host's own codex session, and no B
 code selects its web (open, DL-39). Web evidence in an investigation is a FETCHED page: the
 leg cites the URL it fetched and the date or version visible on that page; a search summary is a pointer, never a
-citation; an unfetched, placeholder or undated claim is UNSURE. On agy >= 1.4.8 the agy route cannot fetch a page (R-REVIEW-WEB,
-[D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)), so its web facts stay
-pointers and a deciding one is fetched by another leg or the leader; the clause text follows in the next library release
-(DL-180). The host appends the shared clause `web-evidence`
+citation; an unfetched, placeholder or undated claim is UNSURE. When an AGY route supplies search results alone,
+another leg or the leader fetches the page for any deciding claim
+([D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). The investigation
+prompt update remains tracked in DL-180. The host appends the shared clause `web-evidence`
 (`prompts/investigation.md`) LAST on every web-enabled Google INVESTIGATION. Existing host
 audit/redaction/failure-log/retention rules apply; no new permanent exact-text or page store is required (D-B2).
 Verify prompt assembly in tests and actual fetched-page interpretation through bounded task-authorized evidence.
@@ -672,11 +672,11 @@ add technology classification or automatic web triggers. The investigation `web-
 appended in REVIEW. Raw investigations remain separate under R-INVEST;
 the raw Claude `--web` permit does not add review accounting or rewrite the caller's prompt.
 
-Measured fact and ruling (agy route): on agy >= 1.4.8 in print mode the agy route has `search_web` but no page fetch —
-`read_url_content` is registry-known but not offered (vendor bug #1353; measured on agy 1.5.3, C84,
-`decisions/2026-11-08-agy-153-toolset.md`). Web stays authorized for every review leg, the agy leg included (owner,
-[D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). An agy leg's web fact is a
-search POINTER (the summary and its redirect URL), never fetched evidence (C29); a web fact that decides a finding is
+Host A measured `search_web` in agy 1.5.3 print mode; `read_url_content` was registry-known but unavailable (C84,
+`decisions/2026-11-08-agy-153-toolset.md`). [Vendor issue #1353](https://github.com/google-antigravity/antigravity-cli/issues/1353)
+separately reports the missing page fetch on Windows 1.4.8. Web stays authorized for every review leg, the agy leg included (owner,
+[D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). An agy search summary and its redirect URL are a
+search POINTER (C29); a web fact that decides a finding is
 verified on the raw page, by a leg that can fetch (codex `--search`, the claude leg) or by the leader, before it is
 acted on.
 

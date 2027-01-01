@@ -28,11 +28,10 @@ The dev7 follow-up was delivered manually to
 [Codex #46](https://github.com/codefoundry-io/triad-codex-dispatch/pull/46#issuecomment-6373568489),
 [Claude #1](https://github.com/codefoundry-io/triad-dispatch/pull/1#issuecomment-6373568959)
 and [AGY #2](https://github.com/codefoundry-io/agy-triad-dispatch/pull/2#issuecomment-6373569416).
-Codex 0.2.565 adopts dev7 with verified local installation and fresh skill
-exposure; Claude [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987) adopts dev7 and renders the roster
-locations (C81-C83 NOT RUN on A, DL-177); AGY has a dev7 request with no
-completion reported. See
-[dated host evidence and limits](host-adoption.md#latest-host-follow-up-2026-10-24).
+Codex [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568) ships dev7. Claude adopted dev7 in [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987), and
+its [distribution main `1e95ed3`](https://github.com/codefoundry-io/triad-dispatch/commit/1e95ed3ed73b42e2c45375c8a13025d2733b303d) identifies 0.2.2009 with the same pin. AGY's default branch
+pins dev4. See the [host adoption record](host-adoption.md) for the release evidence,
+the earlier Codex 0.2.565 installation checks and remaining lifecycle limits.
 Publication, automatic notices, manual requests and host completion remain
 separate. This reconciliation does not change App settings or retry delivery.
 

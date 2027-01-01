@@ -45,24 +45,48 @@ against the bound selection. Drift holds dispatch; changed controls require a ne
 
 In [B's source candidate](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53) at `542c03f`, Claude
 preflight and v2 structured calls request the two switches only for the child, including calls with `--agent`.
-The tests check argument and environment handling. They do not establish account access or effective loaded context.
+The tests cover argument and environment handling. The later publication evidence below leaves account access and effective
+loaded context unverified.
 Legacy/raw calls keep their existing behavior. AGY/Gemini retain recorded unknown context limits. The shipped Codex host
 has no exec reviewer route; the exec guidance belongs to hosts that actually invoke exec.
 
-## Host handoff and verification boundaries
+## Issue disposition and host evidence
 
-- A/Claude: issue 39 reports native `omitClaudeMd`, exec `--no-read-memories` and instruction insertion work. These are
-  host-attributed, not a fresh source/behavior certification here. Confirm actual subagent versus main `--agent` semantics,
-  current CLI channel, common instruction bytes, later file discovery and residual context on A's own routes.
-- B/Codex at `542c03f` passed 23 focused tests and four skill validators. The dedicated executor's macOS run
-  passed 2,994 tests with five skips. The role scenario used a simulated catalog. Formal review, effective memory
-  isolation, token savings and deployment remain unverified.
-- AGY: verify any supported per-call memory/rules control against current official interfaces and record actual limits;
-  retain the route if no control is available. No cross-host code or global settings are changed by this handoff.
+Issue #39 is resolved for the fact check, canonical specification and Codex
+implementation. C87 and [DL-186](../authoring/shared-dev-log.md#rows) record
+the evidence by host.
 
-The issue's author measurements do not replace this work's tests. Source checks do not prove service context, native
-profile activation, distribution, installation, merge or publication. Cross-host review/adoption remains asynchronous
-and is not reported as complete.
+- A/Claude's [PR #42](https://github.com/codefoundry-io/triad-dispatch-lib/pull/42)
+  reports partial macOS evidence for a common bound input, retry, exec
+  `--no-read-memories` and a live Claude subagent with `omitClaudeMd`. Its
+  fixtures exercise Unicode, delimiters, CRLF and final LF. The report records
+  that text-mode reads had normalized CRLF and that a running Claude Code session
+  picked up an edited agent definition on its next turn. It supplies no
+  corresponding host revision or Ubuntu, AGY, plugin preset or verdict-impact
+  verification.
+- A's [PR #43](https://github.com/codefoundry-io/triad-dispatch-lib/pull/43)
+  and DL-188 record two additional limits. Gemini CLI's `-p` path can rewrite
+  an `@` followed by a word to a matching file path and append the file's content.
+  This was checked in source only. In one Claude Code 2.1.358 subagent run,
+  instruction files from the reviewed tree and the enclosing checkout arrived
+  on file reads despite `omitClaudeMd`. The option concerns startup context.
+- [B/Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53)
+  at `b5d2a9f` passed 2,997 tests with five skips, 101 focused tests and four
+  validators. The owner-approved two-person gate with Claude Fable at `xhigh`
+  and Astra at `high` agreed on the joint library #40/#41 and Codex #53 scope.
+  [Codex 0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568)
+  was published at `ba3a79df0f2cd7e147349a33cbc3cc08927f3780`. Its
+  [post-merge CI](https://github.com/codefoundry-io/triad-codex-dispatch/actions/runs/53142782711)
+  passed. All 402 distributed files and 27 adopted hashes were verified.
+  The tests used a simulated role catalog. Actual native role activation,
+  effective provider context, token savings and installation remain unverified.
+- AGY memory and instruction controls remain unverified. Record supported
+  per-call controls and remaining route limits when evidence becomes available.
+  Retain the route when no control is available.
+
+No library release accompanies these records. The initial B source candidate
+at `542c03f` had 23 focused cases and 2,994 passes with five skips; the later
+exact-head evidence above supersedes it.
 
 The cost preference for Haiku or Luna applies to exploratory tests, including token measurements.
 Implementation, dedicated skill verification and formal review follow the owning project's existing rules.

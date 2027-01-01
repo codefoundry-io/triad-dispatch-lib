@@ -2,16 +2,30 @@
 
 Updated: 2027-01-01
 
-## Issue 39 source work
+## Issue #39 and current host evidence
 
-R-PROMPT/C87 now distinguish exec automatic instruction loading from native inherited instructions and
-require explicit common bound review instructions plus route-specific memory controls/limits.
-The [fact check and host handoff](../spec/decisions/2027-01-01-review-context.md) separates official evidence
-from the issue author's measurements. [Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53)
-passed dedicated source checks at `542c03f`. Formal review remains incomplete. Other-host adoption and effective
-provider context remain unverified. No new package release is claimed.
+[Issue #39](https://github.com/codefoundry-io/triad-dispatch-lib/issues/39) is resolved for the fact check,
+canonical specification and Codex implementation. R-PROMPT/C87 define one
+explicit bound instruction input and route-specific memory controls and limits.
+The [fact check and host handoff](../spec/decisions/2027-01-01-review-context.md)
+separates documentation, author-reported observations and verified source checks.
 
-The release/adoption section below is the dated 2026-10-24 record, not a fresh audit of all host releases.
+- [Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53) at `b5d2a9f` passed 2,997 tests with five skips,
+  101 focused tests and four validators. The owner-approved two-person review
+  with Claude Fable at `xhigh` and Astra at `high` agreed on the joint #40/#41
+  and Codex #53 scope. [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568) was published from `ba3a79df0f2cd7e147349a33cbc3cc08927f3780`.
+  [post-merge CI 53142782711](https://github.com/codefoundry-io/triad-codex-dispatch/actions/runs/53142782711) passed. All 402 distributed files and 27 adopted hashes were verified.
+  Installation, live memory-disabled native role activation, effective provider
+  context and token savings remain unverified for this release.
+- Host A's C87 results in [PR #42](https://github.com/codefoundry-io/triad-dispatch-lib/pull/42) are author-reported and partial. [PR #43](https://github.com/codefoundry-io/triad-dispatch-lib/pull/43)
+  adds a source-only Gemini finding and one Claude observation. Host A's latest
+  public release is [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987). Its [distribution main `1e95ed3`](https://github.com/codefoundry-io/triad-dispatch/commit/1e95ed3ed73b42e2c45375c8a13025d2733b303d) identifies 0.2.2009 and pins dev7.
+  The dated dev7 adoption evidence is in [PR #29](https://github.com/codefoundry-io/triad-dispatch-lib/pull/29).
+- [Codex PR #50](https://github.com/codefoundry-io/triad-codex-dispatch/pull/50) supplies Codex C84 source support for AGY 1.5.3, shipped
+  in 0.2.567 and 0.2.568. Live custom-profile packet-read coverage remains
+  unverified. [AGY source `aa4b8db`](https://github.com/codefoundry-io/agy-triad-dispatch/commit/aa4b8db07881cf299ec174e2f23c310196975600) pins dev4. AGY's C87 context controls remain unverified.
+
+The historical release and adoption evidence below records its original dates.
 
 ## Current release and follow-ups
 
@@ -49,11 +63,9 @@ merged at `660abcb518d2246aeac33b6d3ec619ce2a564051` and released
 [0.2.565](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.565)
 with dev7. Its bounded review, CI, local installation and fresh-session evidence
 is recorded in [the dated host follow-up](host-adoption.md#latest-host-follow-up-2026-10-24).
-Claude's public distribution pins dev7 since [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987) and renders the
-typed roster locations; it consumes no common runtime, C81-C83 stay NOT RUN on A
-and its use of the common runtime is an owner decision (DL-177). AGY's default
-branch pins dev4; its dev7 typed diagnostics and shared-runtime integration and
-lifecycle work remain requested, with no completion reported.
+Host A adopted dev7 and typed roster locations in [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987).
+Its common-runtime inventory is DL-177; C81-C83 stay NOT RUN on A. The host
+releases and current pins are recorded above.
 
 [Issue #9](https://github.com/codefoundry-io/triad-dispatch-lib/issues/9) is
 [closed/completed by owner instruction](https://github.com/codefoundry-io/triad-dispatch-lib/issues/9#issuecomment-6373642690):
@@ -62,8 +74,9 @@ values, raw messages and verdict-side diagnostic extensions are outside this
 scope. Keep the existing schema identity (#17) and `acceptance` contract (#21).
 The dev7 release notes retain the earlier partial/open wording for issue #9;
 the owner closure linked above supersedes that issue-status wording.
-[Issue #5](https://github.com/codefoundry-io/triad-dispatch-lib/issues/5) remains
-open, `OWNER-DEFERRED`, for five boundary proposals; it is not a current defect.
+[Issue #5](https://github.com/codefoundry-io/triad-dispatch-lib/issues/5) is
+closed as not planned. The L1/L4/L6/L8/L9 extraction proposals are deferred
+and ownership stays with the hosts.
 
 ## Shared runtime compatibility dev6 — published
 
@@ -175,7 +188,7 @@ publication evidence; it merged at `62c3a741b729c6359cc5079a0306fad1fdd1fac8`.
 The preceding metadata-only
 obstacle is historical following the approved dev5/dev6 library behavior and
 Codex 0.2.564 deployment; its old round still supplies no admission credit.
-Codex 0.2.565 adopts the typed locations; Claude and AGY remain separate follow-ups.
+Codex 0.2.565 and Claude 0.2.1987 adopted the typed locations. AGY remains a separate follow-up.
 Issue #9 is complete; issues #17, #21 and #5 retain their separate dispositions.
 
 ## Historical checkpoints through 2026-10-16
@@ -229,7 +242,7 @@ triaging PRs #8/#11/#12 and issues #9/#10 against main `dac1af6`. The
 defines safe roster diagnostics, a transport-shape API and bounded corrections
 to attributed evidence. The owner subsequently approved minimal implementation,
 both Minor regressions/documentation, the same review composition and GitHub updates.
-Host installation, classifiers and model selection stay guidance; issue #5 remains pending.
+Host installation, classifiers and model selection stayed guidance at this checkpoint. The later issue #5 disposition appears above.
 The separate release-update-PR work was subsequently resumed, as recorded above.
 Review uses the project profile, authorized official web research and 2400-second
 budgets; a plan result does not replace implementation verification.

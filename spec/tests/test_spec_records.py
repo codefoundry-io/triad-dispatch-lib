@@ -300,9 +300,10 @@ def test_agy_153_read_file_is_a_shared_containment_rule():
     assert "C84" in rule and "decisions/2026-11-08-agy-153-toolset.md" in rule
     case = cases()["C84"]
     assert "R-CONTAIN" in case["rule"] and "manage_task" in case["expected"]
-    assert case["tests"]["A"].startswith("PASS (host A") and case["tests"]["B"].startswith("NOT RUN")
+    assert case["tests"]["A"].startswith("PASS (host A") and case["tests"]["B"].startswith("PARTIAL")
+    assert "tests/test_agy_153_adoption.py" in case["tests"]["B"]
     row = _row("DL-178")
-    assert row[1] == "C84" and "FIXED-A" in row[6] and "CHECK-B" in row[6]
+    assert row[1] == "C84" and "FIXED-A" in row[6] and "FIXED-B" in row[6]
 
 
 def test_agy_min_version_ruling_lets_a_host_require_153_and_tell_older_builds_to_update():
@@ -322,7 +323,7 @@ def test_agy_min_version_ruling_lets_a_host_require_153_and_tell_older_builds_to
 
 
 def test_agy_web_evidence_ruling_keeps_web_on_and_treats_agy_search_as_a_pointer():
-    # owner 2026-11-08 (D-AGY-WEB-EVIDENCE-20261108): web stays on for every review leg; agy >= 1.4.8 has no page fetch
+    # owner 2026-11-08 (D-AGY-WEB-EVIDENCE-20261108): the measured agy 1.5.3 search output is a pointer
     register = (ROOT / "decisions/owner-register.md").read_text()
     entry = register[register.index('<a id="D-AGY-WEB-EVIDENCE-20261108"></a>'):]
     entry = entry[:entry.index("<a id=", 10)]

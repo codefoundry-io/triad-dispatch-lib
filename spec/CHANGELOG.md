@@ -1,5 +1,19 @@
 # Changelog
 
+## Specification report closeout — 2027-01-01 (not tagged)
+
+- Resolve issue #39's fact-check, specification and Codex implementation scope.
+  Codex PR #53 passed source checks and the owner-approved two-person joint review
+  with library PRs #40/#41, and was published in
+  [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568).
+  C87 and DL-186 retain Host A's attributed observations and the limits on live
+  native role activation, effective provider context, token savings and installation.
+- C84 records Host A's measured AGY 1.5.3 results and Codex PR #50's bounded
+  implementation, shipped in 0.2.567 and 0.2.568. Live custom-profile packet-read
+  coverage and capabilities on later AGY versions are unverified.
+- Issue #5 closed as deferred. L1/L4/L6/L8/L9 stay with the hosts.
+  No new library release accompanies these records.
+
 ## Two facts from host A's C87 merge gate — 2027-01-01 (not tagged)
 
 - DL-188 records two facts for R-PROMPT's limits: the gemini CLI reads an `@` followed by a word in a `-p` prompt
@@ -35,8 +49,8 @@
   default is `gpt-6.3-astra` / `high` on both hosts, replacing `gpt-6-astra` / `high`;
   `contracts/review-legs.example.json` and C35 follow. Reasoning stays `high`; the 2026-10-21 `xhigh` observation was
   made on `gpt-6-astra` and is not measured again. The Claude and Google legs are unchanged.
-- Host A has the new default in its working tree (commit pending the owner's sign-off); host B's adoption is pending.
-  Dev-log DL-189.
+- Host A reported the new selection in its 2026-12-25 working tree. Codex 0.2.568 ships
+  `gpt-5.6-terra` / `xhigh` in its default roster. Dev-log DL-189 records both alongside the recommendation.
 
 ## Host A results for C85 and C86 — 2026-12-20 (not tagged)
 
@@ -92,8 +106,8 @@
 ## agy web evidence ruling — 2026-11-08 (not tagged)
 
 - Owner ruling [D-AGY-WEB-EVIDENCE-20261108](decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108) (owner words
-  verbatim, the leader's reading marked as such): web stays on for every review leg; on agy >= 1.4.8 in print mode the
-  agy route has `search_web` but no page fetch (vendor bug #1353), so an agy leg's web fact is a search pointer and a web
+  verbatim, the leader's reading marked as such): web stays on for every review leg; Host A observed `search_web` without page fetch on agy 1.5.3 in print
+  mode (vendor issue #1353 separately reports missing page fetch on Windows 1.4.8), so an agy leg's web fact is a search pointer and a web
   fact that decides a finding is verified on the raw page by a leg that can fetch (codex `--search`, the claude leg) or
   by the leader before it is acted on. Sentences added to R-REVIEW-WEB and R-INVEST.
 - Evidence: `spikes/2026-11-08-agy-153-toolset.md` § Web-tool probes (source: [PR #31](https://github.com/codefoundry-io/triad-dispatch-lib/pull/31))
@@ -136,15 +150,14 @@
   [0.2.564](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.564)
   and [0.2.565](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.565).
   These releases supersede the dated candidate/publication wording below.
-- Preserve PR #26's host-attributed Claude dev5/C80 A evidence and current public
-  dev5 pin; AGY's default branch remains dev4. Their dev7 adoption and runtime
-  lifecycle verification remain requested, with no completion reported.
+- Preserve PR #26's host-attributed Claude dev5/C80 A evidence and then-current
+  dev5 pin. See the later dev7 adoption and shared-runtime inventory above.
 - Correct C80 B to the merged PR #47 release and record bounded later PR #49
   review, CI, installation and fresh-session evidence separately from the frozen
   C81-C83 NOT RUN rows. No universal conformance or post-install inference claim.
 - Issues #9 and #25 are closed/completed by owner instruction. Dev7 supplies
   roster instance locations; additional diagnostic extensions are outside scope.
-  Issue #5 remains open, OWNER-DEFERRED, for five boundary proposals.
+  Issue #5 was then open, OWNER-DEFERRED. The 2027-01-01 closure records no shared extraction.
 - PRs #26/#27 carry this reconciliation, changing documentation/evidence
   only, with no runtime, normative rule, schema, prompt, dependency or version change.
 
