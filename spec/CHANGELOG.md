@@ -1,5 +1,12 @@
 # Changelog
 
+## Two facts from host A's C87 merge gate — 2027-01-01 (not tagged)
+
+- DL-188 records two facts for R-PROMPT's limits: the gemini CLI expands an `@<path>` token of a `-p` prompt
+  into the named file's content (read in its source, not run), and a Claude Code subagent with
+  `omitClaudeMd: true` still receives the reviewed tree's CLAUDE.md, and that of the checkout above it, once it
+  reads a file there (one measured run). No rule, schema or package change.
+
 ## Review context distinction — 2027-01-01 (not tagged)
 
 - R-PROMPT distinguishes exec file autoload, native inherited instructions, memory and conversation history.
