@@ -278,8 +278,9 @@ binds and records the preset's pins, the selection it requested, not the model a
 own sub-agent transcript records what ran, and A observes none of these operator settings (a fact; DL-96). A's guide
 for skill users says so (`.claude/skills/triad-cross-family-review/SKILL.md` rule 15 @ triad `ef11f5e`).
 
-The recommended codex review default is `gpt-6-astra` with `high` reasoning on both
-hosts (owner, 2026-10-03, [D-REVIEW-LEGS-20261003](../decisions/owner-register.md#D-REVIEW-LEGS-20261003)); it stays an
+The recommended codex review default is `gpt-6.3-astra` with `high` reasoning on both
+hosts (owner, 2026-12-25, [D-REVIEW-LEGS-20261225](../decisions/owner-register.md#D-REVIEW-LEGS-20261225); it
+replaced `gpt-6-astra` / `high`, owner 2026-10-03, [D-REVIEW-LEGS-20261003](../decisions/owner-register.md#D-REVIEW-LEGS-20261003)); it stays an
 exact model ID until a codex alias is measured (the alias rule above). A host's SHIPPED default roster
 carries an explicit model selection for every leg — the measured alias where its CLI accepts one, else the exact
 model ID: a shipped `null` resolves to the operator's personal CLI configuration and makes the

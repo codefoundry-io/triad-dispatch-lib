@@ -40,7 +40,7 @@
       "contract": "contracts/review-legs.schema.json, contracts/review-legs.example.json",
       "exceptions": "D-5 settled: B project .agents/triad-review-legs.json merges by name with contracts/review-legs.default.json; A retains its host-specific project location; no shared user-global dependency",
       "A_source": ".claude/skills/triad-cross-family-review/lib/roster_v2.py (v2 named roster: shipped data .claude/skills/triad-cross-family-review/spec/review-legs.default.json + project override <source-repo>/.claude/triad-review-legs.json merged by name; per-entry Google chain; dispatch rendering); the resolved roster is frozen per round in <packet-dir>/.roster-r<N>.json (the v1 x-leg loader is removed with the v1 round, triad 12b1dd6f)",
-      "A_shipped": "skills/triad-cross-family-review/lib/roster_v2.py; skills/triad-cross-family-review/spec/review-legs.default.json (codex gpt-6-astra / high at :23-24 @ e4cadf2); skills/triad-cross-family-review/references/review-legs.four-leg.example.json",
+      "A_shipped": "skills/triad-cross-family-review/lib/roster_v2.py; skills/triad-cross-family-review/spec/review-legs.default.json (codex gpt-6.3-astra / high from 2026-12-25, working tree, commit pending; gpt-6-astra / high at :23-24 @ e4cadf2 before); skills/triad-cross-family-review/references/review-legs.four-leg.example.json",
       "B": "bin/review_roster.py resolve_roster; bin/review_round.py resolve-roster; bin/review_adapters_v2.py prepare_adapters; bin/review_round_v2.py create_basis/_invocation (explicit v2); legacy fixed development routes remain separate"
     },
     "google-resolution": {
