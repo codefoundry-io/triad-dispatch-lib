@@ -286,8 +286,8 @@ by what it reviews (owner, 2026-12-25,
 [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225)). A plan with major changes,
 and only that: Codex `gpt-6.3-astra` at `xhigh`, Google on Carbon at `high`, and Claude on Opus at `xhigh`.
 An ordinary code merge gate, or a plan of ordinary difficulty: Codex `gpt-6.3-astra` at `high`, Google on
-Neon at `high`, and Claude on Opus at `high`. The Neon and Carbon selections are explicit AGY tier pins.
-Gemini CLI retains its own route-valid model selection (R-NOCOST). The leader names the kind before preparation and
+Neon at `high`, and Claude on Opus at `high`. The Neon and Carbon tier pins apply only to the AGY route.
+The Gemini CLI route uses an independent route-valid selection (R-NOCOST). The leader names the kind before preparation and
 selects these models and efforts through the host's preset or roster-entry mechanism. Override the model as
 well as effort when the existing selection differs. Preserve other approved overrides. The tier is roster data
 of that round and is frozen like any selection; the host does not derive it. Which tier a
@@ -1667,10 +1667,10 @@ Workspace account signing in with Google may need a Google Cloud project set
 (https://geminicli.com/docs/get-started/authentication/ § Set your Google Cloud project, "Last updated: Sep 18, 2026",
 read 2026-10-04). Q2 and Q-W in the owner register recorded the earlier Pro/HIGH recommendation on both CLIs.
 The later [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225) allows explicit Neon at `high`
-or Carbon at `high` on the AGY route for the corresponding production round under R-ROSTER. Explicit pins also
-remain available for evaluation. The no-override tier for host-shipped rosters remains an owner decision. The
-Gemini CLI selection remains a route-valid Pro model with verifiable HIGH thinking (v0.60.0
-`defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`); never pass an AGY slug to Gemini CLI. Keep
+or Carbon at `high` on the AGY route for the corresponding production round under R-ROSTER. A production round
+using Gemini CLI selects a route-valid Pro model with verifiable HIGH thinking (v0.60.0
+`defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`). Both routes retain explicit evaluation pins;
+never pass an AGY slug to Gemini CLI. The no-override tier for host-shipped rosters remains an owner decision. Keep
 each host's route selection and authentication boundaries (R-GOOGLE, R-AUTH). Flash was retired as a reviewer
 (0 unique blocking defects over ten rounds, owner 2026-09-14). Slugs are dispatch-time values in the roster's
 `agy` / `gemini` block, never constants in code. Record the configured selection separately from the exposed

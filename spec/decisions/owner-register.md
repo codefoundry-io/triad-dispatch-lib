@@ -1108,8 +1108,9 @@ leg on the Neon model at `high`, codex at reasoning `high` and the Claude leg on
 names the model (`gpt-6.3-astra`) selected for both tiers; the reasoning level differs by tier. (c) The
 Claude leg stays on the Opus presets; the Fable preset is not the review default. (d) The leader names the kind of
 a round before it is prepared; the tier is roster data of the round and is never derived by code. The Neon and
-Carbon pins apply on the AGY route for production rounds. On Gemini CLI, use its separate route-valid Pro
-selection with verifiable HIGH thinking. Preserve route selection and authentication.
+Carbon pins apply only on the AGY route for production rounds. A production round using Gemini CLI uses a
+separate route-valid Pro selection with verifiable HIGH thinking. Both routes retain explicit evaluation pins.
+Preserve route selection and authentication.
 
 Facts beside the decision: the owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at
 `high`) was made on `gpt-6-astra` and has not been measured again on `gpt-6.3-astra`; this decision sets `xhigh`
