@@ -2,6 +2,16 @@
 
 Dates in decision headings and IDs are the owner's local date (KST, UTC+9); timestamps given with `Z` are UTC.
 
+<a id="D-REVIEW-CONTEXT-20270101"></a>
+## D-REVIEW-CONTEXT-20270101: distinguish autoload and inheritance
+
+The owner requests issue 39 fact checking, canonical specification updates and Codex skill implementation,
+distinguishing exec automatic loading from native instruction inheritance. Use the latest stable CLI;
+update unsupported installations instead of adding old-version fallbacks. R-PROMPT/C87 and the
+[evidence and handoff](2027-01-01-review-context.md) define explicit common instructions, supported per-call
+memory controls and honest residual context reporting. This scope does not authorize global configuration,
+another host's code, merge or a new release.
+
 <a id="D-SHARED-RUNTIME-COMPAT-20261023"></a>
 ## D-SHARED-RUNTIME-COMPAT-20261023: specify common runtime backward compatibility
 
