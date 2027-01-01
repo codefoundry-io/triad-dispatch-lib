@@ -281,7 +281,15 @@ for skill users says so (`.claude/skills/triad-cross-family-review/SKILL.md` rul
 The recommended codex review default is `gpt-6.3-astra` with `high` reasoning on both
 hosts (owner, 2026-12-25, [D-REVIEW-LEGS-20261225](../decisions/owner-register.md#D-REVIEW-LEGS-20261225); it
 replaced `gpt-6-astra` / `high`, owner 2026-10-03, [D-REVIEW-LEGS-20261003](../decisions/owner-register.md#D-REVIEW-LEGS-20261003)); it stays an
-exact model ID until a codex alias is measured (the alias rule above). A host's SHIPPED default roster
+exact model ID until a codex alias is measured (the alias rule above). A round runs at one of two review tiers,
+by what it reviews (owner, 2026-12-25,
+[D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225)). A plan with major changes,
+and only that: codex reasoning `xhigh`, the Google leg on the Carbon model at `high`, the Claude leg at `xhigh`.
+An ordinary code merge gate, or a plan of ordinary difficulty: codex reasoning `high`, the Google leg on the Neon
+model at `high`, the Claude leg at `high`. The leader names the kind before the round is prepared; the tier is
+roster data of that round (an override, frozen like any selection) and is never derived by code. Which tier a
+host's shipped default carries when no override is given is not decided (`authoring/shared-dev-log.md` DL-187).
+A host's SHIPPED default roster
 carries an explicit model selection for every leg — the measured alias where its CLI accepts one, else the exact
 model ID: a shipped `null` resolves to the operator's personal CLI configuration and makes the
 review baseline differ per machine (found on host A, `authoring/shared-dev-log.md`
