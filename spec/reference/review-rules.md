@@ -286,7 +286,8 @@ by what it reviews (owner, 2026-12-25,
 [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225)). A plan with major changes,
 and only that: Codex `gpt-6.3-astra` at `xhigh`, Google on Carbon at `high`, and Claude on Opus at `xhigh`.
 An ordinary code merge gate, or a plan of ordinary difficulty: Codex `gpt-6.3-astra` at `high`, Google on
-Neon at `high`, and Claude on Opus at `high`. The leader names the kind before the round is prepared and
+Neon at `high`, and Claude on Opus at `high`. The Neon and Carbon selections are explicit AGY tier pins.
+Gemini CLI retains its own route-valid model selection (R-NOCOST). The leader names the kind before preparation and
 selects these models and efforts through the host's preset or roster-entry mechanism. Override the model as
 well as effort when the existing selection differs. Preserve other approved overrides. The tier is roster data
 of that round and is frozen like any selection; the host does not derive it. Which tier a
@@ -1664,7 +1665,18 @@ The following source snapshots predate that withdrawal. On A: one list for every
 gemini `bin/gemini_wrapper.py:43-53` @ `7f75863`; DL-71, DL-80, DL-81). The project family stays on the gemini route because the gemini CLI documents that a Company, School or Google
 Workspace account signing in with Google may need a Google Cloud project set
 (https://geminicli.com/docs/get-started/authentication/ § Set your Google Cloud project, "Last updated: Sep 18, 2026",
-read 2026-10-04). Default model for the Google review leg on BOTH CLIs: the Pro family with a verifiable HIGH thinking configuration (owner Q-W; owner via the codex session, Q2: "두 CLI 모두 Pro 계열 + 확인 가능한 high로 맞춤; 인증 경계 유지"). agy: today's Pro-high catalog slug, recorded in the roster; gemini CLI: a route-valid Pro model whose default thinking level is HIGH (v0.60.0 `defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`; the agy slug is NOT a portable gemini CLI argument). Flash was retired as a reviewer (0 unique blocking defects over ten rounds, owner 2026-09-14). Slugs are dispatch-time values in the roster's `agy` / `gemini` block, never constants in code; the configured default is recorded separately from the exposed runtime identity; the model option stays selectable only so a future model can be evaluated. B's explicit legacy development path remains Auto-only. B's opt-in v2 adapter selects route-valid Pro defaults and checks supported controls before inference; preflight settings do not prove runtime identity. On A the v2 gemini route passes the roster's model (`lib/roster_v2.py:971-972`; shipped data `spec/review-legs.default.json:42`). Deterministic
+read 2026-10-04). Q2 and Q-W in the owner register recorded the earlier Pro/HIGH recommendation on both CLIs.
+The later [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225) allows explicit Neon at `high`
+or Carbon at `high` on the AGY route for the corresponding production round under R-ROSTER. Explicit pins also
+remain available for evaluation. The no-override tier for host-shipped rosters remains an owner decision. The
+Gemini CLI selection remains a route-valid Pro model with verifiable HIGH thinking (v0.60.0
+`defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`); never pass an AGY slug to Gemini CLI. Keep
+each host's route selection and authentication boundaries (R-GOOGLE, R-AUTH). Flash was retired as a reviewer
+(0 unique blocking defects over ten rounds, owner 2026-09-14). Slugs are dispatch-time values in the roster's
+`agy` / `gemini` block, never constants in code. Record the configured selection separately from the exposed
+runtime identity. B's explicit legacy development path remains Auto-only. B's v2 adapter checks supported
+controls before inference; preflight settings do not prove runtime identity. On A the v2 gemini route passes the
+roster's model (`lib/roster_v2.py:971-972`; shipped data `spec/review-legs.default.json:42`). Deterministic
 provider-free checks (help, version, policy, argv, env, preflight) stay in each host's automated suite; only authenticated
 service checks go through the owner-briefing route (R-GOOGLE); an unrun authenticated check is unverified, never green. Gemini formal review requires CLI
 `>= 0.63.0` (owner, D-GEMINI-FLOOR-20261009; includes the earlier headless policy-allow fix) and tests the declared supported range. Gemini `--policy`
@@ -1677,14 +1689,13 @@ model listing, `gemini --help`, 0.60.0; a host-packaged gemini list is display d
 as R-MODEL's one terminal failed-to-run record naming the leg and the model and telling the user to change the roster
 entry; `contracts/vendor-failure-lines.json` holds the measured agy and codex refused-model sentences (rows observed 2026-10-10 on agy 1.3.3 and codex, and
 2026-10-15 on agy 1.3.5 — a retired slug pinned with `--effort`); a sentence not yet in the contract ends `unknown` and reaches
-the repair analysis (R-CLASSIFY). The Pro-high default above stays, and the resolved model is
-recorded (R-ROSTER). Code removed (DL-116): on A the `agy models` gate before a pinned review dispatch
+the repair analysis (R-CLASSIFY). Record the resolved model (R-ROSTER). Code removed (DL-116): on A the `agy models` gate before a pinned review dispatch
 (`_catalog_auth_observed` / `_model_catalog_refusal`) and the gemini review preflight's packaged-list gate
 (`3rd-Agent/wrappers/gemini-models.json`) are gone @ triad `86cffe93` (`tests/unit/wrappers/t71-agy-model-passthrough-c18.sh`
 axis P0); at triad `e0b15f1` they sat at `antigravity_wrapper.py:775-923`, `:2511-2519` and `gemini_wrapper.py:273-296`,
-called at `:329-330`; On B the agy preflight runs `agy models` and refuses an unprobeable listing or a model it does not
-advertise (`bin/antigravity_wrapper.py:82-101`, `:635-643` @ `7f75863`) and the gemini route refuses a model its packaged
-list does not name (`bin/data/gemini-models.json`, `bin/google_preflight_v2.py:15-24`, called at
+called at `:329-330`; in the historical B snapshot the agy preflight ran `agy models` and refused an unprobeable listing or
+an unadvertised model (`bin/antigravity_wrapper.py:82-101`, `:635-643` @ `7f75863`) and the gemini route refused a model absent from its packaged
+list (`bin/data/gemini-models.json`, `bin/google_preflight_v2.py:15-24`, called at
 `bin/gemini_wrapper.py:192-194`). Every Gemini CLI route, including raw investigation and legacy/v2 review, requires 0.63.0 or later
 (owner, [D-GEMINI-FLOOR-20261009](../decisions/owner-register.md#D-GEMINI-FLOOR-20261009)); this is one route floor,
 independent of the requested model, not a model catalog gate. A pre-release of a floor

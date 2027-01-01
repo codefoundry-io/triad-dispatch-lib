@@ -446,3 +446,31 @@ def test_c72_keeps_discovery_proof_separate_from_c84_tool_availability():
     assert "C84" in case["expected"] and "DL-180" in case["expected"]
     assert "successful native search plus read control" in case["expected"]
     assert "never auto-installs or silently falls back" in case["expected"]
+
+
+def test_c18_allows_production_tier_pins_without_crossing_google_routes():
+    case = cases()["C18"]
+    rule = " ".join(_rule("R-NOCOST").split())
+    assert "R-ROSTER" in case["rule"]
+    assert "production round" in case["expected"] and "production round" in rule
+    for model in ("Neon", "Carbon"):
+        assert model in case["input"] and model in rule
+    assert "never pass an AGY slug to Gemini CLI" in case["expected"]
+    assert "never pass an AGY slug to Gemini CLI" in rule
+    assert "one opaque model-option value" in case["expected"]
+    assert "authentication boundaries" in rule
+    assert "only so a future model can be evaluated" not in rule
+
+
+def test_closed_issue_5_does_not_reopen_owner_work_in_dl160():
+    status = _row("DL-160")[6]
+    assert "OPEN (A" in status
+    assert "RULED" in status and "issue #5" in status
+    assert "DL-160" not in _footer_ids("Rows awaiting the owner:")
+
+
+def test_dl189_tracks_both_host_roster_divergences():
+    row = _row("DL-189")
+    for host in ("A", "B"):
+        assert f"OPEN ({host}" in row[6]
+        assert "DL-189" in _footer_ids(f"Rows with {host} work open:")

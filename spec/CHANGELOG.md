@@ -16,11 +16,12 @@
 
 ## Two facts from host A's C87 merge gate — 2027-01-01 (not tagged)
 
-- DL-188 records two facts for R-PROMPT's limits: the gemini CLI reads an `@` followed by a word in a `-p` prompt
-  as a file reference and appends a file's content, found by exact path or by a name search (read in its source,
-  not run), and a Claude Code subagent with
+- DL-188 records two facts for R-PROMPT's limits. Gemini CLI source shows that its `-p` path can rewrite an
+  eligible `@` reference and append content after a successful matching file read. A common instruction block may
+  arrive changed on that route even when bound blocks match across distinct per-leg prompts. Gemini was not run.
+  In one measured run a Claude Code subagent with
   `omitClaudeMd: true` still receives the reviewed tree's CLAUDE.md, and that of the checkout above it, once it
-  reads a file there (one measured run). No rule, schema or package change.
+  reads a file there. No rule, schema or package change.
 - DL-188 also records Host A's open C87 preflight work. A documents the version
   floors and required updates. Refusal before dispatch remains open for outdated
   Codex or Claude Code installations.
@@ -43,8 +44,9 @@
 - Owner decision `D-REVIEW-TIERS-20261225` (`decisions/owner-register.md`). R-ROSTER: a round runs at one of two
   tiers - a plan with major changes only: Carbon `high`, codex `xhigh`, the Claude leg `xhigh`; an ordinary code
   merge gate or a plan of ordinary difficulty: Neon `high`, codex `high`, the Claude leg `high`. The leader names
-  the kind; the tier is roster data of the round. No case, contract or shipped default changes. Open for the
-  owner: which tier a shipped default carries. Dev-log DL-187.
+  the kind; the tier is roster data of the round. R-NOCOST and C18 allow these explicit AGY production pins
+  while retaining Gemini CLI's separate route-valid selection and authentication. The no-override tier remains
+  an owner decision. Dev-log DL-187.
 
 ## Review legs: codex default gpt-6.3-astra / high — 2026-12-25 (not tagged)
 
