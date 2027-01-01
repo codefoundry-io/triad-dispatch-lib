@@ -336,3 +336,38 @@ def test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption(
     row = _row("DL-183")
     assert row[1] == "C86"
     assert "CONFORMS-A" in row[6] and "CHECK-A" not in row[6] and "CHECK-B" in row[6]
+
+
+@pytest.mark.parametrize(
+    ("dl_id", "case_ids", "requirement", "record_anchor"),
+    [
+        ("DL-186", "C87", "REQ-REVIEW, REQ-CUSTODY", "2027-01-01-review-context.md"),
+        ("DL-187", "C35, C12", "REQ-ROSTER", "D-REVIEW-TIERS-20261225"),
+        ("DL-188", "C87", "REQ-REVIEW", "handleAtCommand"),
+        ("DL-189", "C35", "REQ-ROSTER", "D-REVIEW-LEGS-20261225"),
+    ],
+)
+def test_closeout_development_log_ids_resolve_to_the_intended_records(
+    dl_id, case_ids, requirement, record_anchor
+):
+    row = _row(dl_id)
+    assert row[1:3] == [case_ids, requirement]
+    assert record_anchor in " ".join(row[4:6])
+
+
+def test_c87_case_and_development_log_preserve_both_hosts_evidence():
+    tests = cases()["C87"]["tests"]
+    row = " ".join(_row("DL-186")[4:7])
+    for evidence, anchors in (
+        (tests["A"], ("PARTIAL", "t14-prepare-v2.sh", "t15-collect-v2.sh", "Not run:")),
+        (tests["B"], ("b5d2a9f", "0.2.568", "53142782711")),
+        (row, ("t14-prepare-v2.sh", "b5d2a9f", "0.2.568")),
+    ):
+        assert all(anchor in evidence for anchor in anchors), anchors
+
+
+def test_c35_example_uses_the_recorded_model_recommendation():
+    example = json.loads((ROOT / "contracts/review-legs.example.json").read_text())
+    codex = next(leg["codex"] for leg in example["legs"] if leg["name"] == "codex")
+    assert (codex["model"], codex["reasoning"]) == ("gpt-6.3-astra", "high")
+    assert codex["model"] in " ".join(_row("DL-189")[4:6])
