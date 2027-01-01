@@ -1,5 +1,15 @@
 # Changelog
 
+## Host A refuses an outdated installation before dispatch — 2027-01-01 (not tagged)
+
+- DL-188: host A's `prepare` now refuses, before the round exists, a Codex that does not list
+  `--no-read-memories` in `codex exec --help` and a running Claude Code older than 2.1.271 (triad
+  `9d6dec5c`; not released yet). The row records how A observes the running session's version, that it
+  can differ from the installed `claude`, and that an unobserved version is warned about, not refused.
+- DL-188 also records that Gemini CLI's `@` token is wider than a word (a second `@` included) and that
+  host A now refuses an `@` in the common instructions of a round with a gemini-route entry. C87's host A
+  evidence names the host commits and the Ubuntu 24.04 fixture runs. No rule, schema or package change.
+
 ## Specification report closeout — 2027-01-01 (not tagged)
 
 - Resolve issue #39's fact-check, specification and Codex implementation scope.

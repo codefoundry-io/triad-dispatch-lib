@@ -66,13 +66,17 @@ the evidence by host.
   verification.
 - A's [PR #43](https://github.com/codefoundry-io/triad-dispatch-lib/pull/43)
   and DL-188 record two additional limits. Gemini CLI's `-p` path can rewrite
-  an `@` followed by a word to a matching file path and append the file's content.
+  an eligible `@` token (an `@` followed by any run of characters outside the
+  CLI's delimiter set, a second `@` included) to a matching file path and append
+  the file's content.
   This was checked in source only. In one Claude Code 2.1.358 subagent run,
   instruction files from the reviewed tree and the enclosing checkout arrived
   on file reads despite `omitClaudeMd`. The option concerns startup context.
-  DL-188 also records A's outstanding pre-dispatch refusal for installations
-  missing required controls. The host documents its version floors and updates;
-  the dispatch-time error of an unsupported CLI does not satisfy the preflight rule.
+  DL-188 also records A's pre-dispatch refusal for installations missing required
+  controls. It was open when #43 was written: the host documented its version
+  floors and updates, and the dispatch-time error of an unsupported CLI does not
+  satisfy the preflight rule. Triad `9d6dec5c` adds it: `prepare` refuses an outdated
+  Codex or running Claude Code before the round exists.
 - [B/Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53)
   at `b5d2a9f` passed 2,997 tests with five skips, 101 focused tests and four
   validators. The owner-approved two-person gate with Claude Fable at `xhigh`

@@ -18,9 +18,9 @@ separates documentation, author-reported observations and verified source checks
   Installation, live memory-disabled native role activation, effective provider
   context and token savings remain unverified for this release.
 - Host A's C87 results in [PR #42](https://github.com/codefoundry-io/triad-dispatch-lib/pull/42) are author-reported and partial. [PR #43](https://github.com/codefoundry-io/triad-dispatch-lib/pull/43)
-  adds a source-only Gemini finding, one Claude observation and an open version-check gap.
-  A documents version floors and update guidance; pre-dispatch refusal for an unsupported installation
-  remains open under DL-188. Host A's latest
+  adds a source-only Gemini finding and one Claude observation.
+  A documents version floors and update guidance, and since triad `9d6dec5c` its `prepare` refuses an
+  outdated Codex or running Claude Code before the round exists (DL-188; not released yet). Host A's latest
   public release is [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987). Its [distribution main `1e95ed3`](https://github.com/codefoundry-io/triad-dispatch/commit/1e95ed3ed73b42e2c45375c8a13025d2733b303d) identifies 0.2.2009 and pins dev7.
   The dated dev7 adoption evidence is in [PR #29](https://github.com/codefoundry-io/triad-dispatch-lib/pull/29).
 - [Codex PR #50](https://github.com/codefoundry-io/triad-codex-dispatch/pull/50) supplies Codex C84 source support for AGY 1.5.3, shipped

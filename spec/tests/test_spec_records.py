@@ -409,14 +409,15 @@ def test_c35_example_uses_the_recorded_model_recommendation():
     assert codex["model"] in " ".join(_row("DL-189")[4:6])
 
 
-def test_c87_keeps_host_a_outdated_installation_refusal_open():
+def test_c87_records_host_a_outdated_installation_refusal():
     row = _row("DL-188")
     assert row[1] == "C87"
-    assert "OPEN (A" in row[6]
-    assert "DL-188" in _footer_ids("Rows with A work open:")
+    assert "FIXED-A" in row[6] and "OPEN (A" not in row[6]
+    assert "DL-188" not in _footer_ids("Rows with A work open:")
     evidence = cases()["C87"]["tests"]["A"]
-    assert "pre-dispatch refusal" in evidence
-    assert re.search(r"A reports [^.]*version floors[^.]*update", evidence)
+    assert "t14-prepare-v2.sh axis 46" in evidence
+    assert re.search(r"prepare refuses, before the round exists", evidence)
+    assert re.search(r"A documents [^.]*version floors[^.]*update", evidence)
 
 
 def test_dl188_tracks_b_gemini_prompt_expansion_check():
