@@ -63,7 +63,8 @@ week, so web stays ON in every review leg (no option C) — option A. Recorded e
 ([D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)) for every leg, the agy leg included; an agy leg's web fact is a search
 POINTER (summary plus redirect URL), never fetched evidence; a web fact that decides a finding is verified on the raw page
 by a leg that can fetch (codex `--search`, the claude leg) or by the leader before it is acted on. The investigation
-`web-evidence` clause and the Google leg prompt move to the agy 1.5.x tool set in the next library release (DL-180). This
+`web-evidence` clause and the Google leg prompt are tracked for the next library release after verifying supported
+AGY builds and profiles (DL-180). This
 answers DL-179's owner question; its dev-log option labels (a) / (b) / (c) differ from the A / B / C offered here — the
 ruling combines its (a) and (c), and rejects its (b).
 

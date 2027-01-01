@@ -688,8 +688,8 @@ acted on.
 
 <a id="R-CONTAIN"></a>
 
-Use the explicit main-agent profile for native reads and discovery when the build
-offers those capabilities. A profile may supply content/name search and directory
+Bind an explicit main-agent profile for AGY review. Use the native read and discovery
+tools the build actually exposes. A profile may supply content/name search and directory
 listing absent from the default agent; model/effort stay separately selected. On
 builds where those native tools are unavailable, record the discovery gap (C84,
 DL-180). A successful packet read alone does not satisfy C72's search control.
