@@ -70,6 +70,9 @@ the evidence by host.
   This was checked in source only. In one Claude Code 2.1.358 subagent run,
   instruction files from the reviewed tree and the enclosing checkout arrived
   on file reads despite `omitClaudeMd`. The option concerns startup context.
+  DL-188 also records A's outstanding pre-dispatch refusal for installations
+  missing required controls. The host documents its version floors and updates;
+  the dispatch-time error of an unsupported CLI does not satisfy the preflight rule.
 - [B/Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53)
   at `b5d2a9f` passed 2,997 tests with five skips, 101 focused tests and four
   validators. The owner-approved two-person gate with Claude Fable at `xhigh`

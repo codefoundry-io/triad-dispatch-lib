@@ -21,6 +21,9 @@
   not run), and a Claude Code subagent with
   `omitClaudeMd: true` still receives the reviewed tree's CLAUDE.md, and that of the checkout above it, once it
   reads a file there (one measured run). No rule, schema or package change.
+- DL-188 also records Host A's open C87 preflight work. A documents the version
+  floors and required updates. Refusal before dispatch remains open for outdated
+  Codex or Claude Code installations.
 
 ## Host A results for C87 — 2027-01-01 (not tagged)
 
