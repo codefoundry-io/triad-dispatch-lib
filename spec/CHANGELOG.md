@@ -7,6 +7,8 @@
   not run), and a Claude Code subagent with
   `omitClaudeMd: true` still receives the reviewed tree's CLAUDE.md, and that of the checkout above it, once it
   reads a file there (one measured run). No rule, schema or package change.
+- The same row records host A's open work: its C87 change has no refusal before dispatch yet for an outdated
+  codex or Claude Code (R-PROMPT's sentence on an outdated installation); the vendor refuses the flag at dispatch.
 
 ## Review context distinction — 2027-01-01 (not tagged)
 
