@@ -334,8 +334,9 @@ admission decisions in the
 implements `merge_roster`, `validate_resolved` and safe `.missing` for the selected
 canonical required violation. Duplicate `.member` disclosure is declined; the
 host retains its own strict duplicate parser as a documented deviation. The
-separate [issue #5 boundary proposals](design/2026-10-15-adoption-boundary-proposals.md)
-remain proposals only, not approved owner decisions. The
+separate [issue #5](design/2026-10-15-adoption-boundary-proposals.md)
+was closed as not planned on 2027-01-01. Extraction of L1/L4/L6/L8/L9 is
+deferred and the hosts retain ownership. The
 requester accepted dev4 `.field`/trusted schema `.path` and withdrew `.detail`,
 instance pointers and the duplicate pre-pass; see the
 [request sync evidence](verification/2026-10-15-provenance-request-sync.md).

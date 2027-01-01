@@ -414,7 +414,15 @@ def test_c87_keeps_host_a_outdated_installation_refusal_open():
     assert row[1] == "C87"
     assert "OPEN (A" in row[6]
     assert "DL-188" in _footer_ids("Rows with A work open:")
-    assert "pre-dispatch refusal" in cases()["C87"]["tests"]["A"]
+    evidence = cases()["C87"]["tests"]["A"]
+    assert "pre-dispatch refusal" in evidence
+    assert re.search(r"A reports [^.]*version floors[^.]*update", evidence)
+
+
+def test_dl188_tracks_b_gemini_prompt_expansion_check():
+    row = _row("DL-188")
+    assert "handleAtCommand" in row[4] and "CHECK-B" in row[6]
+    assert "DL-188" in _footer_ids("Checks suggested for B:")
 
 
 @pytest.mark.parametrize(
@@ -443,6 +451,9 @@ def test_roster_unit_cites_host_a_public_distribution_model():
 
 def test_c72_keeps_discovery_proof_separate_from_c84_tool_availability():
     case = cases()["C72"]
+    for contract in (case["expected"], " ".join(_rule("R-CONTAIN").split())):
+        assert re.search(r"read-only calls require AGY >=1\.2\.1\b", contract, re.I)
+    assert re.search(r"floor[^.]*does not prove [^.]*discovery", case["expected"])
     assert "C84" in case["expected"] and "DL-180" in case["expected"]
     assert "successful native search plus read control" in case["expected"]
     assert "never auto-installs or silently falls back" in case["expected"]

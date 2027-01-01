@@ -24,7 +24,8 @@ Owner, 2026-11-08 (verbatim): "하위호환성 유지할거야 업데이트를 �
 Leader's reading: do not keep compatibility code for older agy builds. Host A's read-only agy path requires agy
 >= 1.5.3 (the only measured version) and refuses an older build before any spawn with one line telling the user to
 run `agy update` (`config-conflict`, the existing floor form); its review agent `tools:` list names `read_file` and `finish`. The research definition also lists `search_web` and
-the registry-known `read_url_content`, which was unavailable in the 1.5.3 probes. The census, hook and gate
+`read_url_content`. On 1.5.3 the registry accepted that name, the model omitted it from its tool list,
+and the probes did not demonstrate page fetch. The census, hook and gate
 accept `read_file` only. The owner updates agy by hand (owner 2026-11-08: "내가 주기적으로 할께").
 
 Applies: R-CONTAIN (agy leg), C84, DL-178, DL-181. Host B chooses its own route; this ruling binds host A and allows,
