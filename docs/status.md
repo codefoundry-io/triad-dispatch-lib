@@ -1,6 +1,16 @@
 # Current status
 
-Updated: 2026-10-24
+Updated: 2027-01-01
+
+## Issue 39 source work
+
+R-PROMPT/C87 now distinguish exec automatic instruction loading from native inherited instructions and
+require explicit common bound review instructions plus route-specific memory controls/limits.
+The [fact check and host handoff](../spec/decisions/2027-01-01-review-context.md) separates official evidence
+from the issue author's measurements. Codex source implementation and verification are in progress;
+other-host adoption and actual provider-context proof remain unverified. No new package release is claimed.
+
+The release/adoption section below is the dated 2026-10-24 record, not a fresh audit of all host releases.
 
 ## Current release and follow-ups
 

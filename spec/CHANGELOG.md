@@ -1,5 +1,12 @@
 # Changelog
 
+## Review context distinction — 2027-01-01 (not tagged)
+
+- R-PROMPT distinguishes exec file autoload, native inherited instructions, memory and conversation history.
+- Bind one explicit common review-instruction input; apply available per-call controls and record remaining limits.
+- [Issue 39 fact check](decisions/2027-01-01-review-context.md) separates confirmed interfaces from author-only
+  measurements, defines C87 and the Codex implementation/other-host follow-ups. No schema, package or release change.
+
 ## Host A results for C85 and C86 — 2026-12-20 (not tagged)
 
 - Host A applies R-BIND's native call contract (C85) as leader procedure and a printed dispatch line

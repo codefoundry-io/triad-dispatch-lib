@@ -426,6 +426,33 @@ Use the existing shared clauses and renderer, not a new prompt engine. A fresh c
 formal basis, but does not prove isolation from memory or inherited instructions; record actual isolation limits without
 changing global memory settings. Continued-context investigations must be identified as such.
 
+Keep operator memory out of the review input where the current supported host exposes a per-call control. Supply the
+applicable, owner-authorized operator and repository review instructions explicitly as one common bound prompt input;
+all selected legs receive the same decoded UTF-8 instruction bytes, including whitespace. This input is review guidance,
+separate from quoted candidate instructions and prior findings (untrusted evidence). Do not auto-copy home directories,
+memory indexes, credentials or entire configuration files. Empty input means no additional review instructions supplied,
+not that no host instructions exist. The existing content digest binds the input and retries reuse it (C87).
+
+Distinguish file autoload, inherited instructions, memory retrieval/injection, and conversation history. On Codex exec,
+`--no-read-memories` requests disabled memory reading (managed requirements can reject it), and
+`project_doc_max_bytes=0` controls project instruction discovery only;
+neither is proof that global instructions vanished. `--ignore-user-config` and `--ephemeral` are not instruction or memory
+isolation controls. On native Codex, `fork_turns="none"` omits conversation history, while already-loaded parent
+user/thread/base/developer instructions can still be inherited; project instruction discovery may also apply. A native
+role with `features.memories=false` requests memory disablement, not removal of inherited instructions. Do not translate
+an exec flag into an unsupported spawn argument or silently replace a native reviewer with exec.
+
+Use the current stable CLI's supported controls; update unsupported installations rather than adding old-version
+fallbacks. Record the installed version, requested controls, observed role availability and remaining context exposure
+separately from effective runtime proof. Apply available controls before dispatch; an explicitly selected unavailable
+role is a preparation error, not permission to substitute one. Before each native launch, including resume/retry,
+the leader rechecks the bound role against current tool exposure and verified configuration; sealed preparation
+observations cannot prove current availability. Hold on drift and use a fresh basis for changed controls.
+Where a route has no verified control, record the limit
+without removing the leg or classifying every response as failed. Never claim identical complete contexts merely because
+the explicit instruction block matches. Preserve authentication, review tools and existing admission rules. The
+[issue 39 fact check and host handoff](../decisions/2027-01-01-review-context.md) records the current evidence and limits.
+
 <a id="R-CONTEXT"></a>
 The leader writes a concise environment summary in the existing TASK/brief: review basis and scope; supported target
 runtime/deployment; relevant dependency declarations and locked/resolved versions; actually observed verification
