@@ -1,10 +1,10 @@
 # Behavioral case ownership and library coverage
 
-This derived map assigns all 62 actual cases in [cases.json](../cases/cases.json)
+This derived map assigns all 66 cases in [cases.json](../cases/cases.json)
 to library implementation/test portions and remaining host or workflow owners.
 The canonical case text remains authoritative; condensed descriptions below
 do not replace it. C6 is superseded. IDs are not contiguous (C1-C37, C43,
-C60-C83), and the maximum ID is not the number of cases.
+C60-C87), and the maximum ID is not the number of cases.
 
 Every row is a disposition, not a claim that all axes have passed. Test names
 were inspected statically in the [2026-10-14 audit](../../docs/verification/2026-10-14-spec-contract-audit.md).
@@ -82,6 +82,10 @@ instead of adding unrelated runtime mechanisms to make a row appear complete.
 | C81 | Compatible trusted runtime reused by different consuming hosts; caller binding and native/config/auth boundaries preserved | Strict immutable descriptions and explicit/legacy binding selection; exact compatibility membership and capability checks | `tests/test_runtime_compat.py` and installed public consumer driver; host runtime verification NOT RUN | Authenticate artifacts/evidence, declare supported consumers and verify actual launcher/native/configuration/custody behavior |
 | C82 | Supported older consumer calls survive a common-runtime update; incompatible replacement preserves working installation | Exact baseline/library/context identity and supported binding admission; existing Python API floor stays protected | Pure compatibility/legacy-selection tests and public consumer driver; host CLI/update matrices NOT RUN | Replay supported old/current CLI/helper/result/default contracts and verify failed-update preservation |
 | C83 | Removing/updating one consumer preserves other consumers and active invocations | Pure retention planning protects consumer/active references and retains all artifacts when dependency state is unknown | Retention positive/refusal tests and public consumer driver; host lifecycle verification NOT RUN | Maintain trustworthy complete inventories, transaction/provenance controls and actual running-invocation preservation |
+| C84 | Count AGY `read_file` with `Path` for both read audit and exact packet reads; retain `view_file` with `AbsolutePath`; refuse executed `manage_task` | Canonical containment rule and case | `spec/tests/test_spec_records.py::test_agy_153_read_file_is_a_shared_containment_rule` checks rule and case records | Hosts own the tool allow list, hook and stream audit, admission and packet-read matching |
+| C85 | Compare every observable native submission field against the allocation; hold gate use after a confirmed launched mismatch; distinguish a proven nonlaunch | Library checks bound reply fields; dispatch comparison is host-owned | `spec/tests/test_spec_records.py::test_native_dispatch_case_tracks_both_hosts_without_claiming_conformance` checks rule, case and dev-log records | Host or leader compares the actual submission, records mismatches outside seals and follows the applicable retry or fresh-round procedure |
+| C86 | B delivers a sealed attempt copy with one default-budget read; known delivery failures block agreement and previous-copy loss blocks retry | Canonical case and binding rule; file delivery and custody are host-owned | `spec/tests/test_spec_records.py::test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption` checks rule, case and dev-log records | B owns path and byte checks, native read observations, failure sealing and collection, and retry history; A retains C85 inline delivery |
+| C87 | Bind the same explicit UTF-8 guidance to all legs and retries; apply route-specific controls and record context limits | Shared renderer supplies review clauses; hosts insert and bind common guidance and apply controls | The library checks case-map completeness. B's bounded source evidence and pending checks are recorded in [DL-186](../authoring/shared-dev-log.md#rows) | Hosts validate and bind guidance in the round digest, reuse it on retry, verify exposed native roles before launch, apply scoped controls and report unverified context |
 
 The native receipt readiness and pre-publication cyclic-context corrections
 cover narrow driver boundaries connected to C1/C2 and packet-input cases.

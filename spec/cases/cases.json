@@ -793,14 +793,14 @@
     },
     {
       "id": "C87",
-      "surface": "review-prompt",
+      "surface": "prompts",
       "rule": "R-PROMPT, R-CONTEXT",
       "summary": "Common bound instructions and route-specific memory/instruction exposure",
-      "input": "explicit common instructions with Unicode, delimiters, CRLF and final LF; invalid input; same-basis retry; native role exposed/unavailable; Claude agent/main call; route without a verified omission control",
-      "expected": "Preserve identical decoded UTF-8 instruction bytes across all legs and bind them to the round. Refuse malformed input before preflight and changed basis at allocation/collection. Keep review guidance separate from untrusted candidate/prior-finding text. Exec memory and project autoload controls do not erase global instructions. Native fresh history does not erase inherited user/thread/base/developer instructions. Apply available call-scoped controls and freeze an explicitly selected exposed native role; never silently substitute unavailable selection. Record uncontrolled routes and unverified effective context without dropping the leg. Preserve parent settings, authentication, model/effort, tools and admission.",
+      "input": "Omitted, empty, malformed or explicit instructions with Unicode, delimiters, CRLF and final LF. Same-basis retry. Native role unavailable initially, removed or reconfigured after preparation. Claude agent/main call. Outdated CLI missing a required control. Route without a verified omission control.",
+      "expected": "Normalize omission to empty before binding. Preserve identical decoded UTF-8 bytes across legs and retries. Refuse malformed input before preflight and changed basis at allocation/collection. Label owner guidance separately from untrusted data. Exec memory and project autoload controls do not erase global instructions. Native fresh history does not erase inherited user/thread/base/developer instructions. Refuse an unavailable explicit role during preparation. Recheck exposure and configuration before every native launch, including resume and retry. Hold on drift and prepare a new basis for changed controls. Apply supported call-scoped controls. Require an update before dispatch if an outdated CLI lacks a required control. Keep routes without a verified control and record context limits. Preserve parent settings, authentication, model/effort, tools and admission.",
       "tests": {
         "A": "NOT RUN here. Issue 39 reports host A measurements; verify actual subagent versus --agent semantics and exec controls on current stable CLI.",
-        "B": "Implementation and source-skill RED/GREEN pending; tests/test_v2_review_isolation.py is the bounded target. No provider-context, activation, installation or release claim."
+        "B": "PARTIAL. Codex PR #53 at 542c03f passed 23 focused tests in tests/test_v2_review_isolation.py and the dedicated source-skill checks. The role scenario used a simulated catalog. Not run: live memory-disabled role activation, effective provider context or token savings. No formal admission, installation or release claim."
       }
     }
   ]

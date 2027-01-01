@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def cases():
     return {case["id"]: case for case in json.loads((ROOT / "cases/cases.json").read_text())["cases"]}
+
+
+def test_library_coverage_maps_each_case_once():
+    coverage = (ROOT / "reference/library-case-coverage.md").read_text()
+    mapped = Counter(re.findall(r"^\| (C\d+)\b", coverage, re.M))
+    assert mapped == Counter(cases().keys())
 
 
 def test_dev_log_ids_are_unique_and_increasing():

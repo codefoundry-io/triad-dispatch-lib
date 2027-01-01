@@ -11,8 +11,8 @@ Keep the historical A/B pointers in cases and units intact. When changing shared
 semantics, update the applicable library code, tests and this map together.
 The reverse interface contract is [library-api.md](library-api.md). A helper's
 internal signature is not a new provider wire requirement.
-The [complete case disposition map](library-case-coverage.md) assigns all 62
-actual cases to partial library evidence and remaining owners.
+The [complete case disposition map](library-case-coverage.md) assigns all 66
+cases to partial library evidence and remaining owners.
 
 | Rules / cases | Implemented library portion | Evidence in current tests | Remaining host responsibility |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ actual cases to partial library evidence and remaining owners.
 | R-BIND; C14, C30, C66 (partial) | `verdict.validate_binding`, `validate_verdict`: six exact invocation fields | `tests/test_verdict.py::test_each_binding`, `test_expected_shape`; `tests/test_agreement.py::test_all_binding_fields_are_rechecked` | Attempt allocation, custody, seals and round invalidation |
 | R-ROSTER, R-MODEL, R-GOOGLE; C12, C18, C22, C27, C33 (partial) | `roster.merge_roster`, `validate_resolved`, `resolve_roster`, `select_entries`: validated-input merge, resolved validation, selection, opaque settings | `tests/test_roster.py::test_recursive_partial_null_merge_and_copy`, `test_four_routes_same_family_order_and_selection_copy`, `test_preserves_opaque_settings_and_null_route_without_defaults`, `test_roster_split_public_exports`, `test_merge_roster_preserves_inherited_block_until_validation`, `test_merge_roster_returns_incomplete_append`, `test_merge_roster_input_refusal_codes_and_precedence`, `test_validate_resolved_returns_none_without_mutation`, `test_validate_resolved_refuses_invalid_rosters`, `test_merge_roster_no_override_is_independent`, `test_split_resolution_retains_empty_disabled_and_case_sensitive_names`, `test_resolve_roster_uses_one_schema_snapshot`, `test_merge_roster_strict_json_refusal`, `test_schema_reference_cannot_retrieve_remote`; `tests/test_contracts.py::test_roster_schema_identity_refused_before_resolution`; `tests/test_four_route_smoke.py::test_synthetic_four_route_matrix`, `test_matrix_detects_skipped_resolved_validation` | Safe inspection of incomplete intermediate entries, final validation before consumption, actual capability checks, native defaults and unresolved route selection |
 | R-PROMPT; C60, C67 (partial) | `prompts.render_review_clauses`: review purpose and supplied date | `tests/test_prompts.py::test_phase_and_order`, `test_web_and_arguments`, `test_all_family_host_phase_profiles` | Compute/bind preparation UTC date and common scope; retain on retry |
+| R-PROMPT; C87 | `prompts.render_review_clauses` supplies the shared clauses; C87's common instruction input comes from the host | [C87 ownership and evidence](library-case-coverage.md) | Hosts supply and validate identical decoded UTF-8 guidance for all legs, bind it in the existing content digest and reuse it on same-basis retries. Apply available call-scoped controls, recheck selected native role availability before launch and record actual context limits. |
 | R-CONTEXT, R-REREVIEW; C61-C63 (partial) | `prompts.render_data`: safe residual encoding; `render_review_clauses`: one-pass substitution | `tests/test_prompts.py::test_residual_roundtrip`, `test_replacement_once`, `test_google_replacement_is_one_pass_and_extra_keys_refused` | Currentness, once-only insertion, evidence materialization and retention |
 | R-PROMPT, R-CONTAIN, R-REVIEW-WEB; C32, C70-C73 (partial) | `prompts.render_review_clauses`: host/route/web clauses | `tests/test_prompts.py::test_web_selection_and_default`, `test_google_hook_route`, `test_invalid_routes_and_hook`, `test_order_skips_host_inapplicable_clause` | Tool permissions, read availability, containment and native agent configuration |
 | R-INVEST; C25, C29, C31 (partial) | `prompts.render_investigation_prompt`, `dispatch.run_investigations`: ordinary results, no ballot | `tests/test_prompts.py::test_investigation_suffix_only_google_web`; `tests/test_dispatch.py::test_investigations_keep_prompts_settings_and_are_ordinary_data` | Actual tool authorization and fetched evidence verification |
@@ -72,8 +73,9 @@ schemas and sixteen source-only host/development reference or profile files.
 Five prompt payloads complete the nine packaged payloads in four bundles.
 Only the unchanged transport-object `receipt-fields.json` joins the runtime
 schemas; other host receipt/token/profile files stay in source/sdist deliberately.
-The behavioral corpus
-has 62 actual cases, with non-contiguous IDs; its largest ID is not its case count.
+The behavioral corpus has non-contiguous case IDs. The static regression
+`spec/tests/test_spec_records.py::test_library_coverage_maps_each_case_once`
+checks for a one-to-one match between canonical case IDs and ownership rows.
 
 `spec/tests/test_spec_records.py::test_live_model_refusal_measurement_claims_match_vendor_rows`
 checks the known R-GOOGLE measurement clauses against CLI/token model-refusal

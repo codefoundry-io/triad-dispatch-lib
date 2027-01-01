@@ -19,7 +19,7 @@ No Codex update was necessary at this check. The table separates documented/sour
 | Native memory has no available control | Too broad. [Custom agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema) supports `features.memories=false`; [feature mapping](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/features/src/lib.rs) maps `MemoryTool` to `memories`. Role configuration, current tool-catalog exposure and actual injected context are separate observations. This does not erase inherited instructions or memory already copied into them. |
 | `--ignore-user-config` or `--ephemeral` establishes isolation | False: these respectively omit user config and session persistence. Neither asserts instruction or memory absence. See [exec documentation](https://learn.chatgpt.com/docs/non-interactive-mode) and [memory controls](https://learn.chatgpt.com/docs/customization/memories). |
 | Claude `omitClaudeMd` applies to B's `--agent` call | False. [Subagent documentation](https://code.claude.com/docs/en/sub-agents) scopes it to actual subagents and says it is ignored for a main session started with `--agent`. Managed policy and later directory rules are separate. |
-| Claude has supported call-scoped omission controls | Confirmed: [environment reference](https://code.claude.com/docs/en/env-vars) documents `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` for instruction/auto-memory file loading and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` for auto-memory generation/loading. B uses these on the child only, including `--agent`, retaining tools and subscription authentication. |
+| Claude has supported call-scoped omission controls | The [environment reference](https://code.claude.com/docs/en/env-vars) documents `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` for instruction/auto-memory file loading and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` for auto-memory generation/loading. Effective provider context remains unverified. |
 | Claude safe mode is interchangeable with those controls | No. [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags) disables additional customization including custom agents, MCP, plugins and hooks. Installed 2.1.358 help confirms the flag. B does not need this broader switch for this change. |
 | Reported token reductions prove verdict quality improves | Unproven. The issue's token counts, native-Claude memory-index observation and residual decomposition are author-reported captures, not independently reproduced here. Verdict impact was not measured. |
 | AGY memory omission is impossible, or lack of it invalidates every review | Unproven. The issue reports no discovered flag and a quota-blocked measurement. Record an uncontrolled/unknown limit; do not invent a control or automatic failed verdict. |
@@ -32,8 +32,9 @@ the issue's installed build a separately verified stable-channel build. No downg
 
 R-PROMPT/C87 use one explicitly supplied instruction block bound by the existing round digest. B transports it through
 the existing v2 renderer as a JSON string, preserving decoded UTF-8/CRLF and avoiding delimiter ambiguity. Existing
-role-specific tool and output instructions remain different. No new shared renderer, schema or vendored payload change
-is needed. Automatic harvesting of home instructions would also harvest private/history material and is excluded.
+role-specific tool and output instructions remain different. B labels the block as owner guidance outside the
+untrusted data fence, using its existing host framing. The shared renderer, schemas and vendored payloads remain
+unchanged. Automatic harvesting of home instructions would also harvest private/history material and is excluded.
 
 B's optional native role selection requires the current spawn catalog and verified `features.memories=false` role
 configuration. It records the requested control, not a proof of the effective loaded context. Without an exposed role,
@@ -42,9 +43,10 @@ launch. Global configuration is not changed and native is never silently replace
 Before every native launch, including resumed or retried work, the leader rechecks current exposure/configuration
 against the bound selection. Drift holds dispatch; changed controls require a new basis.
 
-B's Claude preflight and v2 structured invocation set the two documented environment switches only for their direct
-child. Agent selection, model/effort, permission mode, authentication and transport receipts are preserved. Legacy/raw
-calls keep their existing behavior. AGY/Gemini retain recorded unknown context limits. The current shipped Codex host
+In [B's source candidate](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53) at `542c03f`, Claude
+preflight and v2 structured calls request the two switches only for the child, including calls with `--agent`.
+The tests check argument and environment handling. They do not establish account access or effective loaded context.
+Legacy/raw calls keep their existing behavior. AGY/Gemini retain recorded unknown context limits. The shipped Codex host
 has no exec reviewer route; the exec guidance belongs to hosts that actually invoke exec.
 
 ## Host handoff and verification boundaries
@@ -52,9 +54,9 @@ has no exec reviewer route; the exec guidance belongs to hosts that actually inv
 - A/Claude: issue 39 reports native `omitClaudeMd`, exec `--no-read-memories` and instruction insertion work. These are
   host-attributed, not a fresh source/behavior certification here. Confirm actual subagent versus main `--agent` semantics,
   current CLI channel, common instruction bytes, later file discovery and residual context on A's own routes.
-- B/Codex: implement common bound instructions, optional native role selection/limits and scoped Claude controls in
-  the source skill. Verify malformed inputs, exact bytes across families/retries, binding tamper, missing role, actual
-  child environment and parent preservation. Fresh source-skill RED/GREEN and native/provider runtime proof are distinct.
+- B/Codex at `542c03f` passed 23 focused tests and four skill validators. The dedicated executor's macOS run
+  passed 2,994 tests with five skips. The role scenario used a simulated catalog. Formal review, effective memory
+  isolation, token savings and deployment remain unverified.
 - AGY: verify any supported per-call memory/rules control against current official interfaces and record actual limits;
   retain the route if no control is available. No cross-host code or global settings are changed by this handoff.
 

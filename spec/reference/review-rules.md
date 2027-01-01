@@ -428,22 +428,27 @@ changing global memory settings. Continued-context investigations must be identi
 
 Keep operator memory out of the review input where the current supported host exposes a per-call control. Supply the
 applicable, owner-authorized operator and repository review instructions explicitly as one common bound prompt input;
-all selected legs receive the same decoded UTF-8 instruction bytes, including whitespace. This input is review guidance,
-separate from quoted candidate instructions and prior findings (untrusted evidence). Do not auto-copy home directories,
-memory indexes, credentials or entire configuration files. Empty input means no additional review instructions supplied,
-not that no host instructions exist. The existing content digest binds the input and retries reuse it (C87).
+all selected legs receive the same decoded UTF-8 instruction bytes, including whitespace. The host labels this input
+as owner review guidance within the approved boundary, outside the untrusted candidate and prior-finding data blocks.
+Do not auto-copy home directories, memory indexes, credentials or entire configuration files. Omitted instructions
+normalize to the empty string before binding. Both mean no additional guidance was supplied. Host instructions can
+still apply. The existing content digest binds the input and retries reuse it (C87).
 
 Distinguish file autoload, inherited instructions, memory retrieval/injection, and conversation history. On Codex exec,
 `--no-read-memories` requests disabled memory reading (managed requirements can reject it), and
 `project_doc_max_bytes=0` controls project instruction discovery only;
 neither is proof that global instructions vanished. `--ignore-user-config` and `--ephemeral` are not instruction or memory
-isolation controls. On native Codex, `fork_turns="none"` omits conversation history, while already-loaded parent
-user/thread/base/developer instructions can still be inherited; project instruction discovery may also apply. A native
+isolation controls. On native Codex use the current spawn tool's fresh-history control
+(`fork_turns="none"` on B's observed interface). Already-loaded parent user/thread/base/developer instructions
+can still be inherited and project instruction discovery may also apply. A native
 role with `features.memories=false` requests memory disablement, not removal of inherited instructions. Do not translate
 an exec flag into an unsupported spawn argument or silently replace a native reviewer with exec.
 
-Use the current stable CLI's supported controls; update unsupported installations rather than adding old-version
-fallbacks. Record the installed version, requested controls, observed role availability and remaining context exposure
+Use the latest non-prerelease Codex CLI as the reference for context controls. For Claude, identify the observed
+release channel and supported interface. If an outdated installation lacks a required control supported on that
+route, refuse preflight and identify the required update. Do not add old-version fallbacks, switch channels
+automatically or reject a working installation on a patch number alone.
+Record the installed version, requested controls, observed role availability and remaining context exposure
 separately from effective runtime proof. Apply available controls before dispatch; an explicitly selected unavailable
 role is a preparation error, not permission to substitute one. Before each native launch, including resume/retry,
 the leader rechecks the bound role against current tool exposure and verified configuration; sealed preparation
@@ -1344,7 +1349,8 @@ rule covers narrative documentation only. Symlinks (owner Q4, RULED 2026-09-19: 
 
 The **bound basis** of a round is every input its review depends on: the reviewed bytes and packet; the review
 conditions (`review_kind`, `review_web_authorized`, the round date `<review-date>`, and the leader's prompt inputs —
-objective, criteria, boundary, `prior_residual`); the selected entries and every entry's resolved controls, from
+objective, criteria, boundary, common review instructions (R-PROMPT, omitted equals empty), `prior_residual`); the
+selected entries and every entry's resolved controls, from
 whatever source the host resolves them (R-ROSTER); and the installed prompt clauses, producer schema and admission
 contract. The content digest every leg result carries (R-BIND) covers the reviewed bytes, the review conditions, the
 selection and the controls. An input a host produces only after that digest, because the rendered prompts embed the
