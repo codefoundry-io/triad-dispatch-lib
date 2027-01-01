@@ -9,8 +9,98 @@ The owner requests issue 39 fact checking, canonical specification updates and C
 distinguishing exec automatic loading from native instruction inheritance. Use the latest stable CLI;
 update unsupported installations instead of adding old-version fallbacks. R-PROMPT/C87 and the
 [evidence and handoff](2027-01-01-review-context.md) define explicit common instructions, supported per-call
-memory controls and honest residual context reporting. This scope does not authorize global configuration,
-another host's code, merge or a new release.
+memory controls and honest residual context reporting. The initial scope was source work. The subsequent joint review and Codex publication are recorded in that handoff.
+
+<a id="D-AGY-MIN-VERSION-20261108"></a>
+## D-AGY-MIN-VERSION-20261108: no backward compatibility with older agy builds; tell the user to update
+
+Context: host A's first agy 1.5.3 fix kept the pre-1.5.3 tool names (`view_file`, `grep_search`, `list_dir`,
+`find_by_name`) accepted beside `read_file`, and the alias clash (`view_file` in `tools:` resolves to `read_file`;
+listing both aborts the run) forced a prose-only workaround. The leader asked the owner whether to keep backward
+compatibility or require an update.
+
+Owner, 2026-11-08 (verbatim): "하위호환성 유지할거야 업데이트를 요청하고 에러낼거야? 난 그냥 업데이트하라고고지하는게 나을 것 같아"
+
+Leader's reading: do not keep compatibility code for older agy builds. Host A's read-only agy path requires agy
+>= 1.5.3 (the only measured version) and refuses an older build before any spawn with one line telling the user to
+run `agy update` (`config-conflict`, the existing floor form); its review agent `tools:` list names `read_file` and `finish`. The research definition also lists `search_web` and
+`read_url_content`. On 1.5.3 the registry accepted that name, the model omitted it from its tool list,
+and the probes did not demonstrate page fetch. The census, hook and gate
+accept `read_file` only. The owner updates agy by hand (owner 2026-11-08: "내가 주기적으로 할께").
+
+Applies: R-CONTAIN (agy leg), C84, DL-178, DL-181. Host B chooses its own route; this ruling binds host A and allows,
+not requires, the same on B.
+
+Follow-up, 2026-11-08: host A's review found a measured 1.5.3 shape — while the shared Google prompt still names the
+retired read tools (DL-180), the model may call `grep_search` / `list_dir`; agy returns an ERROR step before the hook
+(not a denial), which a census without the retired names files as an off-list execution and voids the leg (lora-rerun
+r2 google leg: `grep_search` error, `list_dir` error, no hook row). Asked whether to tolerate those errored calls, update
+the prompt first, or both, the owner chose (verbatim option label): "오류만 너그럽게 (추천)". Leader's reading: an
+errored — not executed, not denied — step of a retired read name (`view_file`, `grep_search`, `list_dir`,
+`find_by_name`) is filed as an errored read, not an off-list execution, until the prompt is updated (DL-180); a DONE step
+of a retired name still voids.
+
+<a id="D-AGY-WEB-EVIDENCE-20261108"></a>
+## D-AGY-WEB-EVIDENCE-20261108: web stays on for every review leg; an agy web fact is a search pointer
+
+Context: on Host A's agy 1.5.3, the stream records a completed `search_web` step with the existing `read_url(*)`
+allow, and the model reported no page-fetch tool in the probed profiles (DL-179;
+[web-tool probes](../spikes/2026-11-08-agy-153-toolset.md#web-tool-probes-2026-11-08-added-after-the-owners-question)).
+Issue #1353 separately reports the Windows 1.4.8 symptom.
+
+Owner, 2026-11-08, to the claude-host leader, first asking whether agy web search works automatically or needs a
+setting (verbatim):
+
+> 조사해 웹 검색이 자동으로되는건지 설정해야하ㅓ는건ㅁ지
+
+The leader then reported the probes above and offered three options (leader option labels, not owner words): A — agy
+uses web search results as pointers only, and web evidence that decides a finding is verified by legs that can fetch
+pages (codex with `--search`, the claude leg with WebFetch) and by the leader on the raw page; B — let agy cite search
+summaries as evidence; C — turn web off for agy until the vendor fixes it. Owner (verbatim):
+
+> AI쪽은 웹검색해서 검토해 최신으로 봐야하잖아  매주 바뀨ㅣ는데
+
+The leader's reading (not owner words): reviews must use web search to see the latest because AI tooling changes every
+week, so web stays ON in every review leg (no option C) — option A. Recorded effect under that reading:
+[R-REVIEW-WEB](../reference/review-rules.md#R-REVIEW-WEB) keeps the standing authorization
+([D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)) for every leg, the agy leg included; an agy leg's web fact is a search
+POINTER (summary plus redirect URL), never fetched evidence; a web fact that decides a finding is verified on the raw page
+by a leg that can fetch (codex `--search`, the claude leg) or by the leader before it is acted on. The investigation
+`web-evidence` clause and the Google leg prompt are tracked for the next library release after verifying supported
+AGY builds and profiles (DL-180). This
+answers DL-179's owner question; its dev-log option labels (a) / (b) / (c) differ from the A / B / C offered here — the
+ruling combines its (a) and (c), and rejects its (b).
+
+<a id="D-REVIEW-LEGS-20261225"></a>
+## D-REVIEW-LEGS-20261225: the review legs run the newest models; the codex default becomes gpt-6.3-astra / high
+
+Owner, 2026-12-25, typed (verbatim; source: host A's leader session record (unpublished)):
+
+> 3자 리뷰 최신모델로 설정해 버전명이 달라졌을거야
+
+Reading recorded with the decision (the leader's, not the owner's words): the three-party review legs are set to the
+newest models, and the version names have changed.
+
+Recorded effect for the codex leg: the recommended codex review default becomes `gpt-6.3-astra` with reasoning `high`
+on both hosts, replacing `gpt-6-astra` / `high` ([D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)). It stays an exact
+model ID (R-ROSTER); the explicit-null override and the requested-versus-runtime identity rules are unchanged. The
+Claude leg and the Google leg are not changed by this record.
+
+Evidence:
+
+- OpenAI documentation, fetched 2026-12-25: https://developers.openai.com/api/docs/models says "use GPT-6.3 Astra, our
+  flagship model for complex reasoning and coding" and lists GPT-6 Astra further down in the full catalog;
+  https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex starts the Codex CLI with `-m gpt-6.3-astra`.
+- Host A, measured 2026-12-25 on its machine: codex-cli 0.180.0; one live call through host A's codex wrapper with
+  `--model gpt-6.3-astra --reasoning high --sandbox read-only` returned exit 0 (wrapper audit row 2026-12-25T04:30:53Z,
+  classification `ok`, requested model `gpt-6.3-astra`).
+- Reasoning stays `high`. The owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at `high`) was
+  made on `gpt-6-astra`; it has not been measured again on `gpt-6.3-astra`. This is a recorded fact, not a rule.
+
+On 2026-12-25 Host A reported the model in its working tree (default roster, four-leg example and
+`tests/unit/skills/t12-roster-v2.sh` axes 36, 37 and 37e; PASS=213 FAIL=0). [A's distribution roster](https://github.com/codefoundry-io/triad-dispatch/blob/1e95ed3ed73b42e2c45375c8a13025d2733b303d/skills/triad-cross-family-review/spec/review-legs.default.json) at 0.2.2009
+selects `gpt-6-astra` / `high`. [B's release roster](https://github.com/codefoundry-io/triad-codex-dispatch/blob/ba3a79df0f2cd7e147349a33cbc3cc08927f3780/contracts/review-legs.default.json) selects `gpt-5.6-terra` / `xhigh`. Effects: `R-ROSTER` codex paragraph,
+C35, `contracts/review-legs.example.json`, `units.json` (`A_shipped`); `authoring/shared-dev-log.md` DL-189.
 
 <a id="D-SHARED-RUNTIME-COMPAT-20261023"></a>
 ## D-SHARED-RUNTIME-COMPAT-20261023: specify common runtime backward compatibility
@@ -236,9 +326,9 @@ new rule; every row points at the normative location.
 | Q-U | selected option: prompts live here as the one editable copy; hosts vendor at the adopted revision | `prompts/`, `README.md` step 2 |
 | Q-V | Concept only, no UI, no LikeC4; this repository is a lightweight experiment lab | `README.md` purpose, `reference/spec-authoring.md § 7` |
 | Q1 (codex session) | selected option: "코드를 수정하면 전원 재검토. Minor만 남은 원본은 승인 가능" — Minor-only findings do not block the unchanged reviewed bytes; any change to reviewed content = full participating-roster re-review **Superseded on 2026-10-02 by [D-REVIEW-STRATEGY-20261002](#D-REVIEW-STRATEGY-20261002)** for the Minor-only release: a Minor-only negative does not count as agreement | `R-AGREE`, `R-REREVIEW` |
-| Q2 (codex session) | selected option: "두 CLI 모두 Pro 계열 + 확인 가능한 high로 맞춤; 인증 경계 유지" — Pro family + verifiable HIGH on both Google CLIs; B's Auto-only path and A's unpinned gemini call = migration items | `R-NOCOST`, roster example, C18 |
+| Q2 (codex session) | selected option: "두 CLI 모두 Pro 계열 + 확인 가능한 high로 맞춤; 인증 경계 유지" — Pro family + verifiable HIGH on both Google CLIs; B's Auto-only path and A's unpinned gemini call = migration items. **Superseded for explicit AGY production round-tier pins by [D-REVIEW-TIERS-20261225](#D-REVIEW-TIERS-20261225)**. Gemini CLI route validity and the authentication boundary still apply. | `R-NOCOST`, roster example, C18 |
 | Q3 (codex session) | selected option: "증거 중심으로 통일하고 무결함 결론도 허용" — shared review prompt is evidence-centred and allows a no-defect conclusion; D-10 closed | `prompts/common-clauses.md § adversarial-framing` |
-| Q-W | Google review leg default model = the 3.1 Pro-high tier; Flash retired as a reviewer; the model option stays only so a future model can be evaluated (corrects the leader's "provider default / auto" reading) | `R-NOCOST`, `contracts/review-legs.example.json`, C18 |
+| Q-W | Google review leg default model = the 3.1 Pro-high tier; Flash retired as a reviewer; the model option stays only so a future model can be evaluated (corrects the leader's "provider default / auto" reading). **Superseded for explicit AGY production round-tier pins by [D-REVIEW-TIERS-20261225](#D-REVIEW-TIERS-20261225)**. The no-override tier remains unresolved. | `R-NOCOST`, `contracts/review-legs.example.json`, C18 |
 
 | D-3 (round r2) | Three families converged on a superset v2 wire (`contracts/leg-verdict-mapping.md`); residual choices are leader-level | `R-AGREE` open-question axis, `R-BIND` v2 additions |
 | D-9 (round r2) | CONFLICTED: codex and google recommend ALLOW web tools in review legs with a date + version anchor; claude recommends DENY by explicit rows (and found A's policy INHERITS a search allow today). Owner decision requested **Superseded for REVIEW web on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (standing authorization; the no-web posture applies only to a false condition). | `contracts/gemini-readonly.toml` header, `contracts/README.md` |
@@ -249,7 +339,7 @@ new rule; every row points at the normative location.
 | D-9 RULED (2026-09-19) | Review legs have no web tools: DENY `google_web_search` / `web_fetch` by explicit rows in the shared gemini read-only policy; investigations (R-INVEST) keep web with the `web-evidence` clause. The rule is per OPERATION, not per CLI: codex `web_search` disabled, agy review agents without web tools (B's read-only builder drops `read_url` for review dispatch only), gemini deny rows, every review prompt renderer stops permitting web (codex F2). Applied first; the runtime effect is verified where gemini is in service (owner: apply now, leave the untested part as a separate config-like record) **Superseded for REVIEW web on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (standing authorization; the no-web posture applies only to a false condition). | `contracts/gemini-readonly.toml` (rows at 200), `contracts/gemini-readonly.verify.toml` (V1-V5, NOT RUN), C15, `R-GOOGLE` convention sentence, `R-CONTAIN` gemini bullet; host A applied (t50); B: codex removes the two tools from its 999 allow list |
 | Codex rev-1 addendum review (2026-09-19) | Findings F1–F8 accepted and applied by the claude leader — status accuracy (C28 NOT applied on either host), D-9 as an operation-level rule, executable V3/V5 with an isolated control and an evidence rule, C28 wording, Google shape pin in the v2 migration list, byte-identical vendoring of the policy (one definition), C4 original-vs-owned-copy split; leader-level wire choices aligned (`path`, three canonical verdicts, optional `correction`, uncertainty-only negative = DO NOT MERGE + `open_questions`, `SAFE`/`Major` import aliases only) | `R-CONTAIN`, `contracts/gemini-readonly{,.verify}.toml`, C4/C15/C28/C29, `contracts/leg-verdict-mapping.md`, `prompts/leg-google.md`, `units.json`, `spikes/2026-09-19-google-web-evidence.md` |
 | Directive (2026-09-19, one place) | A large host restructuring is coming: rulings and conventions are written ONCE, in this shared repository; host documents carry pointers, never a second narration ("do not make the work happen three times") | `reference/spec-authoring.md § 3/§ 4`, `R-GOOGLE` convention; host plans quote verbatim only |
-| Directive (2026-09-25, codex baseline and comparison; shared development log) | Codex review BASELINE = `gpt-5.6-terra` / `xhigh` as shipped roster DATA on both hosts (a shipped `null` had left host A's baseline to the operator's personal CLI configuration). Host A additionally runs a COMPARISON entry `codex-astra` = `gpt-6-astra` / `high` in its next round; both entries count, and the terra/astra difference is a ledger observation, never a vote or a policy. The Claude review leg is `claude-opus-5-5` / `xhigh` (the 2026-09-25 default-model handoff). PRD and spec move together; what the other host must fix is written into a shared development log, not a session note **Codex baseline superseded on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (`gpt-6-astra` / `high`); one codex leg with no comparison entry is the leader's reading of "Leg terra 없애고 astra high  로 교체 …" (`authoring/shared-dev-log.md` DL-39). | `R-ROSTER` codex paragraph, C35, `contracts/review-legs.example.json`; `authoring/shared-dev-log.md` (`R-DEV-LOG`) |
+| Directive (2026-09-25, codex baseline and comparison; shared development log) | Codex review BASELINE = `gpt-5.6-terra` / `xhigh` as shipped roster DATA on both hosts (a shipped `null` had left host A's baseline to the operator's personal CLI configuration). Host A additionally runs a COMPARISON entry `codex-astra` = `gpt-6-astra` / `high` in its next round; both entries count, and the terra/astra difference is a ledger observation, never a vote or a policy. The Claude review leg is `claude-opus-5-5` / `xhigh` (the 2026-09-25 default-model handoff). PRD and spec move together; what the other host must fix is written into a shared development log, not a session note **Codex baseline superseded on 2026-10-03 by [D-REVIEW-LEGS-20261003](#D-REVIEW-LEGS-20261003)** (`gpt-6-astra` / `high`; the model name changed again on 2026-12-25, [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225)); one codex leg with no comparison entry is the leader's reading of "Leg terra 없애고 astra high  로 교체 …" (`authoring/shared-dev-log.md` DL-39). | `R-ROSTER` codex paragraph, C35, `contracts/review-legs.example.json`; `authoring/shared-dev-log.md` (`R-DEV-LOG`) |
 | Codex verification amendment (2026-09-19; technical disposition) | Earlier F3/F4 verification changes required further corrections A1–A4; the owner authorized Codex to publish the bounded shared-spec amendment. Runtime checks remain NOT RUN and shipped policy bytes were unchanged; Claude (host A) runs the amended contract byte-for-byte: `3rd-Agent/wrappers/policies/gemini-readonly.toml` equals `contracts/gemini-readonly.toml` @ triad `ee011968` (DL-68) | `decisions/rev-1-codex-verification-amendment.md`; procedure only in `contracts/gemini-readonly.verify.toml`, C15, `R-GOOGLE` |
 
 Withdrawn at the owner's word: a usage-measurement item (2026-09-19) is not recorded anywhere.
@@ -419,6 +509,8 @@ at publication. Both hosts' legacy entry points (on A the small review path and 
 four-leg gate and the fixed legacy formal route) do not bind the standing authorization — recorded non-conformance facts
 (R-REVIEW-WEB On A and On B), not exceptions; whether to keep or retire them was an open owner item
 (`authoring/shared-dev-log.md` DL-59), answered below for host A.
+
+**Superseded on 2026-12-25 for the codex model name by [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225)** (`gpt-6.3-astra` / `high`); reading (b) and the web decisions stand.
 
 Owner answers, 2026-10-03, typed (verbatim; source: host A's leader session record (unpublished)):
 
@@ -997,3 +1089,38 @@ Source findings and the request to A are in
 [the shared diagnosis](2026-10-09-review-read-boundary.md).
 Effect: R-PROMPT, common code-purpose clause, C70/C71. No native-leg change, revision
 adoption, installation or release is authorized by this record.
+
+<a id="D-REVIEW-TIERS-20261225"></a>
+## D-REVIEW-TIERS-20261225: two review tiers by what a round reviews
+
+Owner, 2026-12-25, typed (verbatim, one message of two lines; source: host A's leader session record
+(unpublished)), later the same day than [D-REVIEW-LEGS-20261225](#D-REVIEW-LEGS-20261225):
+
+> 주요변경사항 플랜에만 카본 하이 아스트라 xhigh 오푸스 xhigh
+> 일반 코드 머지게이트는 난이도 보통의 플랜에는 네온 하이 아스트라 하이 오퓨스 하이를 리뷰어로
+
+("오푸스" / "오퓨스" [sic], as typed: Opus.) Just before it the leader had asked which model the Claude review
+leg runs on (the Fable preset, or Opus as it is); the owner picked the option "Opus 그대로 (xhigh)".
+
+Reading recorded with the decision (the leader's, not the owner's words): (a) a round runs at one of two tiers.
+Only a plan with major changes runs the Google leg on the Carbon model at `high`, codex at reasoning `xhigh` and
+the Claude leg on Opus at `xhigh`. An ordinary code merge gate, or a plan of ordinary difficulty, runs the Google
+leg on the Neon model at `high`, codex at reasoning `high` and the Claude leg on Opus at `high`. (b) "아스트라"
+names the model (`gpt-6.3-astra`) selected for both tiers; the reasoning level differs by tier. (c) The
+Claude leg stays on the Opus presets; the Fable preset is not the review default. (d) The leader names the kind of
+a round before it is prepared; the tier is roster data of the round and is never derived by code. The Neon and
+Carbon pins apply only on the AGY route for production rounds. A production round using Gemini CLI uses a
+separate route-valid Pro selection with verifiable HIGH thinking. Both routes retain explicit evaluation pins.
+Preserve route selection and authentication.
+
+Facts beside the decision: the owner's observation of 2026-10-21 (astra tends to do worse at `xhigh` than at
+`high`) was made on `gpt-6-astra` and has not been measured again on `gpt-6.3-astra`; this decision sets `xhigh`
+for a plan with major changes all the same. `agy models` on agy 1.6.4 (host A's machine, 2026-12-25) lists the
+Neon and the Carbon model with a `high` tier each. No round has run at the major-change tier since this decision;
+host A's first round at the ordinary tier was dispatched on 2026-12-25.
+
+Not decided by this message: which tier a host's shipped default carries when no override is given. The shipped
+examples carry the Claude leg at `xhigh` with codex at `high`, which is neither tier as a whole.
+
+Effects: R-ROSTER, R-NOCOST, C18, the illustrative roster and `authoring/shared-dev-log.md` DL-187.
+Host-shipped defaults and release adoption remain separate.

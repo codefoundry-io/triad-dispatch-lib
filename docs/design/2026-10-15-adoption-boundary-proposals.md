@@ -1,6 +1,8 @@
 # Issue #5: proposed boundary decisions
 
-Status: design proposals, not implementation or owner decisions. Basis: library
+Status on 2027-01-01: [issue #5](https://github.com/codefoundry-io/triad-dispatch-lib/issues/5) closed as not planned.
+L1/L4/L6/L8/L9 extraction is deferred and ownership stays with the hosts.
+The proposals below preserve the original design record. Basis: library
 main `ee8b4b4`, issue #5 and the request record incorporated in PR #2. Common
 deterministic semantics should be authored once, while observations and execution
 remain host-owned. No native adapter, provider permission, default or release changes.
@@ -18,7 +20,7 @@ host-owned absent a concrete shared contract and second consumer. L3 receipt
 shape validation is outside issue #5 and does not prove executed-command or
 current-attempt custody.
 
-Recommended order: design L1 and L4 independently after adoption seams are
+Historical recommended order: design L1 and L4 independently after adoption seams are
 available; defer shared L6/L8/L9 behavior until their observation/byte contracts
 are agreed. No broad relocation is approved by this proposal. Before any runtime
 unit, add language-neutral expected vectors, API/conformance entries and bounded

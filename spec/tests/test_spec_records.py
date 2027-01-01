@@ -300,10 +300,46 @@ def test_agy_153_read_file_is_a_shared_containment_rule():
     assert "C84" in rule and "decisions/2026-11-08-agy-153-toolset.md" in rule
     case = cases()["C84"]
     assert "R-CONTAIN" in case["rule"] and "manage_task" in case["expected"]
-    assert case["tests"]["A"].startswith("NOT RUN") and case["tests"]["B"].startswith("NOT RUN")
+    assert case["tests"]["A"].startswith("PASS (host A") and case["tests"]["B"].startswith("PARTIAL")
+    assert "tests/test_agy_153_adoption.py" in case["tests"]["B"]
     row = _row("DL-178")
-    assert row[1] == "C84" and "OPEN (A" in row[6] and "CHECK-B" in row[6]
-    assert re.search(r"(?:^|; )OWNER", _row("DL-179")[6])
+    assert row[1] == "C84" and "FIXED-A" in row[6] and "FIXED-B" in row[6]
+
+
+def test_agy_min_version_ruling_lets_a_host_require_153_and_tell_older_builds_to_update():
+    # owner 2026-11-08 (D-AGY-MIN-VERSION-20261108): no backward compatibility; tell the user to update
+    register = (ROOT / "decisions/owner-register.md").read_text()
+    entry = register[register.index('<a id="D-AGY-MIN-VERSION-20261108"></a>'):]
+    entry = entry[:entry.index("<a id=", 10)]
+    assert "하위호환성 유지할거야 업데이트를 요청하고 에러낼거야? 난 그냥 업데이트하라고고지하는게 나을 것 같아" in entry
+    assert "leader's reading" in entry.lower() or "Leader's reading" in entry
+    rule = " ".join(_rule("R-CONTAIN").split())
+    assert "D-AGY-MIN-VERSION-20261108" in rule and ">= 1.5.3" in rule and "update notice" in rule
+    assert "tool name conflict" in rule
+    assert "오류만 너그럽게 (추천)" in entry and "retired read" in rule and "DL-180" in rule
+    row = _row("DL-181")
+    assert row[1] == "C84" and row[3] == "A" and row[6].startswith("RULED (D-AGY-MIN-VERSION-20261108)")
+    assert "FIXED-A" in row[6] and "DL-181" not in _footer_ids("Rows with A work open:")
+
+
+def test_agy_web_evidence_ruling_keeps_web_on_and_treats_agy_search_as_a_pointer():
+    # owner 2026-11-08 (D-AGY-WEB-EVIDENCE-20261108): the measured agy 1.5.3 search output is a pointer
+    register = (ROOT / "decisions/owner-register.md").read_text()
+    entry = register[register.index('<a id="D-AGY-WEB-EVIDENCE-20261108"></a>'):]
+    entry = entry[:entry.index("<a id=", 10)]
+    assert "AI쪽은 웹검색해서 검토해 최신으로 봐야하잖아  매주 바뀨ㅣ는데" in entry
+    assert "leader's reading" in entry
+    rule = " ".join(_rule("R-REVIEW-WEB").split())
+    assert "D-AGY-WEB-EVIDENCE-20261108" in rule and "#1353" in rule
+    assert "`search_web`" in rule and "POINTER" in rule and "C29" in rule and "C84" in rule
+    assert "D-AGY-WEB-EVIDENCE-20261108" in " ".join(_rule("R-INVEST").split())
+    status = _row("DL-179")[6]
+    assert status.startswith("RULED (D-AGY-WEB-EVIDENCE-20261108") and not re.search(r"(?:^|; )OWNER", status)
+    assert "DL-179" not in _footer_ids("Rows awaiting the owner:")
+    row = _row("DL-180")
+    assert row[3] == "spec" and row[6] == "OPEN (spec: next library release)"
+    for name in ("prompts/leg-google.md", "prompts/investigation.md", "tests/test_prompts.py"):
+        assert name in row[5], name
 
 
 def test_native_dispatch_case_tracks_both_hosts_without_claiming_conformance():
@@ -336,3 +372,116 @@ def test_native_file_delivery_case_tracks_host_checks_without_claiming_adoption(
     row = _row("DL-183")
     assert row[1] == "C86"
     assert "CONFORMS-A" in row[6] and "CHECK-A" not in row[6] and "CHECK-B" in row[6]
+
+
+@pytest.mark.parametrize(
+    ("dl_id", "case_ids", "requirement", "record_anchor"),
+    [
+        ("DL-186", "C87", "REQ-REVIEW, REQ-CUSTODY", "2027-01-01-review-context.md"),
+        ("DL-187", "C35, C12", "REQ-ROSTER", "D-REVIEW-TIERS-20261225"),
+        ("DL-188", "C87", "REQ-REVIEW", "handleAtCommand"),
+        ("DL-189", "C35", "REQ-ROSTER", "D-REVIEW-LEGS-20261225"),
+    ],
+)
+def test_closeout_development_log_ids_resolve_to_the_intended_records(
+    dl_id, case_ids, requirement, record_anchor
+):
+    row = _row(dl_id)
+    assert row[1:3] == [case_ids, requirement]
+    assert record_anchor in " ".join(row[4:6])
+
+
+def test_c87_case_and_development_log_preserve_both_hosts_evidence():
+    tests = cases()["C87"]["tests"]
+    row = " ".join(_row("DL-186")[4:7])
+    for evidence, anchors in (
+        (tests["A"], ("PARTIAL", "t14-prepare-v2.sh", "t15-collect-v2.sh", "Not run:")),
+        (tests["B"], ("b5d2a9f", "0.2.568", "53142782711")),
+        (row, ("t14-prepare-v2.sh", "b5d2a9f", "0.2.568")),
+    ):
+        assert all(anchor in evidence for anchor in anchors), anchors
+
+
+def test_c35_example_uses_the_recorded_model_recommendation():
+    example = json.loads((ROOT / "contracts/review-legs.example.json").read_text())
+    codex = next(leg["codex"] for leg in example["legs"] if leg["name"] == "codex")
+    assert (codex["model"], codex["reasoning"]) == ("gpt-6.3-astra", "high")
+    assert codex["model"] in " ".join(_row("DL-189")[4:6])
+
+
+def test_c87_keeps_host_a_outdated_installation_refusal_open():
+    row = _row("DL-188")
+    assert row[1] == "C87"
+    assert "OPEN (A" in row[6]
+    assert "DL-188" in _footer_ids("Rows with A work open:")
+    evidence = cases()["C87"]["tests"]["A"]
+    assert "pre-dispatch refusal" in evidence
+    assert re.search(r"A reports [^.]*version floors[^.]*update", evidence)
+
+
+def test_dl188_tracks_b_gemini_prompt_expansion_check():
+    row = _row("DL-188")
+    assert "handleAtCommand" in row[4] and "CHECK-B" in row[6]
+    assert "DL-188" in _footer_ids("Checks suggested for B:")
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "google_model", "effort"),
+    [
+        ("A plan with major changes", "An ordinary code merge gate", "Carbon", "xhigh"),
+        ("An ordinary code merge gate", "The leader names", "Neon", "high"),
+    ],
+)
+def test_review_tier_names_models_to_override_the_host_roster(
+    start, end, google_model, effort
+):
+    rule = " ".join((_rule("R-ROSTER") + _rule("R-AGENT-ROLES")).split())
+    tier = rule[rule.index(start):rule.index(end, rule.index(start))]
+    assert f"`gpt-6.3-astra` at `{effort}`" in tier
+    assert f"Claude on Opus at `{effort}`" in tier
+    assert f"{google_model} at `high`" in tier
+
+
+def test_roster_unit_cites_host_a_public_distribution_model():
+    roster = json.loads((ROOT / "units.json").read_text())["units"]["roster"]
+    shipped = roster["A_shipped"]
+    assert "1e95ed3ed73b42e2c45375c8a13025d2733b303d" in shipped
+    assert "gpt-6-astra / high" in shipped and "gpt-6.3-astra" not in shipped
+
+
+def test_c72_keeps_discovery_proof_separate_from_c84_tool_availability():
+    case = cases()["C72"]
+    for contract in (case["expected"], " ".join(_rule("R-CONTAIN").split())):
+        assert re.search(r"read-only calls require AGY >=1\.2\.1\b", contract, re.I)
+    assert re.search(r"floor[^.]*does not prove [^.]*discovery", case["expected"])
+    assert "C84" in case["expected"] and "DL-180" in case["expected"]
+    assert "successful native search plus read control" in case["expected"]
+    assert "never auto-installs or silently falls back" in case["expected"]
+
+
+def test_c18_allows_production_tier_pins_without_crossing_google_routes():
+    case = cases()["C18"]
+    rule = " ".join(_rule("R-NOCOST").split())
+    assert "R-ROSTER" in case["rule"]
+    assert "production round" in case["expected"] and "production round" in rule
+    for model in ("Neon", "Carbon"):
+        assert model in case["input"] and model in rule
+    assert "never pass an AGY slug to Gemini CLI" in case["expected"]
+    assert "never pass an AGY slug to Gemini CLI" in rule
+    assert "one opaque model-option value" in case["expected"]
+    assert "authentication boundaries" in rule
+    assert "only so a future model can be evaluated" not in rule
+
+
+def test_closed_issue_5_does_not_reopen_owner_work_in_dl160():
+    status = _row("DL-160")[6]
+    assert "OPEN (A" in status
+    assert "RULED" in status and "issue #5" in status
+    assert "DL-160" not in _footer_ids("Rows awaiting the owner:")
+
+
+def test_dl189_tracks_both_host_roster_divergences():
+    row = _row("DL-189")
+    for host in ("A", "B"):
+        assert f"OPEN ({host}" in row[6]
+        assert "DL-189" in _footer_ids(f"Rows with {host} work open:")

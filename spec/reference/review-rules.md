@@ -156,7 +156,7 @@ agent definitions for every leg from their similar names.
 
 | Route | Required mechanism and ownership |
 |---|---|
-| AGY formal leg on either host | The explicit primary profile supplies native discovery tools when absent from the vendor default; follow R-CONTAIN/C72. This does not choose the review model or create a host-native subagent. |
+| AGY formal leg on either host | Bind the explicit primary profile. An actual native search and read establish discovery only on a build that offers those tools (R-CONTAIN/C72); record unavailable coverage under C84/DL-180. This does not choose the review model or create a host-native subagent. |
 | B's default Claude CLI leg | `claude.agent` is null; model/effort are direct CLI selections. No named Claude agent definition or definition resolver is required for this default path. |
 | A's external Codex CLI leg | Model/reasoning controls are passed directly to the CLI; no AGY-style custom agent definition is required. |
 | Each host's native leg | Preserve the host's own spawning/preset mechanism. A's native Claude preset binding is not a requirement to introduce presets into B's Claude CLI path or another native host. |
@@ -278,9 +278,21 @@ binds and records the preset's pins, the selection it requested, not the model a
 own sub-agent transcript records what ran, and A observes none of these operator settings (a fact; DL-96). A's guide
 for skill users says so (`.claude/skills/triad-cross-family-review/SKILL.md` rule 15 @ triad `ef11f5e`).
 
-The recommended codex review default is `gpt-6-astra` with `high` reasoning on both
-hosts (owner, 2026-10-03, [D-REVIEW-LEGS-20261003](../decisions/owner-register.md#D-REVIEW-LEGS-20261003)); it stays an
-exact model ID until a codex alias is measured (the alias rule above). A host's SHIPPED default roster
+The recommended codex review default is `gpt-6.3-astra` with `high` reasoning on both
+hosts (owner, 2026-12-25, [D-REVIEW-LEGS-20261225](../decisions/owner-register.md#D-REVIEW-LEGS-20261225); it
+replaced `gpt-6-astra` / `high`, owner 2026-10-03, [D-REVIEW-LEGS-20261003](../decisions/owner-register.md#D-REVIEW-LEGS-20261003)); it stays an
+exact model ID until a codex alias is measured (the alias rule above). A round runs at one of two review tiers,
+by what it reviews (owner, 2026-12-25,
+[D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225)). A plan with major changes,
+and only that: Codex `gpt-6.3-astra` at `xhigh`, Google on Carbon at `high`, and Claude on Opus at `xhigh`.
+An ordinary code merge gate, or a plan of ordinary difficulty: Codex `gpt-6.3-astra` at `high`, Google on
+Neon at `high`, and Claude on Opus at `high`. The Neon and Carbon tier pins apply only to the AGY route.
+The Gemini CLI route uses an independent route-valid selection (R-NOCOST). The leader names the kind before preparation and
+selects these models and efforts through the host's preset or roster-entry mechanism. Override the model as
+well as effort when the existing selection differs. Preserve other approved overrides. The tier is roster data
+of that round and is frozen like any selection; the host does not derive it. Which tier a
+host's shipped default carries when no override is given is not decided (`authoring/shared-dev-log.md` DL-187).
+The host's shipped selection is separately recorded in C35. A host's shipped default roster
 carries an explicit model selection for every leg — the measured alias where its CLI accepts one, else the exact
 model ID: a shipped `null` resolves to the operator's personal CLI configuration and makes the
 review baseline differ per machine (found on host A, `authoring/shared-dev-log.md`
@@ -353,7 +365,10 @@ WebFetch` only (`bin/claude_wrapper.py:417-418`) and restricts no tool list, its
 plan` (`:419-420`); a native codex investigation runs in the host's own codex session, and no B
 code selects its web (open, DL-39). Web evidence in an investigation is a FETCHED page: the
 leg cites the URL it fetched and the date or version visible on that page; a search summary is a pointer, never a
-citation; an unfetched, placeholder or undated claim is UNSURE. The host appends the shared clause `web-evidence`
+citation; an unfetched, placeholder or undated claim is UNSURE. When an AGY route supplies search results alone,
+another leg or the leader fetches the page for any deciding claim
+([D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). The investigation
+prompt update remains tracked in DL-180. The host appends the shared clause `web-evidence`
 (`prompts/investigation.md`) LAST on every web-enabled Google INVESTIGATION. Existing host
 audit/redaction/failure-log/retention rules apply; no new permanent exact-text or page store is required (D-B2).
 Verify prompt assembly in tests and actual fetched-page interpretation through bounded task-authorized evidence.
@@ -660,13 +675,25 @@ add technology classification or automatic web triggers. The investigation `web-
 appended in REVIEW. Raw investigations remain separate under R-INVEST;
 the raw Claude `--web` permit does not add review accounting or rewrite the caller's prompt.
 
+In Host A's agy 1.5.3 print-mode probe, the stream recorded a DONE `search_web` step with the existing
+`read_url(*)` allow and no settings change. The model reported summary content and no offered page-fetch tool
+(C84, `decisions/2026-11-08-agy-153-toolset.md`). These probes establish no setting-free baseline or page-fetch
+capability on other builds. [Vendor issue #1353](https://github.com/google-antigravity/antigravity-cli/issues/1353)
+separately reports the missing page fetch on Windows 1.4.8. Web stays authorized for every review leg, the agy leg included (owner,
+[D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). An agy search summary and its redirect URL are a
+search POINTER (C29); a web fact that decides a finding is
+verified on the raw page, by a leg that can fetch (codex `--search`, the claude leg) or by the leader, before it is
+acted on.
+
 ## Containment and validity — what exists today and must survive
 
 <a id="R-CONTAIN"></a>
 
-AGY review discovery must remain available when the vendor removes search tools
-from its default agent. An explicit main-agent profile may supply native reads,
-content/name search and directory listing; model/effort stay separately selected.
+Bind an explicit main-agent profile for AGY review. Use the native read and discovery
+tools the build actually exposes. A profile may supply content/name search and directory
+listing absent from the default agent; model/effort stay separately selected. On
+builds where those native tools are unavailable, record the discovery gap (C84,
+DL-180). A successful packet read alone does not satisfy C72's search control.
 The selected definition is checked before dispatch and bound into the review's
 control evidence; a missing or changed definition refuses the attempt before
 inference, without silently falling back or reinstalling. The no-web profile
@@ -741,10 +768,10 @@ not attribution (found on A over rounds r11–r13, `authoring/shared-dev-log.md`
   (runtime effect per `contracts/gemini-readonly-b.verify.toml` / `contracts/gemini-readonly-web-b.verify.toml`), credential/endpoint
   variables removed from the child on the formal route. Effective posture is computed BEFORE the conflict and policy checks
   (On A: the hardened read-only default is assigned before both checks, `3rd-Agent/wrappers/gemini_wrapper.py:421-437`).
-- agy leg (A): per-round PreToolUse allow-list hook + hook load check + read-audit gate (the hook's `--web` mode adds
+- agy leg (A): per-round PreToolUse allow-list hook + hook load check + read-audit gate. Historical pre-C84 tool setup (the hook's `--web` mode adds
   `read_url_content` / `search_web` to its allow set, `lib/agy_hook.py:123`, `:196` @ `b53409b`; a v2 round with a true
   bound condition installs the hook in that mode, `lib/review_scratch.py:4142-4152`, `:5841-5843` @ `b53409b`).
-  On A, every read-only agy call (every agy review leg) runs a
+  In the pre-C84 implementation, each read-only call on A used a
   setup-once agent named with `--agent`. Without web it runs `triad-readonly-review` (allowlist `view_file`,
   `grep_search`, `list_dir`, `find_by_name`, `finish`). Under `--web` or `--review-web` it runs
   `triad-readonly-research`, which adds `read_url_content` and `search_web`. The call carries `--add-dir <--cwd>`, the
@@ -763,13 +790,19 @@ not attribution (found on A over rounds r11–r13, `authoring/shared-dev-log.md`
   `init` event echoes the name that was passed, so the stream cannot prove which agent loaded. agy shows a custom agent
   its full tool registry whatever the agent's `tools:` list says, so the allowlist binds only through the agent body's
   rule and the wrapper's admission census, which quarantines an answer whose stream shows an off-list tool ran
-  (`:401-421`, `:695-711`). Measured on agy 1.5.3 (host A, 2026-11-08): a custom agent listing those tools is offered
-  only `read_file` (parameters `Path`, `StartLine`, `EndLine`, `ByteOffset`), `manage_task` and `finish` (the research
-  agent adds `search_web`; `view_file`, `list_dir`, `grep_search`, `find_by_name` and `read_url_content` are not
-  offered), and a file read's canonical stream and hook tool name is `read_file`. Shared rule, both hosts: a host's agy
+  (`:401-421`, `:695-711`). On agy 1.5.3 (Host A, 2026-11-08), the model reported only `read_file`
+  (`Path`, `StartLine`, `EndLine`, `ByteOffset`), `manage_task` and `finish` for the review profile, plus
+  `search_web` for the research profile. The vendor stream and hook independently recorded file reads as
+  `read_file`. The vendor `init.tools` inventory alone does not establish the offered set. Shared rule, both hosts: a host's agy
   allow list, read-audit read classification and packet-read evidence accept `read_file` (path parameter `Path`)
-  alongside `view_file` (`AbsolutePath`); `manage_task` stays off-list (C84,
-  [decisions/2026-11-08-agy-153-toolset.md](../decisions/2026-11-08-agy-153-toolset.md)). A read-only call without `--web` and without `--cwd` is
+  (a host that still serves pre-1.5.3 builds also accepts `view_file` / `AbsolutePath`; a host MAY instead require agy
+  >= 1.5.3 on the read-only path and refuse an older build before any spawn with an update notice — host A does,
+  [D-AGY-MIN-VERSION-20261108](../decisions/owner-register.md#D-AGY-MIN-VERSION-20261108)); `manage_task` stays off-list (C84,
+  [decisions/2026-11-08-agy-153-toolset.md](../decisions/2026-11-08-agy-153-toolset.md)). On 1.5.3 `view_file` in a custom agent's `tools:` resolves to `read_file` and listing both aborts the run
+  ("tool name conflict"), so `tools:` names only one of the two and the agent's prose allowlist names `read_file`. While the shared Google prompt
+  still names the retired read tools (DL-180), a host MAY file an errored (not executed, not denied) step of a retired read
+  name (`view_file`, `grep_search`, `list_dir`, `find_by_name`) as an errored read rather than an off-list execution; a DONE
+  step of a retired name still voids (host A does, D-AGY-MIN-VERSION-20261108 follow-up). A read-only call without `--web` and without `--cwd` is
   refused with exit 3 before any vendor work (`:2391-2403`). Historical B baseline before C72: the formal route passed no `--agent`
   (`bin/antigravity_wrapper.py:151` @ `7f75863`); current profile selection follows R-CONTAIN/C72 above. B: the U7 profile-based route and optional non-mutating project validation described above; no path retains the machine-settings transaction. B's hook stays dormant; no new hook is selected. On A the read-only agy route runs an allow-list census over every attempt's tool steps, retries included (`3rd-Agent/wrappers/antigravity_wrapper.py:517-611`, `:1164-1169` @ triad `e0b15f1`): a tool outside the agent's allow-list that EXECUTED withholds the answer as `admission-refused` / 65 with the tool named, and the wrapper never retries it (`:698-711`, `:1678-1704`); this is the measured shape (a model that burned its turns on `manage_task`, 33 lost verdicts). An off-list call that was denied before it ran does not void the answer (`:1705-1714`). This is the wrapper side of the shared leg prompt's sentence that a forbidden call that executes invalidates the review (`prompts/leg-google.md:40`). Shared rule, both hosts (owner, [D-OWNER-ANSWERS-20261008B](../decisions/owner-register.md#D-OWNER-ANSWERS-20261008B) item 7): an agy read-only run whose terminal status is ERROR only because an earlier `finish` submission errored and a LATER `finish` in the same run succeeded (`step_type: finish`, state DONE, no `tool_info.error`) is admitted, the later submission being the answer. Identification and ordering of finish recovery read structured stream fields only (step type, state, `tool_info.error`, stream order), never infer recovery from message text. The separate denied-before-execution check uses the measured head of a structured `tool_info.error.message`: state must be ERROR and the first non-empty line, stripped and case-folded, must start with `tool call denied by pre-tool hook` or `user denied permission`, or start with `permission check failed for ` whose tail after the last `": ` starts with `user denied permission` or `permission denied for`. A DONE step carrying denial-shaped text is not a denial; neither a generic TOOL_ERROR type nor a phrase quoted mid-message establishes denial. An off-list tool that executed, an errored step that is neither an allowed read nor a resubmitted `finish`, or a run that read nothing still refuses recovery. On B this recovery exception applies at vendor exit0; B's nonzero classifier path remains. A's broader nonzero/errored-read admission is a host fact below, not a requirement to broaden B (maintainer clarification, [DL-113 evidence](../decisions/2026-10-10-agy-resubmission-evidence.md)). Measured basis: host A's agy leg of 2026-09-27, one run and one conversation holding the errored and then the successful `finish` (triad `docs/reviews/2026-09-27-simple-review-spike.md`, item 4), and 3 of 25 runs on 2026-08-21. On A: the census marks the last successful and the last errored submission by stream position and moves an errored `finish` that a later success follows out of the errored non-read steps (`3rd-Agent/wrappers/antigravity_wrapper.py:553-566`, `:583`, `:592-593`, `:607-611` @ triad `e0b15f1`), and the status check admits it as "a resubmitted submission" (`:714-726`); the read-blind guard still applies. Historically, B at `7f75863` refused non-SUCCESS terminals except its plan-mode completion denial. Current B at `c81c029` implements structured finish-resubmission recovery in `bin/antigravity_wrapper.py` (`_agy_finish_resubmitted`), with `tests/test_agy_finish_resubmission.py`; its exit0 and profile/read/terminal guards remain as described above and in DL-113. The following B description is the historical `7f75863` baseline, not a current recovery claim: the read-only route relies on `--mode plan --sandbox` and reads executed tool steps only as diagnostics (`bin/antigravity_wrapper.py:150-151`, `:178-211` @ `7f75863`); B emits no `admission-refused` (`bin/_common.py:85`). A fact, not an obligation. The agy hook and the gemini read-only policy are TOOL-NAME controls: neither scopes paths, and the read audit records the argument path as given, not a resolved target — they do not by themselves contain a symlink escape (see the Q4 item in R-PREPARE).
 - all wrappers: binary presence; a relative `--prompt-file` or `--cwd` is ACCEPTED and resolved against the wrapper PROCESS cwd at argument processing (never the child `--cwd`); every existing validation stays — configured runtime roots where configured, regular file, UTF-8, non-empty; the resolved absolute prompt-file and child-cwd paths are represented in the existing success summary and audit row, using the host's current redaction mode (D-B2). Refusal names the resolved candidate through that same masking policy. An input with no resolvable candidate (`~<no-such-user>`, a relative path once the wrapper's entry cwd is gone) is refused masked under redaction on both hosts; without redaction A names the text given and B the exception class (a fact: A `_resolve_against_entry_cwd`, `3rd-Agent/wrappers/_common.py:1882-1905` @ triad `bf38f60`; B `input_path_error`, `bin/_common.py:537-548` @ `7f75863`). A configuration refusal (an allowed-roots entry that cannot be resolved, a hardened run without allowed roots) names the argument it stopped on, on both hosts (A `_ensure_within_runtime_roots`, `_common.py:1825-1833`; B `input_path_error`, whose label for the prompt file is `prompt load`). Failure-only run logs remain failure-only. Relative spelling alone is never a reason to refuse (C28). A host's other file options that name an existing input file (on A the schema-file options
@@ -1632,7 +1665,18 @@ The following source snapshots predate that withdrawal. On A: one list for every
 gemini `bin/gemini_wrapper.py:43-53` @ `7f75863`; DL-71, DL-80, DL-81). The project family stays on the gemini route because the gemini CLI documents that a Company, School or Google
 Workspace account signing in with Google may need a Google Cloud project set
 (https://geminicli.com/docs/get-started/authentication/ § Set your Google Cloud project, "Last updated: Sep 18, 2026",
-read 2026-10-04). Default model for the Google review leg on BOTH CLIs: the Pro family with a verifiable HIGH thinking configuration (owner Q-W; owner via the codex session, Q2: "두 CLI 모두 Pro 계열 + 확인 가능한 high로 맞춤; 인증 경계 유지"). agy: today's Pro-high catalog slug, recorded in the roster; gemini CLI: a route-valid Pro model whose default thinking level is HIGH (v0.60.0 `defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`; the agy slug is NOT a portable gemini CLI argument). Flash was retired as a reviewer (0 unique blocking defects over ten rounds, owner 2026-09-14). Slugs are dispatch-time values in the roster's `agy` / `gemini` block, never constants in code; the configured default is recorded separately from the exposed runtime identity; the model option stays selectable only so a future model can be evaluated. B's explicit legacy development path remains Auto-only. B's opt-in v2 adapter selects route-valid Pro defaults and checks supported controls before inference; preflight settings do not prove runtime identity. On A the v2 gemini route passes the roster's model (`lib/roster_v2.py:971-972`; shipped data `spec/review-legs.default.json:42`). Deterministic
+read 2026-10-04). Q2 and Q-W in the owner register recorded the earlier Pro/HIGH recommendation on both CLIs.
+The later [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225) allows explicit Neon at `high`
+or Carbon at `high` on the AGY route for the corresponding production round under R-ROSTER. A production round
+using Gemini CLI selects a route-valid Pro model with verifiable HIGH thinking (v0.60.0
+`defaultModelConfigs.ts` gives Gemini 3 Pro `ThinkingLevel.HIGH`). Both routes retain explicit evaluation pins;
+never pass an AGY slug to Gemini CLI. The no-override tier for host-shipped rosters remains an owner decision. Keep
+each host's route selection and authentication boundaries (R-GOOGLE, R-AUTH). Flash was retired as a reviewer
+(0 unique blocking defects over ten rounds, owner 2026-09-14). Slugs are dispatch-time values in the roster's
+`agy` / `gemini` block, never constants in code. Record the configured selection separately from the exposed
+runtime identity. B's explicit legacy development path remains Auto-only. B's v2 adapter checks supported
+controls before inference; preflight settings do not prove runtime identity. On A the v2 gemini route passes the
+roster's model (`lib/roster_v2.py:971-972`; shipped data `spec/review-legs.default.json:42`). Deterministic
 provider-free checks (help, version, policy, argv, env, preflight) stay in each host's automated suite; only authenticated
 service checks go through the owner-briefing route (R-GOOGLE); an unrun authenticated check is unverified, never green. Gemini formal review requires CLI
 `>= 0.63.0` (owner, D-GEMINI-FLOOR-20261009; includes the earlier headless policy-allow fix) and tests the declared supported range. Gemini `--policy`
@@ -1645,14 +1689,13 @@ model listing, `gemini --help`, 0.60.0; a host-packaged gemini list is display d
 as R-MODEL's one terminal failed-to-run record naming the leg and the model and telling the user to change the roster
 entry; `contracts/vendor-failure-lines.json` holds the measured agy and codex refused-model sentences (rows observed 2026-10-10 on agy 1.3.3 and codex, and
 2026-10-15 on agy 1.3.5 — a retired slug pinned with `--effort`); a sentence not yet in the contract ends `unknown` and reaches
-the repair analysis (R-CLASSIFY). The Pro-high default above stays, and the resolved model is
-recorded (R-ROSTER). Code removed (DL-116): on A the `agy models` gate before a pinned review dispatch
+the repair analysis (R-CLASSIFY). Record the resolved model (R-ROSTER). Code removed (DL-116): on A the `agy models` gate before a pinned review dispatch
 (`_catalog_auth_observed` / `_model_catalog_refusal`) and the gemini review preflight's packaged-list gate
 (`3rd-Agent/wrappers/gemini-models.json`) are gone @ triad `86cffe93` (`tests/unit/wrappers/t71-agy-model-passthrough-c18.sh`
 axis P0); at triad `e0b15f1` they sat at `antigravity_wrapper.py:775-923`, `:2511-2519` and `gemini_wrapper.py:273-296`,
-called at `:329-330`; On B the agy preflight runs `agy models` and refuses an unprobeable listing or a model it does not
-advertise (`bin/antigravity_wrapper.py:82-101`, `:635-643` @ `7f75863`) and the gemini route refuses a model its packaged
-list does not name (`bin/data/gemini-models.json`, `bin/google_preflight_v2.py:15-24`, called at
+called at `:329-330`; in the historical B snapshot the agy preflight ran `agy models` and refused an unprobeable listing or
+an unadvertised model (`bin/antigravity_wrapper.py:82-101`, `:635-643` @ `7f75863`) and the gemini route refused a model absent from its packaged
+list (`bin/data/gemini-models.json`, `bin/google_preflight_v2.py:15-24`, called at
 `bin/gemini_wrapper.py:192-194`). Every Gemini CLI route, including raw investigation and legacy/v2 review, requires 0.63.0 or later
 (owner, [D-GEMINI-FLOOR-20261009](../decisions/owner-register.md#D-GEMINI-FLOOR-20261009)); this is one route floor,
 independent of the requested model, not a model catalog gate. A pre-release of a floor

@@ -1,11 +1,61 @@
 # Changelog
 
+## Specification report closeout — 2027-01-01 (not tagged)
+
+- Resolve issue #39's fact-check, specification and Codex implementation scope.
+  Codex PR #53 passed source checks and the owner-approved two-person joint review
+  with library PRs #40/#41, and was published in
+  [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568).
+  C87 and DL-186 retain Host A's attributed observations and the limits on live
+  native role activation, effective provider context, token savings and installation.
+- C84 records Host A's measured AGY 1.5.3 results and Codex PR #50's bounded
+  implementation, shipped in 0.2.567 and 0.2.568. Live custom-profile packet-read
+  coverage and capabilities on later AGY versions are unverified.
+- Issue #5 closed as deferred. L1/L4/L6/L8/L9 stay with the hosts.
+  No new library release accompanies these records.
+
+## Two facts from host A's C87 merge gate — 2027-01-01 (not tagged)
+
+- DL-188 records two facts for R-PROMPT's limits. Gemini CLI source shows that its `-p` path can rewrite an
+  eligible `@` reference and append content after a successful matching file read. A common instruction block may
+  arrive changed on that route even when bound blocks match across distinct per-leg prompts. Gemini was not run.
+  In one measured run a Claude Code subagent with
+  `omitClaudeMd: true` still receives the reviewed tree's CLAUDE.md, and that of the checkout above it, once it
+  reads a file there. No rule, schema or package change.
+- DL-188 also records Host A's open C87 preflight work. A documents the version
+  floors and required updates. Refusal before dispatch remains open for outdated
+  Codex or Claude Code installations.
+
+## Host A results for C87 — 2027-01-01 (not tagged)
+
+- Host A reports PARTIAL C87 results for its common instruction input and per-call memory controls. DL-188 and
+  PR #43 record remaining route limits and the open pre-dispatch refusal for outdated installations. DL-186
+  records when a running Claude Code session uses an edited agent file and how text-mode reads affect CRLF. No rule, schema or package change.
+
 ## Review context distinction — 2027-01-01 (not tagged)
 
 - R-PROMPT distinguishes exec file autoload, native inherited instructions, memory and conversation history.
 - Bind one explicit common review-instruction input; apply available per-call controls and record remaining limits.
 - [Issue 39 fact check](decisions/2027-01-01-review-context.md) separates confirmed interfaces from author-only
   measurements, defines C87 and the Codex implementation/other-host follow-ups. No schema, package or release change.
+
+## Review tiers by what a round reviews — 2026-12-25 (not tagged)
+
+- Owner decision `D-REVIEW-TIERS-20261225` (`decisions/owner-register.md`). R-ROSTER: a round runs at one of two
+  tiers - a plan with major changes only: Carbon `high`, codex `xhigh`, the Claude leg `xhigh`; an ordinary code
+  merge gate or a plan of ordinary difficulty: Neon `high`, codex `high`, the Claude leg `high`. The leader names
+  the kind; the tier is roster data of the round. R-NOCOST and C18 allow these explicit AGY production pins
+  while retaining Gemini CLI's separate route-valid selection and authentication. The no-override tier remains
+  an owner decision. Dev-log DL-187.
+
+## Review legs: codex default gpt-6.3-astra / high — 2026-12-25 (not tagged)
+
+- Owner decision `D-REVIEW-LEGS-20261225` (`decisions/owner-register.md`). R-ROSTER: the recommended codex review
+  default is `gpt-6.3-astra` / `high` on both hosts, replacing `gpt-6-astra` / `high`;
+  `contracts/review-legs.example.json` and C35 follow. Reasoning stays `high`; the 2026-10-21 `xhigh` observation was
+  made on `gpt-6-astra` and is not measured again. The Claude and Google legs are unchanged.
+- Host A reported the new selection in its 2026-12-25 working tree. Codex 0.2.568 ships
+  `gpt-5.6-terra` / `xhigh` in its default roster. Dev-log DL-189 records both alongside the recommendation.
 
 ## Host A results for C85 and C86 — 2026-12-20 (not tagged)
 
@@ -58,18 +108,45 @@
   The shipped default roster still names the base preset. Dev-log DL-184 (`FIXED-A`, triad `0df52fe4`); the row
   reached `main` on 2026-12-20.
 
+## agy web evidence ruling — 2026-11-08 (not tagged)
+
+- Owner ruling [D-AGY-WEB-EVIDENCE-20261108](decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108) (owner words
+  verbatim, the leader's reading marked as such): web stays on for every review leg; Host A observed a DONE `search_web` step in agy 1.5.3 print mode
+  with its existing `read_url(*)` allow and no settings change. The model reported no page-fetch tool
+  in the probed profiles (vendor issue #1353 separately reports missing page fetch on Windows 1.4.8), so an agy leg's web fact is a search pointer and a web
+  fact that decides a finding is verified on the raw page by a leg that can fetch (codex `--search`, the claude leg) or
+  by the leader before it is acted on. Sentences added to R-REVIEW-WEB and R-INVEST.
+- Evidence: `spikes/2026-11-08-agy-153-toolset.md` § Web-tool probes (source: [PR #31](https://github.com/codefoundry-io/triad-dispatch-lib/pull/31))
+  (vendor stream: DONE search step and an unknown-tool abort; model report: the search-result shape, absence of an
+  offered page-fetch tool and presence of `manage_task` with `excludeDefaultComponents: true`). A dated section appended to
+  `decisions/2026-11-08-agy-153-toolset.md`.
+- Dev-log: DL-179 `OWNER` → `RULED`; new DL-180 `OPEN (spec: next library release)` for `prompts/leg-google.md`,
+  `prompts/investigation.md`, their packaged bundle copies and `tests/test_prompts.py`.
+- Owner ruling [D-AGY-MIN-VERSION-20261108](decisions/owner-register.md#D-AGY-MIN-VERSION-20261108): no backward
+  compatibility with older agy builds; R-CONTAIN now lets a host require agy >= 1.5.3 on the read-only path and refuse an
+  older build with an update notice (host A does). New DL-181. Measured alias clash (`view_file` in `tools:` resolves to
+  `read_file`; listing both aborts the run) recorded in the spike, the decision record and R-CONTAIN.
+- Owner follow-up on D-AGY-MIN-VERSION-20261108 ("오류만 너그럽게 (추천)"): while the shared Google prompt names the
+  retired read tools (DL-180), a host may file an errored retired-read step as an errored read; a DONE one still voids.
+- No prompt, schema, contract, packaged-bundle or library-code change.
+
 ## agy 1.5.3 custom-agent tool set — 2026-11-08 (not tagged)
 
 - R-CONTAIN (agy leg): record the measured agy 1.5.3 fact — a custom agent is offered only `read_file` (`Path`),
   `manage_task` and `finish` (+ `search_web` on the research agent), and a file read's stream and hook tool name is
   `read_file` — and the shared rule: a host's agy allow list, read-audit read classification and packet-read evidence
   accept `read_file` / `Path` beside `view_file` / `AbsolutePath`; `manage_task` stays off-list.
-- New case C84 (A and B NOT RUN); dev-log DL-178 (`RECORDED-SPEC`; `OPEN (A)`; `CHECK-B`) and DL-179 (`OWNER`: what the
+- Initial case C84 at this checkpoint (A and B NOT RUN); dev-log DL-178 (`RECORDED-SPEC`; `OPEN (A)`; `CHECK-B`) and DL-179 (`OWNER`: what the
   agy route does about web evidence now that `read_url_content` is not offered); decision
   `decisions/2026-11-08-agy-153-toolset.md`; evidence `spikes/2026-11-08-agy-153-toolset.md` with its measured files.
   A one-line newer-fact pointer is appended to `decisions/2026-10-09-agy-search-tools.md`.
 - No prompt, schema, contract, packaged-bundle or library-code change: `prompts/leg-google.md` and
   `prompts/investigation.md` move with a library release after the owner's answer (DL-179).
+
+## Host A dev7 adoption and shared-runtime inventory — 2026-10-24 (not tagged)
+
+- Host A (the claude host) re-adopted v0.1.0.dev7 and renders `RosterError.instance_path` in its roster refusal line; its public distribution pins dev7 since [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987). README, host-adoption, releasing and status now say so where they reported Claude at dev5.
+- DL-177: the host A inventory for C81-C83 (A installs no shared launcher, resolves no wrapper through PATH and calls no `runtime_compat` function); the C81-C83 rows stay NOT RUN and unchanged; whether A consumes the common runtime is an owner decision. No rule, schema, prompt or contract revision; nothing is ordered for B.
 
 ## Release and host status reconciliation — 2026-10-24 (documentation only, not a new release)
 
@@ -79,15 +156,14 @@
   [0.2.564](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.564)
   and [0.2.565](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.565).
   These releases supersede the dated candidate/publication wording below.
-- Preserve PR #26's host-attributed Claude dev5/C80 A evidence and current public
-  dev5 pin; AGY's default branch remains dev4. Their dev7 adoption and runtime
-  lifecycle verification remain requested, with no completion reported.
+- Preserve PR #26's host-attributed Claude dev5/C80 A evidence and then-current
+  dev5 pin. See the later dev7 adoption and shared-runtime inventory above.
 - Correct C80 B to the merged PR #47 release and record bounded later PR #49
   review, CI, installation and fresh-session evidence separately from the frozen
   C81-C83 NOT RUN rows. No universal conformance or post-install inference claim.
 - Issues #9 and #25 are closed/completed by owner instruction. Dev7 supplies
   roster instance locations; additional diagnostic extensions are outside scope.
-  Issue #5 remains open, OWNER-DEFERRED, for five boundary proposals.
+  Issue #5 was then open, OWNER-DEFERRED. The 2027-01-01 closure records no shared extraction.
 - PRs #26/#27 carry this reconciliation, changing documentation/evidence
   only, with no runtime, normative rule, schema, prompt, dependency or version change.
 

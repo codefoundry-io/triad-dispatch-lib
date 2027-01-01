@@ -30,13 +30,11 @@ responses; actual provider observations retain their individual review bases.
 The dev7 wheel, sdist and manifest are published as a
 [GitHub prerelease](https://github.com/codefoundry-io/triad-dispatch-lib/releases/tag/v0.1.0.dev7)
 from `62c3a741b729c6359cc5079a0306fad1fdd1fac8`.
-[Codex 0.2.565](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.565)
-adopts dev7 with verified local installation and fresh skill exposure. Claude's
-public distribution still pins dev5; AGY's default branch still pins dev4.
-Their dev7 integration and lifecycle verification remain host-owned follow-ups.
-See the [dated host evidence](docs/host-adoption.md#latest-host-follow-up-2026-10-24).
-Library publication and fresh skill exposure do not establish post-install
-provider inference or an existing Desktop-session reload.
+Codex [0.2.568](https://github.com/codefoundry-io/triad-codex-dispatch/releases/tag/v0.2.568) ships dev7. Claude adopted dev7 in [0.2.1987](https://github.com/codefoundry-io/triad-dispatch/releases/tag/v0.2.1987), and
+its [distribution main `1e95ed3`](https://github.com/codefoundry-io/triad-dispatch/commit/1e95ed3ed73b42e2c45375c8a13025d2733b303d) identifies 0.2.2009 with the same pin.
+AGY's default branch pins dev4. The [host adoption record](docs/host-adoption.md)
+details the verified release files, the earlier installation checks and each
+host's coverage limits.
 See [independent host adoption](docs/host-adoption.md) and the
 [historical 2026-10-22 triage and release plan](docs/requests/2026-10-22-triage-and-release-plan.md).
 

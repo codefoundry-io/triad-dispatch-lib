@@ -20,7 +20,7 @@
       "enabled": true,
       "acceptance": "required",
       "codex": {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": "high"
       },
       "timeout_s": 900,
@@ -36,11 +36,11 @@
         "effort": "high"
       },
       "gemini": {
-        "model": "<route-valid Pro model id; HIGH comes from its default thinking level>",
+        "model": "<route-valid Gemini CLI model id; production rounds use Pro with HIGH default thinking>",
         "effort": null
       },
       "timeout_s": 600,
-      "note": "Google route pin: google.route = agy or gemini; otherwise preserve the host's selection chain. Default Pro family with verifiable HIGH; model placeholders are replaced by the user's pin (a host's shipped default or the user's override), passed as written and never checked against a model list (R-MODEL). Adapter-specific timeout and effort support remain mandatory."
+      "note": "Google route pin: google.route = agy or gemini; otherwise preserve the host's selection chain. Use the host's route-specific roster selection or an explicit pin. R-ROSTER allows AGY Neon/Carbon high pins for production round tiers. A production round using Gemini CLI selects a route-valid Pro model with verifiable HIGH. Explicit evaluation pins remain route-specific and Gemini CLI does not receive the AGY slug. Pass pins as written without a model-list gate (R-MODEL). Adapter-specific timeout and effort support remain mandatory."
     },
     {
       "name": "x-claude-high",
