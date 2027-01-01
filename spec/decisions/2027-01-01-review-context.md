@@ -62,5 +62,7 @@ The issue's author measurements do not replace this work's tests. Source checks 
 profile activation, distribution, installation, merge or publication. Cross-host review/adoption remains asynchronous
 and is not reported as complete.
 
-The owner subsequently selected Haiku or Luna for verification because of cost. Remaining checks use Luna;
-previously started test processes may finish. This task does not claim a multi-family formal admission from those checks.
+The cost preference for Haiku or Luna applies to exploratory tests, including token measurements.
+Implementation, dedicated skill verification and formal review follow the owning project's existing rules.
+Test actors do not select production reviewers or replace a required review. The earlier Luna checks on
+PR #40 did not complete the library's formal review.
