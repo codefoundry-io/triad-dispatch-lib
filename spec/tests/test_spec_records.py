@@ -415,3 +415,34 @@ def test_c87_keeps_host_a_outdated_installation_refusal_open():
     assert "OPEN (A" in row[6]
     assert "DL-188" in _footer_ids("Rows with A work open:")
     assert "pre-dispatch refusal" in cases()["C87"]["tests"]["A"]
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "google_model", "effort"),
+    [
+        ("A plan with major changes", "An ordinary code merge gate", "Carbon", "xhigh"),
+        ("An ordinary code merge gate", "The leader names", "Neon", "high"),
+    ],
+)
+def test_review_tier_names_models_to_override_the_host_roster(
+    start, end, google_model, effort
+):
+    rule = " ".join((_rule("R-ROSTER") + _rule("R-AGENT-ROLES")).split())
+    tier = rule[rule.index(start):rule.index(end, rule.index(start))]
+    assert f"`gpt-6.3-astra` at `{effort}`" in tier
+    assert f"Claude on Opus at `{effort}`" in tier
+    assert f"{google_model} at `high`" in tier
+
+
+def test_roster_unit_cites_host_a_public_distribution_model():
+    roster = json.loads((ROOT / "units.json").read_text())["units"]["roster"]
+    shipped = roster["A_shipped"]
+    assert "1e95ed3ed73b42e2c45375c8a13025d2733b303d" in shipped
+    assert "gpt-6-astra / high" in shipped and "gpt-6.3-astra" not in shipped
+
+
+def test_c72_keeps_discovery_proof_separate_from_c84_tool_availability():
+    case = cases()["C72"]
+    assert "C84" in case["expected"] and "DL-180" in case["expected"]
+    assert "successful native search plus read control" in case["expected"]
+    assert "never auto-installs or silently falls back" in case["expected"]

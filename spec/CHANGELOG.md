@@ -27,9 +27,9 @@
 
 ## Host A results for C87 — 2027-01-01 (not tagged)
 
-- Host A applies R-PROMPT's common instruction input and the per-call memory controls as written; C87 `tests.A` is
-  PARTIAL with the recorded limits of its routes. DL-186 gains two facts: when a running Claude Code session uses an
-  edited agent file, and what a text-mode read does to CRLF. No rule, schema or package change.
+- Host A reports PARTIAL C87 results for its common instruction input and per-call memory controls. DL-188 and
+  PR #43 record remaining route limits and the open pre-dispatch refusal for outdated installations. DL-186
+  records when a running Claude Code session uses an edited agent file and how text-mode reads affect CRLF. No rule, schema or package change.
 
 ## Review context distinction — 2027-01-01 (not tagged)
 
@@ -109,13 +109,14 @@
 ## agy web evidence ruling — 2026-11-08 (not tagged)
 
 - Owner ruling [D-AGY-WEB-EVIDENCE-20261108](decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108) (owner words
-  verbatim, the leader's reading marked as such): web stays on for every review leg; Host A observed `search_web` without page fetch on agy 1.5.3 in print
-  mode (vendor issue #1353 separately reports missing page fetch on Windows 1.4.8), so an agy leg's web fact is a search pointer and a web
+  verbatim, the leader's reading marked as such): web stays on for every review leg; Host A observed a DONE `search_web` step in agy 1.5.3 print mode
+  with its existing `read_url(*)` allow and no settings change. The model reported no page-fetch tool
+  in the probed profiles (vendor issue #1353 separately reports missing page fetch on Windows 1.4.8), so an agy leg's web fact is a search pointer and a web
   fact that decides a finding is verified on the raw page by a leg that can fetch (codex `--search`, the claude leg) or
   by the leader before it is acted on. Sentences added to R-REVIEW-WEB and R-INVEST.
 - Evidence: `spikes/2026-11-08-agy-153-toolset.md` § Web-tool probes (source: [PR #31](https://github.com/codefoundry-io/triad-dispatch-lib/pull/31))
-  (`search_web` works with no setting; no page-fetch tool even for the default agent; an unknown tool name in an agent
-  `tools:` list aborts the run; `excludeDefaultComponents: true` keeps `manage_task`). A dated section appended to
+  (vendor stream: DONE search step and an unknown-tool abort; model report: the search-result shape, absence of an
+  offered page-fetch tool and presence of `manage_task` with `excludeDefaultComponents: true`). A dated section appended to
   `decisions/2026-11-08-agy-153-toolset.md`.
 - Dev-log: DL-179 `OWNER` → `RULED`; new DL-180 `OPEN (spec: next library release)` for `prompts/leg-google.md`,
   `prompts/investigation.md`, their packaged bundle copies and `tests/test_prompts.py`.

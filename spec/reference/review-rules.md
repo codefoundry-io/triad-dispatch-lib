@@ -156,7 +156,7 @@ agent definitions for every leg from their similar names.
 
 | Route | Required mechanism and ownership |
 |---|---|
-| AGY formal leg on either host | The explicit primary profile supplies native discovery tools when absent from the vendor default; follow R-CONTAIN/C72. This does not choose the review model or create a host-native subagent. |
+| AGY formal leg on either host | Bind the explicit primary profile. An actual native search and read establish discovery only on a build that offers those tools (R-CONTAIN/C72); record unavailable coverage under C84/DL-180. This does not choose the review model or create a host-native subagent. |
 | B's default Claude CLI leg | `claude.agent` is null; model/effort are direct CLI selections. No named Claude agent definition or definition resolver is required for this default path. |
 | A's external Codex CLI leg | Model/reasoning controls are passed directly to the CLI; no AGY-style custom agent definition is required. |
 | Each host's native leg | Preserve the host's own spawning/preset mechanism. A's native Claude preset binding is not a requirement to introduce presets into B's Claude CLI path or another native host. |
@@ -284,10 +284,12 @@ replaced `gpt-6-astra` / `high`, owner 2026-10-03, [D-REVIEW-LEGS-20261003](../d
 exact model ID until a codex alias is measured (the alias rule above). A round runs at one of two review tiers,
 by what it reviews (owner, 2026-12-25,
 [D-REVIEW-TIERS-20261225](../decisions/owner-register.md#D-REVIEW-TIERS-20261225)). A plan with major changes,
-and only that: codex reasoning `xhigh`, the Google leg on the Carbon model at `high`, the Claude leg at `xhigh`.
-An ordinary code merge gate, or a plan of ordinary difficulty: codex reasoning `high`, the Google leg on the Neon
-model at `high`, the Claude leg at `high`. The leader names the kind before the round is prepared; the tier is
-roster data of that round (an override, frozen like any selection) and is never derived by code. Which tier a
+and only that: Codex `gpt-6.3-astra` at `xhigh`, Google on Carbon at `high`, and Claude on Opus at `xhigh`.
+An ordinary code merge gate, or a plan of ordinary difficulty: Codex `gpt-6.3-astra` at `high`, Google on
+Neon at `high`, and Claude on Opus at `high`. The leader names the kind before the round is prepared and
+selects these models and efforts through the host's preset or roster-entry mechanism. Override the model as
+well as effort when the existing selection differs. Preserve other approved overrides. The tier is roster data
+of that round and is frozen like any selection; the host does not derive it. Which tier a
 host's shipped default carries when no override is given is not decided (`authoring/shared-dev-log.md` DL-187).
 The host's shipped selection is separately recorded in C35. A host's shipped default roster
 carries an explicit model selection for every leg — the measured alias where its CLI accepts one, else the exact
@@ -672,8 +674,10 @@ add technology classification or automatic web triggers. The investigation `web-
 appended in REVIEW. Raw investigations remain separate under R-INVEST;
 the raw Claude `--web` permit does not add review accounting or rewrite the caller's prompt.
 
-Host A measured `search_web` in agy 1.5.3 print mode; `read_url_content` was registry-known but unavailable (C84,
-`decisions/2026-11-08-agy-153-toolset.md`). [Vendor issue #1353](https://github.com/google-antigravity/antigravity-cli/issues/1353)
+In Host A's agy 1.5.3 print-mode probe, the stream recorded a DONE `search_web` step with the existing
+`read_url(*)` allow and no settings change. The model reported summary content and no offered page-fetch tool
+(C84, `decisions/2026-11-08-agy-153-toolset.md`). These probes establish no setting-free baseline or page-fetch
+capability on other builds. [Vendor issue #1353](https://github.com/google-antigravity/antigravity-cli/issues/1353)
 separately reports the missing page fetch on Windows 1.4.8. Web stays authorized for every review leg, the agy leg included (owner,
 [D-AGY-WEB-EVIDENCE-20261108](../decisions/owner-register.md#D-AGY-WEB-EVIDENCE-20261108)). An agy search summary and its redirect URL are a
 search POINTER (C29); a web fact that decides a finding is
@@ -684,9 +688,11 @@ acted on.
 
 <a id="R-CONTAIN"></a>
 
-AGY review discovery must remain available when the vendor removes search tools
-from its default agent. An explicit main-agent profile may supply native reads,
-content/name search and directory listing; model/effort stay separately selected.
+Use the explicit main-agent profile for native reads and discovery when the build
+offers those capabilities. A profile may supply content/name search and directory
+listing absent from the default agent; model/effort stay separately selected. On
+builds where those native tools are unavailable, record the discovery gap (C84,
+DL-180). A successful packet read alone does not satisfy C72's search control.
 The selected definition is checked before dispatch and bound into the review's
 control evidence; a missing or changed definition refuses the attempt before
 inference, without silently falling back or reinstalling. The no-web profile
@@ -761,10 +767,10 @@ not attribution (found on A over rounds r11–r13, `authoring/shared-dev-log.md`
   (runtime effect per `contracts/gemini-readonly-b.verify.toml` / `contracts/gemini-readonly-web-b.verify.toml`), credential/endpoint
   variables removed from the child on the formal route. Effective posture is computed BEFORE the conflict and policy checks
   (On A: the hardened read-only default is assigned before both checks, `3rd-Agent/wrappers/gemini_wrapper.py:421-437`).
-- agy leg (A): per-round PreToolUse allow-list hook + hook load check + read-audit gate (the hook's `--web` mode adds
+- agy leg (A): per-round PreToolUse allow-list hook + hook load check + read-audit gate. Historical pre-C84 tool setup (the hook's `--web` mode adds
   `read_url_content` / `search_web` to its allow set, `lib/agy_hook.py:123`, `:196` @ `b53409b`; a v2 round with a true
   bound condition installs the hook in that mode, `lib/review_scratch.py:4142-4152`, `:5841-5843` @ `b53409b`).
-  On A, every read-only agy call (every agy review leg) runs a
+  In the pre-C84 implementation, each read-only call on A used a
   setup-once agent named with `--agent`. Without web it runs `triad-readonly-review` (allowlist `view_file`,
   `grep_search`, `list_dir`, `find_by_name`, `finish`). Under `--web` or `--review-web` it runs
   `triad-readonly-research`, which adds `read_url_content` and `search_web`. The call carries `--add-dir <--cwd>`, the
@@ -783,10 +789,10 @@ not attribution (found on A over rounds r11–r13, `authoring/shared-dev-log.md`
   `init` event echoes the name that was passed, so the stream cannot prove which agent loaded. agy shows a custom agent
   its full tool registry whatever the agent's `tools:` list says, so the allowlist binds only through the agent body's
   rule and the wrapper's admission census, which quarantines an answer whose stream shows an off-list tool ran
-  (`:401-421`, `:695-711`). Measured on agy 1.5.3 (host A, 2026-11-08): a custom agent listing those tools is offered
-  only `read_file` (parameters `Path`, `StartLine`, `EndLine`, `ByteOffset`), `manage_task` and `finish` (the research
-  agent adds `search_web`; `view_file`, `list_dir`, `grep_search`, `find_by_name` and `read_url_content` are not
-  offered), and a file read's canonical stream and hook tool name is `read_file`. Shared rule, both hosts: a host's agy
+  (`:401-421`, `:695-711`). On agy 1.5.3 (Host A, 2026-11-08), the model reported only `read_file`
+  (`Path`, `StartLine`, `EndLine`, `ByteOffset`), `manage_task` and `finish` for the review profile, plus
+  `search_web` for the research profile. The vendor stream and hook independently recorded file reads as
+  `read_file`. The vendor `init.tools` inventory alone does not establish the offered set. Shared rule, both hosts: a host's agy
   allow list, read-audit read classification and packet-read evidence accept `read_file` (path parameter `Path`)
   (a host that still serves pre-1.5.3 builds also accepts `view_file` / `AbsolutePath`; a host MAY instead require agy
   >= 1.5.3 on the read-only path and refuse an older build before any spawn with an update notice — host A does,
