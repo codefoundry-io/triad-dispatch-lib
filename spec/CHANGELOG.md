@@ -4,11 +4,15 @@
 
 - DL-188: host A's `prepare` now refuses, before the round exists, a Codex that does not list
   `--no-read-memories` in `codex exec --help` and a running Claude Code older than 2.1.271 (triad
-  `9d6dec5c`; not released yet). The row records how A observes the running session's version, that it
+  `9d6dec5c`; released in host A's 0.2.2032). The row records how A observes the running session's version, that it
   can differ from the installed `claude`, and that an unobserved version is warned about, not refused.
 - DL-188 also records that Gemini CLI's `@` token is wider than a word (a second `@` included) and that
   host A now refuses an `@` in the common instructions of a round with a gemini-route entry. C87's host A
   evidence names the host commits and the Ubuntu 24.04 fixture runs. No rule, schema or package change.
+- DL-188 also records how host A meets R-PROMPT's sentences on the bound role: `retry` and the claude
+  launch check ask the installation again, and the check names the bound agent type and tells the leader
+  what no command sees. Open on A: a role the session does not expose is found at the launch check, not
+  refused at `prepare`. Recorded limit: a plugin update between `prepare` and a native launch.
 
 ## Specification report closeout — 2027-01-01 (not tagged)
 

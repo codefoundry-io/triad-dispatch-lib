@@ -76,7 +76,10 @@ the evidence by host.
   controls. It was open when #43 was written: the host documented its version
   floors and updates, and the dispatch-time error of an unsupported CLI does not
   satisfy the preflight rule. Triad `9d6dec5c` adds it: `prepare` refuses an outdated
-  Codex or running Claude Code before the round exists.
+  Codex or running Claude Code before the round exists. Host A released it in
+  0.2.2032. Its recheck of the bound role before a native launch is the leader's:
+  the launch check prints what to confirm. A role the session does not expose
+  is not refused at `prepare` (open on A, DL-188).
 - [B/Codex PR #53](https://github.com/codefoundry-io/triad-codex-dispatch/pull/53)
   at `b5d2a9f` passed 2,997 tests with five skips, 101 focused tests and four
   validators. The owner-approved two-person gate with Claude Fable at `xhigh`

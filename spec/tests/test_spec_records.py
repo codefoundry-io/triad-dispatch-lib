@@ -412,12 +412,14 @@ def test_c35_example_uses_the_recorded_model_recommendation():
 def test_c87_records_host_a_outdated_installation_refusal():
     row = _row("DL-188")
     assert row[1] == "C87"
-    assert "FIXED-A" in row[6] and "OPEN (A" not in row[6]
-    assert "DL-188" not in _footer_ids("Rows with A work open:")
+    assert "FIXED-A (the outdated installation" in row[6] and "not released yet" not in row[6]
+    assert "OPEN (A: role exposure at preparation)" in row[6]
+    assert "DL-188" in _footer_ids("Rows with A work open:")
     evidence = cases()["C87"]["tests"]["A"]
     assert "t14-prepare-v2.sh axis 46" in evidence
     assert re.search(r"prepare refuses, before the round exists", evidence)
     assert re.search(r"A documents [^.]*version floors[^.]*update", evidence)
+    assert "not at prepare (open on A, DL-188)" in evidence
 
 
 def test_dl188_tracks_b_gemini_prompt_expansion_check():
