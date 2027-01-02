@@ -409,14 +409,17 @@ def test_c35_example_uses_the_recorded_model_recommendation():
     assert codex["model"] in " ".join(_row("DL-189")[4:6])
 
 
-def test_c87_keeps_host_a_outdated_installation_refusal_open():
+def test_c87_records_host_a_outdated_installation_refusal():
     row = _row("DL-188")
     assert row[1] == "C87"
-    assert "OPEN (A" in row[6]
+    assert "FIXED-A (the outdated installation" in row[6] and "not released yet" not in row[6]
+    assert "OPEN (A: role exposure at preparation)" in row[6]
     assert "DL-188" in _footer_ids("Rows with A work open:")
     evidence = cases()["C87"]["tests"]["A"]
-    assert "pre-dispatch refusal" in evidence
-    assert re.search(r"A reports [^.]*version floors[^.]*update", evidence)
+    assert "t14-prepare-v2.sh axis 46" in evidence
+    assert re.search(r"prepare refuses, before the round exists", evidence)
+    assert re.search(r"A documents [^.]*version floors[^.]*update", evidence)
+    assert "not at prepare (open on A, DL-188)" in evidence
 
 
 def test_dl188_tracks_b_gemini_prompt_expansion_check():
@@ -485,3 +488,56 @@ def test_dl189_tracks_both_host_roster_divergences():
     for host in ("A", "B"):
         assert f"OPEN ({host}" in row[6]
         assert "DL-189" in _footer_ids(f"Rows with {host} work open:")
+
+
+def test_c87_records_the_agy_context_measurement():
+    # host A, 2027-01-02: what an agy review dispatch receives, and the one control found
+    row = _row("DL-190")
+    assert row[1] == "C87" and "agy 1.6.7" in row[4]
+    assert "inheritCustomizations: false" in row[4] and "PreToolUse hook" in row[4]
+    assert "excludeDefaultComponents: true" in row[4] and "one hook row" in row[4]
+    assert row[6].startswith("RECORDED-SPEC") and "OPEN (A: its agy review agents" in row[6]
+    assert "OWNER" not in row[6]
+    assert "DL-190" in cases()["C87"]["tests"]["A"]
+    assert "run through its wrapper" in row[5] and "three rows" in row[5]
+
+
+def test_c87_records_the_empty_object_line():
+    # host A, 2027-01-02: an effect of excludeDefaultComponents on the answer of a no-schema agy call
+    row = _row("DL-191")
+    assert row[1] == "C87" and "excludeDefaultComponents: true" in row[4]
+    assert "3 of 9 runs" in row[4] and "structured_output: {}" in row[4]
+    assert row[6].startswith("RECORDED-SPEC") and "CHECK-B" in row[6] and "OPEN" not in row[6]
+    assert "DL-191" in _footer_ids("Checks suggested for B:")
+
+
+def test_r_prompt_names_the_claude_print_mode_and_agy_controls():
+    # host A, 2027-01-02: the control of each route a host uses, from DL-190 and DL-192
+    rule = " ".join(_rule("R-PROMPT").split())
+    assert "a main session started with `--agent` ignores it" in rule
+    assert "`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`" in rule and "(DL-192)" in rule
+    assert "`excludeDefaultComponents: true` keeps" in rule and "a workspace hook still runs (DL-190)" in rule
+    assert "`inheritCustomizations: false` removes the same inputs and also turns that hook off" in rule
+    assert "Neither agy line is a memory control" in rule
+    assert "2027-01-01-review-context.md#routes-by-host-2027-01-02" in rule
+    record = (ROOT / "decisions/2027-01-01-review-context.md").read_text()
+    section = record.split("## Routes by host, 2027-01-02")[1]
+    rows = [line for line in section.splitlines() if line.startswith("| ")]
+    assert len(rows) == 8  # the header, the separator and six routes
+    assert all(len(line.strip().strip("|").split(" | ")) == 6 for line in rows)
+    routes = " ".join(rows)
+    for evidence in ("DL-188", "DL-190", "DL-191", "DL-192"):
+        assert evidence in routes
+    assert "not measured" in rows[-1] and "AGY" in rows[-1]
+
+
+def test_c87_records_the_claude_print_mode_measurement():
+    # host A, 2027-01-02: what a Claude print-mode main session receives, with and without the two switches
+    row = _row("DL-192")
+    assert row[1] == "C87" and "Claude Code 2.1.358" in row[4]
+    assert "`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` together" in row[4]
+    assert "`omitClaudeMd` is ignored by a main session" in row[4] and "SessionStart hooks" in row[4]
+    assert "`--safe-mode`" in row[4] and "not counted" in row[4]
+    assert "REVIEW_CONTEXT_ENV" in row[5] and "C31" in row[5]
+    assert row[6].startswith("RECORDED-SPEC") and "CHECK-B" in row[6] and "OPEN" not in row[6]
+    assert "DL-192" in _footer_ids("Checks suggested for B:")

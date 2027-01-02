@@ -1,5 +1,45 @@
 # Changelog
 
+## The control of each review route, by host — 2027-01-02 (not tagged)
+
+- R-PROMPT names the control of two more routes and links a table of routes by host in the review-context decision
+  record. Claude print mode: the two environment switches and what they leave (DL-192). agy print mode:
+  `excludeDefaultComponents: true` in the agent definition; `inheritCustomizations: false` is not set where admission
+  depends on a workspace hook, unless the definition names the hook file (DL-190). No schema or package change.
+- DL-192: host A measured a Claude Code 2.1.358 print-mode main session in host B's call shape. With both switches no
+  instruction file and no memory index arrive, also after a file read; `omitClaudeMd` is ignored by a main session. The
+  output of the operator's SessionStart hooks, MCP server instructions and the skills list still arrive. A check
+  suggested to host B.
+
+## What an agy review dispatch receives, measured — 2027-01-02 (not tagged)
+
+- DL-190: host A measured agy 1.6.7 in print mode. The user's global rule file, the `AGENTS.md` and `GEMINI.md` of the start
+  folder and of the folders above it up to the repository root, always-on files under `.agents/rules/` and a list of the
+  installed skills reach a read-only review dispatch; no memory of an earlier conversation was observed. No flag or settings
+  key turns them off. `excludeDefaultComponents: true` in the agent definition removes them and keeps workspace hooks (host
+  B's agy review agents set it, host A's do not yet); `inheritCustomizations: false` removes them and also turns off
+  workspace hooks.
+  Workspace agent definitions load in print mode, and one with the name of a global agent replaces it. C87's host A evidence
+  names the row. No rule, schema or package change.
+- DL-190, added the same day: host A's own two agent bodies with the line, run through its wrapper, were admitted and
+  returned the schema's object with no rule file and no skills list, and the hook ran.
+- DL-191: with the line, the answer of an agy call without a schema began with a line holding `{}` in 3 of 9 runs (the
+  model ends by calling `finish` with an empty object). A call with a schema is not affected. A check suggested to host B.
+
+## Host A refuses an outdated installation before dispatch — 2027-01-01 (not tagged)
+
+- DL-188: host A's `prepare` now refuses, before the round exists, a Codex that does not list
+  `--no-read-memories` in `codex exec --help` and a running Claude Code older than 2.1.271 (triad
+  `9d6dec5c`; released in host A's 0.2.2032). The row records how A observes the running session's version, that it
+  can differ from the installed `claude`, and that an unobserved version is warned about, not refused.
+- DL-188 also records that Gemini CLI's `@` token is wider than a word (a second `@` included) and that
+  host A now refuses an `@` in the common instructions of a round with a gemini-route entry. C87's host A
+  evidence names the host commits and the Ubuntu 24.04 fixture runs. No rule, schema or package change.
+- DL-188 also records how host A meets R-PROMPT's sentences on the bound role: `retry` and the claude
+  launch check ask the installation again, and the check names the bound agent type and tells the leader
+  what no command sees. Open on A: a role the session does not expose is found at the launch check, not
+  refused at `prepare`. Recorded limit: a plugin update between `prepare` and a native launch.
+
 ## Specification report closeout — 2027-01-01 (not tagged)
 
 - Resolve issue #39's fact-check, specification and Codex implementation scope.
