@@ -1,5 +1,14 @@
 # Changelog
 
+## What an agy review dispatch receives, measured — 2027-01-02 (not tagged)
+
+- DL-190: host A measured agy 1.6.7 in print mode. The user's global rule file, the `AGENTS.md` and `GEMINI.md` of the start
+  folder and of the folders above it up to the repository root, always-on files under `.agents/rules/` and a list of the
+  installed skills reach a read-only review dispatch; no memory of an earlier conversation was observed. No flag or settings
+  key turns them off. `inheritCustomizations: false` in the agent definition removes them and also turns off workspace hooks.
+  Workspace agent definitions load in print mode, and one with the name of a global agent replaces it. C87's host A evidence
+  names the row. No rule, schema or package change.
+
 ## Host A refuses an outdated installation before dispatch — 2027-01-01 (not tagged)
 
 - DL-188: host A's `prepare` now refuses, before the round exists, a Codex that does not list

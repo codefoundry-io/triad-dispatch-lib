@@ -488,3 +488,12 @@ def test_dl189_tracks_both_host_roster_divergences():
     for host in ("A", "B"):
         assert f"OPEN ({host}" in row[6]
         assert "DL-189" in _footer_ids(f"Rows with {host} work open:")
+
+
+def test_c87_records_the_agy_context_measurement():
+    # host A, 2027-01-02: what an agy review dispatch receives, and the one control found
+    row = _row("DL-190")
+    assert row[1] == "C87" and "agy 1.6.7" in row[4]
+    assert "inheritCustomizations: false" in row[4] and "PreToolUse hook" in row[4]
+    assert row[6].startswith("RECORDED-SPEC") and "OPEN (A: reference text" in row[6]
+    assert "DL-190" in cases()["C87"]["tests"]["A"]
