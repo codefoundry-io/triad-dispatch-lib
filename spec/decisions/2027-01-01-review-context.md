@@ -105,3 +105,21 @@ The cost preference for Haiku or Luna applies to exploratory tests, including to
 Implementation, dedicated skill verification and formal review follow the owning project's existing rules.
 Test actors do not select production reviewers or replace a required review. The earlier Luna checks on
 PR #40 did not complete the library's formal review.
+
+## Routes by host, 2027-01-02
+
+Each host leads with its own family natively and calls the other families as subprocesses, so one reviewer family is
+reached by a different route on each host: Claude is a subagent on A and a print-mode main session on B, Codex is exec
+on A and a native spawn on B, and agy is the same print-mode custom agent on both. The table gives, per route, the
+control a host applies and what it leaves. "Measured" is an observation of the effective context on the named machine
+(marker strings placed in each input, the reviewer asked to copy what it was given); it is no proof for another version
+or machine. R-PROMPT's rule for a route without a verified control is unchanged.
+
+| Route | Used by | Control | Kept out | Still arrives | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Claude subagent started by the Agent tool | A, its claude leg | `omitClaudeMd: true` in the agent file | The user, project and local `CLAUDE.md` files and, on this build, the memory index (the documentation names only the `CLAUDE.md` files) | The git status of the leader's checkout, MCP server instructions, and an instruction file of the reviewed tree when the reviewer works with files there | Measured on A's machine in one live round (C87, host A's evidence; DL-188) |
+| Claude print-mode main session (`claude -p`), with or without `--agent` | B, its claude leg | `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in the child environment; `omitClaudeMd` is ignored on this route | The user, project and local `CLAUDE.md` files, always-on and path-scoped rules, a nested `CLAUDE.md` on a file read, and the memory index | The output of the operator's SessionStart hooks, MCP server instructions, the skills list, a reminder built from the operator's settings, the user's email and the git status | Measured on A's machine in B's call shape (DL-192); B's own run on its route is its check |
+| Codex exec | A, its codex leg | `--no-read-memories` | The memory section | The user's global `AGENTS.md` (measured); project instruction discovery is a separate setting and was not measured on A | Measured on A's machine through its wrapper (C87, host A's evidence) |
+| Codex native spawn | B, its codex leg | Fresh history (`fork_turns="none"` on B's observed interface); a role with `features.memories=false` where the session exposes one | The parent's conversation history; memory reading where the role applies | Inherited user, thread, base and developer instructions; project instruction discovery may apply | Source reading and a simulated role catalog (this record, above); the effective context is not measured |
+| agy print mode with a read-only custom agent | A and B, their Google leg | `excludeDefaultComponents: true` in the agent definition (B's released agents set it; A's change is open, DL-190) | The global `~/.gemini/GEMINI.md`, the `AGENTS.md` and `GEMINI.md` of the start folder and of the folders above it up to the repository root, always-on `.agents/rules/` files, the skills list and agy's default prompt sections | The workspace hook keeps running, as the rounds need; a no-schema answer can begin with an empty-object line (DL-191); no memory of an earlier conversation was observed and no control for it is documented; the rules of installed plugins were not measured | Measured on A's machine, agy 1.6.7 (DL-190, DL-191) |
+| agy native subagent | AGY, leading | None recorded | Nothing recorded | Not known | not measured; the AGY host records it when it measures |

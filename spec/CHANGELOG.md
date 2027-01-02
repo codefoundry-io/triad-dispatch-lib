@@ -1,5 +1,16 @@
 # Changelog
 
+## The control of each review route, by host — 2027-01-02 (not tagged)
+
+- R-PROMPT names the control of two more routes and links a table of routes by host in the review-context decision
+  record. Claude print mode: the two environment switches and what they leave (DL-192). agy print mode:
+  `excludeDefaultComponents: true` in the agent definition; `inheritCustomizations: false` is not set where admission
+  depends on a workspace hook, unless the definition names the hook file (DL-190). No schema or package change.
+- DL-192: host A measured a Claude Code 2.1.358 print-mode main session in host B's call shape. With both switches no
+  instruction file and no memory index arrive, also after a file read; `omitClaudeMd` is ignored by a main session. The
+  output of the operator's SessionStart hooks, MCP server instructions and the skills list still arrive. A check
+  suggested to host B.
+
 ## What an agy review dispatch receives, measured — 2027-01-02 (not tagged)
 
 - DL-190: host A measured agy 1.6.7 in print mode. The user's global rule file, the `AGENTS.md` and `GEMINI.md` of the start

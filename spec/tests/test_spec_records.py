@@ -509,3 +509,35 @@ def test_c87_records_the_empty_object_line():
     assert "3 of 9 runs" in row[4] and "structured_output: {}" in row[4]
     assert row[6].startswith("RECORDED-SPEC") and "CHECK-B" in row[6] and "OPEN" not in row[6]
     assert "DL-191" in _footer_ids("Checks suggested for B:")
+
+
+def test_r_prompt_names_the_claude_print_mode_and_agy_controls():
+    # host A, 2027-01-02: the control of each route a host uses, from DL-190 and DL-192
+    rule = " ".join(_rule("R-PROMPT").split())
+    assert "a main session started with `--agent` ignores it" in rule
+    assert "`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`" in rule and "(DL-192)" in rule
+    assert "`excludeDefaultComponents: true` keeps" in rule and "a workspace hook still runs (DL-190)" in rule
+    assert "`inheritCustomizations: false` removes the same inputs and also turns that hook off" in rule
+    assert "Neither agy line is a memory control" in rule
+    assert "2027-01-01-review-context.md#routes-by-host-2027-01-02" in rule
+    record = (ROOT / "decisions/2027-01-01-review-context.md").read_text()
+    section = record.split("## Routes by host, 2027-01-02")[1]
+    rows = [line for line in section.splitlines() if line.startswith("| ")]
+    assert len(rows) == 8  # the header, the separator and six routes
+    assert all(len(line.strip().strip("|").split(" | ")) == 6 for line in rows)
+    routes = " ".join(rows)
+    for evidence in ("DL-188", "DL-190", "DL-191", "DL-192"):
+        assert evidence in routes
+    assert "not measured" in rows[-1] and "AGY" in rows[-1]
+
+
+def test_c87_records_the_claude_print_mode_measurement():
+    # host A, 2027-01-02: what a Claude print-mode main session receives, with and without the two switches
+    row = _row("DL-192")
+    assert row[1] == "C87" and "Claude Code 2.1.358" in row[4]
+    assert "`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` together" in row[4]
+    assert "`omitClaudeMd` is ignored by a main session" in row[4] and "SessionStart hooks" in row[4]
+    assert "`--safe-mode`" in row[4] and "not counted" in row[4]
+    assert "REVIEW_CONTEXT_ENV" in row[5] and "C31" in row[5]
+    assert row[6].startswith("RECORDED-SPEC") and "CHECK-B" in row[6] and "OPEN" not in row[6]
+    assert "DL-192" in _footer_ids("Checks suggested for B:")

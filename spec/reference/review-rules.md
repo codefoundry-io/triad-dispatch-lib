@@ -459,6 +459,18 @@ can still be inherited and project instruction discovery may also apply. A nativ
 role with `features.memories=false` requests memory disablement, not removal of inherited instructions. Do not translate
 an exec flag into an unsupported spawn argument or silently replace a native reviewer with exec.
 
+On Claude, `omitClaudeMd` in an agent definition applies to an actual subagent; a main session started with `--agent`
+ignores it. For a print-mode main session the call-scoped controls are the child environment values
+`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`: measured, they keep the user, project, local,
+rule and nested instruction files and the memory index out, while the output of the operator's session-start hooks, MCP
+server instructions and the skills list still arrive (DL-192). On agy print mode the control is the agent definition:
+`excludeDefaultComponents: true` keeps the operator's global rule file, the rule files of the working tree, the skills
+list and agy's default prompt sections out of the agent, and a workspace hook still runs (DL-190).
+`inheritCustomizations: false` removes the same inputs and also turns that hook off unless the definition names the hook
+file; a host whose admission depends on a workspace hook does not set it without naming the hook. Neither agy line is a
+memory control. The [routes by host](../decisions/2027-01-01-review-context.md#routes-by-host-2027-01-02) table gives,
+for each route a host uses, its control, what was measured and what still arrives.
+
 Use the latest non-prerelease Codex CLI as the reference for context controls. For Claude, identify the observed
 release channel and supported interface. If an outdated installation lacks a required control supported on that
 route, refuse preflight and identify the required update. Do not add old-version fallbacks, switch channels
