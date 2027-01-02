@@ -10,6 +10,10 @@
   workspace hooks.
   Workspace agent definitions load in print mode, and one with the name of a global agent replaces it. C87's host A evidence
   names the row. No rule, schema or package change.
+- DL-190, added the same day: host A's own two agent bodies with the line, run through its wrapper, were admitted and
+  returned the schema's object with no rule file and no skills list, and the hook ran.
+- DL-191: with the line, the answer of an agy call without a schema began with a line holding `{}` in 3 of 9 runs (the
+  model ends by calling `finish` with an empty object). A call with a schema is not affected. A check suggested to host B.
 
 ## Host A refuses an outdated installation before dispatch — 2027-01-01 (not tagged)
 

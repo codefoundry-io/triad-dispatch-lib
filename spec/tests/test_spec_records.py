@@ -499,3 +499,13 @@ def test_c87_records_the_agy_context_measurement():
     assert row[6].startswith("RECORDED-SPEC") and "OPEN (A: its agy review agents" in row[6]
     assert "OWNER" not in row[6]
     assert "DL-190" in cases()["C87"]["tests"]["A"]
+    assert "run through its wrapper" in row[5] and "three rows" in row[5]
+
+
+def test_c87_records_the_empty_object_line():
+    # host A, 2027-01-02: an effect of excludeDefaultComponents on the answer of a no-schema agy call
+    row = _row("DL-191")
+    assert row[1] == "C87" and "excludeDefaultComponents: true" in row[4]
+    assert "3 of 9 runs" in row[4] and "structured_output: {}" in row[4]
+    assert row[6].startswith("RECORDED-SPEC") and "CHECK-B" in row[6] and "OPEN" not in row[6]
+    assert "DL-191" in _footer_ids("Checks suggested for B:")
