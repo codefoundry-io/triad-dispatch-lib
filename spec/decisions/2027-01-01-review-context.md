@@ -94,8 +94,8 @@ the evidence by host.
   per-call controls and remaining route limits when evidence becomes available.
   Retain the route when no control is available.
 - Follow-up, 2027-01-02: host A measured what an agy 1.6.7 review dispatch receives (DL-190). Rule files and a
-  skills list arrive, no memory was observed, and the one control found, `inheritCustomizations: false` in the
-  agent definition, also turns off workspace hooks. The route is retained; adopting the control is an owner choice.
+  skills list arrive and no memory was observed. `excludeDefaultComponents: true` in the agent definition removes
+  them and keeps workspace hooks; host B's agy review agents set it, host A's do not yet. The route is retained.
 
 No library release accompanies these records. The initial B source candidate
 at `542c03f` had 23 focused cases and 2,994 passes with five skips; the later

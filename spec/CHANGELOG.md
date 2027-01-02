@@ -5,7 +5,9 @@
 - DL-190: host A measured agy 1.6.7 in print mode. The user's global rule file, the `AGENTS.md` and `GEMINI.md` of the start
   folder and of the folders above it up to the repository root, always-on files under `.agents/rules/` and a list of the
   installed skills reach a read-only review dispatch; no memory of an earlier conversation was observed. No flag or settings
-  key turns them off. `inheritCustomizations: false` in the agent definition removes them and also turns off workspace hooks.
+  key turns them off. `excludeDefaultComponents: true` in the agent definition removes them and keeps workspace hooks (host
+  B's agy review agents set it, host A's do not yet); `inheritCustomizations: false` removes them and also turns off
+  workspace hooks.
   Workspace agent definitions load in print mode, and one with the name of a global agent replaces it. C87's host A evidence
   names the row. No rule, schema or package change.
 

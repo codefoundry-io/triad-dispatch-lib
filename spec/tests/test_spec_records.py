@@ -495,5 +495,7 @@ def test_c87_records_the_agy_context_measurement():
     row = _row("DL-190")
     assert row[1] == "C87" and "agy 1.6.7" in row[4]
     assert "inheritCustomizations: false" in row[4] and "PreToolUse hook" in row[4]
-    assert row[6].startswith("RECORDED-SPEC") and "OPEN (A: reference text" in row[6]
+    assert "excludeDefaultComponents: true" in row[4] and "one hook row" in row[4]
+    assert row[6].startswith("RECORDED-SPEC") and "OPEN (A: its agy review agents" in row[6]
+    assert "OWNER" not in row[6]
     assert "DL-190" in cases()["C87"]["tests"]["A"]
